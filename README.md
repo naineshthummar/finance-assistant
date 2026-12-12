@@ -6,15 +6,11 @@ app_port: 7860
 
 # Finance Assistant
 
-[Open the live dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)
-
-The hosted version in static/index.html uses browser-based PDF.js extraction and term weighting. It downloads the parser from jsDelivr and keeps documents in the browser. The separate Python server described below adds optional model selection.
-
-Compare illustrative companies, upload a public financial report and trace search results to the original PDF pages. The sample figures are fictional. Uploaded documents replace search context only. Switching companies resets that context.
+Compare Apple and Microsoft, upload a public financial report and trace search results to the original PDF pages. The built-in figures come from the [Apple](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm) and [Microsoft](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) FY 2025 Form 10-K financial statements. Built-in summaries paraphrase annual data in USD millions. Margins and growth are calculated. The snapshot covers fiscal 2023–2025 and does not refresh automatically. Uploaded documents replace search context only. Switching companies resets that context.
 
 ## Try it
 
-Open index.html for the offline sample. For PDF search, build the Dockerfile and expose port 7860, or run these commands on a Python 3.12 server.
+Open index.html for the offline dashboard. For PDF search, build the Dockerfile and expose port 7860, or run these commands on a Python 3.12 server.
 
     pip install -r requirements.txt
     uvicorn app:app --port 7860
