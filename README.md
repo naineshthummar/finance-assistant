@@ -27,7 +27,29 @@ Find `TSLA`, compare Apple and Tesla’s 2025 net margins, then ask **“And 202
 
 The walkthrough shows the public dashboard. The optional Qwen evidence selector runs separately in the local or Colab setup.
 
-## Download the trained model and run locally
+## Run the AI version with Docker Compose
+
+[![Docker verification](https://github.com/naineshthummar/finance-assistant/actions/workflows/docker.yml/badge.svg)](https://github.com/naineshthummar/finance-assistant/actions/workflows/docker.yml)
+
+Use Git and Docker with the Compose v2 plugin. The CPU service binds to localhost only. No GPU or API key is required. From a fresh checkout run
+
+```bash
+git clone https://github.com/naineshthummar/finance-assistant.git
+cd finance-assistant
+docker compose up --build
+```
+
+Open [Finance Assistant on localhost](http://127.0.0.1:7860). The Docker UI is the lightweight PDF and evidence-selection interface. The hosted dashboard is separate. Compose downloads the adapter at startup and verifies its SHA-256 before extraction. It downloads MiniLM and Qwen from Hugging Face on the first matching query, including the example query sent when you open the app. The first request can take several minutes. Server health checks confirm HTTP readiness only.
+
+Use a public text-based PDF. Ask for a figure on a specific page and check the returned quote. **Qwen selection** means the model chose a retrieved passage or abstained. It does not generate a financial opinion.
+
+To stop, press Ctrl+C or run `docker compose down` from the repository directory. The named volume retains model downloads. To see startup errors, run `docker compose logs assistant`. If the adapter download fails, use the manual setup below. For memory errors, increase the memory assigned to Docker or build without AI.
+
+[Verified Linux CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49027577832) · Qwen selected page 2 and the correct USD 79 million revenue figure before and after container recreation. This controlled fixture checks integration, not general model accuracy.
+
+The [Docker verification workflow](.github/workflows/docker.yml) builds the search-only and AI images on a fresh Linux runner. It checks a two-page PDF over HTTP, then recreates the AI container with the same model cache and repeats the test. Run it from GitHub Actions or reproduce its checks using [smoke.py](smoke.py) and ReportLab.
+
+## Manual installation and model sizes
 
 [Download finance-evidence-v2.zip from Google Drive](https://drive.google.com/file/d/1cLcAWVJfoF86sw5IyO0rpwtNS8gh6bHr/view?usp=sharing) · **2.01 MB** (2,011,842 bytes). Click **Download** in the Drive preview. No retraining or access to the author's account is required.
 
@@ -41,7 +63,7 @@ The ZIP contains the trained LoRA adapter, its configuration and a model card. I
 
 Budget about **1.08 GB** for weights plus additional space for tokenizers, dependencies and the Docker image. The CPU setup requires Docker, Git, unzip and an internet connection for the initial downloads.
 
-### Local setup (macOS or Linux)
+### Manual adapter setup (macOS or Linux)
 
 Save the ZIP in your Downloads folder, then run these commands from a terminal. If you already cloned the repository, start inside the project directory and skip the first two lines.
 
@@ -121,11 +143,11 @@ FastAPI extracts text with pypdf. Search normalizes selected synonyms, ranks ove
 
 The optional Qwen experiment generates an excerpt index or abstains. The server returns only the selected source text. Import train.ipynb into a fresh Kaggle GPU notebook with internet enabled. It trains a 4-bit LoRA adapter on 320 synthetic examples and writes adapter/ and metrics.json. Compare exact selection counts and false selections on 50 held-out synthetic examples with a different year. These examples share templates and do not measure real filing performance. The original notebook is separate from the evaluated experiment above. No trained weights ship in this repository.
 
-For optional cloud inference install torch, transformers==4.51.3, peft==0.15.2 and accelerate==1.6.0 in the server image and set ADAPTER to a trusted adapter directory or model repository. The default CPU container uses search only. Test adapter accuracy and latency before enabling it publicly.
+For optional cloud inference use the CPU image with the versions in [requirements-ai.txt](requirements-ai.txt) and set ADAPTER to a trusted adapter directory or model repository. The default CPU container uses search only. Test adapter accuracy and latency before enabling it publicly.
 
 ## Deployment
 
-Use a Docker Space with this repository at the build root. Check /docs, then test a two-page report and verify a page citation. The default mode needs no API token.
+Use the Dockerfile on a host with enough memory for CPU inference. Check /docs, then test a two-page report and verify a page citation. The default mode needs no API token.
 
 ## Search modes and checks
 
