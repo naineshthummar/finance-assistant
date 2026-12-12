@@ -6,7 +6,27 @@ app_port: 7860
 
 # Finance Assistant
 
-Compare Apple and Microsoft, upload a public financial report and trace search results to the original PDF pages. The built-in figures come from the [Apple](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm) and [Microsoft](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) FY 2025 Form 10-K financial statements. Built-in summaries paraphrase annual data in USD millions. Margins and growth are calculated. The snapshot covers fiscal 2023–2025 and does not refresh automatically. Uploaded documents replace search context only. Switching companies resets that context.
+[Open Finance Assistant](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)
+
+## Search and compare
+
+Use **Find company** with a ticker such as TSLA or NVDA, or search a name. Add both before asking “Compare TSLA and NVDA revenue in 2025”. The comparison table uses the last available period for each issuer. Check the end dates before comparing. The bundled Apple and Microsoft examples cover FY 2023–2025. The searchable index loads on demand and covers 4,538 ticker records in the first successful build. Multiple securities can represent one company.
+
+The [refresh workflow](.github/workflows/filings.yml) runs on demand or when its inputs change. [refresh.py](refresh.py) joins [CIK mappings](https://github.com/jadchaar/sec-cik-mapper) to a [public SEC statement snapshot](https://huggingface.co/datasets/erlenbusch/sec-edgar). It selects up to five annual periods from 2021–2026 where a 10-K or amendment contains both an unambiguous supported revenue tag and net income in USD. Period labels use the dataset's year-end dates, which can be normalized to month-end. Check original filings for exact dates and accounting definitions. Coverage varies and prices are not included.
+
+For other companies, upload a text PDF and check the suggested amounts and page references. The parser looks for simple labeled amounts and can confuse years, units, columns or subtotals. Verify signs and convert both amounts to USD millions before selecting **Update dashboard**. Repeat with the same name for additional years. Entries are session-only. PDF search stays on the uploaded file until a company is selected again.
+
+## Where the AI fits
+
+| Layer | Implementation | Availability |
+| --- | --- | --- |
+| Company analytics | [Static dashboard](static/index.html) with deterministic calculations and filing links | Live |
+| Document retrieval | PDF.js, overlapping chunks, BM25 and page citations | Live |
+| Hybrid retrieval | [FastAPI](app.py), MiniLM embeddings, BM25 and reciprocal rank fusion | Optional server |
+| Fine-tuning | [QLoRA notebook](train.ipynb) using Qwen2.5-0.5B-Instruct | Separate GPU experiment |
+| Evidence selection | Qwen chooses a passage number or abstains | Requires a validated adapter and inference server |
+
+The public site runs without an LLM. The experiment trains evidence selection only. Generating free-form answers with citation verification remains future work.
 
 ## Try it
 
