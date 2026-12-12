@@ -6,6 +6,10 @@ app_port: 7860
 
 # Finance Assistant
 
+[Open the live dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)
+
+The hosted version in static/index.html uses browser-based PDF.js extraction and term weighting. It downloads the parser from jsDelivr and keeps documents in the browser. The separate Python server described below adds optional model selection.
+
 Compare illustrative companies, upload a public financial report and trace search results to the original PDF pages. The sample figures are fictional. Uploaded documents replace search context only. Switching companies resets that context.
 
 ## Try it

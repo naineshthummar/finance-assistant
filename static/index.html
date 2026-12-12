@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finance Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142e33;font:15px system-ui}main,header div{max-width:1120px;padding:0 24px;margin:auto}header{background:#102e33;color:white}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:74px;font-size:19px;font-weight:650}i{color:#82e6bd;font-style:normal}small,label{font-size:13px;font-weight:500;color:#536969}header small{color:#abe3d2}h1{font-size:34px;letter-spacing:-1.3px;margin:32px 0 6px}h2{font-size:18px;margin:0 0 16px}p{line-height:1.55;margin:6px 0 14px}section{border:1px solid #dfe6e2;border-radius:16px;background:white;padding:22px;min-width:0}button,select,input{font:inherit;padding:11px 14px;border:1px solid #d4dfda;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:#096852;color:white;border:0;font-weight:600}button:hover{background:#11463e}.grid,#stats{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin:18px 0}#stats{grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:29px;letter-spacing:-1px;margin:8px 0}b{color:#13725a}.bar{height:13px;background:#eff3f2;border-radius:4px;margin:8px 0 19px;overflow:hidden}.bar div{height:100%;background:#167961}form{display:flex;gap:6px;margin:16px 0}form input{flex:1;min-width:0}article{padding:14px;background:#f1f7f4;border-left:3px solid #64b395;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 5px;border-bottom:1px solid #edf1ef}td:first-child,th:first-child{text-align:left}main{padding-bottom:50px}.scroll{overflow:auto}#file{font-size:13px;width:100%}@media(max-width:740px){.grid,#stats{grid-template-columns:1fr}header small{display:none}main{padding:0 12px 30px}section{padding:15px}}
+</style>
+<header><div><span><i>▥</i> &nbsp;Finance Assistant</span><small>Research workspace</small></div></header>
+<main><div class="flex"><div><h1>Company overview</h1><p>Illustrative data · USD millions · FY 2025</p></div><select aria-label="Company" id="company"></select></div>
+<div id="stats"></div><div class="grid"><section><h2>Revenue by year</h2><div id="chart"></div><h2>Compare companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue</th><th>Net income</th><th>Margin</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>Net margin = net income ÷ revenue. Growth compares FY 2025 with FY 2024.</small></p></section>
+<section><h2>Report search</h2><p id="source"></p><input id="file" aria-label="Choose a public PDF" type="file" accept=".pdf"><p><small id="hint">Use public PDFs only. PDF text stays in this tab. The PDF reader loads from jsDelivr. Charts use sample data only.</small></p>
+<form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div></main>
+<script>
+const $=id=>document.getElementById(id),demo={'Cedar Works':[81,92,104,120,18],'Orbit Paper':[73,78,87,98,11],'River Labs':[92,110,135,130,26]}
+let pages=[],version=0
+for(let name of Object.keys(demo))$('company').add(new Option(name,name))
+function draw(){
+ const name=$('company').value, data=demo[name], [,,last,r,n]=data
+ $('stats').innerHTML=[['Revenue','$'+r+'M','FY 2025'],['Revenue growth',((r/last-1)*100).toFixed(1)+'%','Year over year'],['Net margin',(100*n/r).toFixed(1)+'%','$'+n+'M net income']].map(([a,b,c])=>'<section><small>'+a+'</small><strong>'+b+'</strong><b>'+c+'</b></section>').join('')
+ $('chart').innerHTML=data.slice(0,4).map((v,i)=>'<div class="flex">FY '+(2022+i)+'<b>$'+v+'M</b></div><div class="bar"><div style="width:'+100*v/Math.max(...data)+'%"></div></div>').join('')
+ $('compare').innerHTML=Object.entries(demo).map(([k,[,,,v,m]])=>'<tr><td>'+k+'</td><td>$'+v+'M</td><td>$'+m+'M</td><td>'+(100*m/v).toFixed(1)+'%</td></tr>').join('')
+ $('file').value='';$('source').textContent=name+' · Sample report'
+ pages=data.slice(0,4).map((v,i)=>name+' reported revenue of $'+v+' million in '+(2022+i)+'.');pages.push(name+' reported net income of $'+n+' million in 2025.')
+ search()
+}
+async function search(){
+ const id=++version,q=$('q').value.trim();$('results').replaceChildren();$('status').textContent='Searching…'
+ if(!q||!pages.length){$('status').textContent='Choose a report and enter a question.';return}
+ try{
+  const words=s=>s.toLowerCase().replace(/\b(net sales|sales|turnover)\b/g,'revenue').replace(/\b(net profit|earnings)\b/g,'net income').match(/[\p{L}\d]+/gu)||[]
+ const terms=[...new Set(words(q).filter(w=>!'what was were the in of is for did how much a and to have report'.split(' ').includes(w)))]
+ const chunks=pages.flatMap((p,i)=>(p.match(/[\s\S]{1,500}/g)||[]).map(text=>({text,page:i+1,t:new Set(words(text))})))
+ const weights=terms.map(w=>1+Math.log((1+chunks.length)/(1+chunks.filter(x=>x.t.has(w)).length)))
+ const mode='Matching passages',rows=chunks.map(x=>({...x,s:terms.reduce((s,w,i)=>s+(x.t.has(w)?weights[i]:0),0)})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,4)
+ if(id!==version)return
+ $('status').textContent=rows.length?mode+' · Check figures against the original.':'No matching evidence found.'
+ for(const r of rows){let a=document.createElement('article');a.textContent='Page '+r.page+'\n'+r.text;$('results').append(a)}
+ }catch(e){if(version===id)$('status').textContent=e.message}
+}
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return
+ const id=++version;pages=[];$('source').textContent=file.name;$('results').replaceChildren();$('status').textContent='Reading…'
+ try{if(file.size>8000000)throw Error('8 MB maximum');const pdf=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs')
+ pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'
+ const doc=await pdf.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise
+ const data={pages:[]}
+ try{
+ if(doc.numPages>200)throw Error('200 pages maximum')
+ let total=0
+ for(let i=1;i<=doc.numPages;i++){
+ if(id!==version)return
+ const page=await doc.getPage(i),content=await page.getTextContent()
+ const txt=content.items.map(x=>x.str).join(' ')
+ if((total+=txt.length)>600000)throw Error('Report too long')
+ data.pages.push(txt);page.cleanup()
+ }
+ if(!data.pages.join('').trim())throw Error('Choose a text-based PDF.')
+ }finally{await doc.destroy()}
+ if(id===version){pages=data.pages;search()}}catch(e){if(id===version)$('status').textContent=e.message}
+}
+$('company').onchange=draw;document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};draw()
+</script></html>
