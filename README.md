@@ -30,3 +30,11 @@ For optional cloud inference install torch, transformers==4.51.3, peft==0.15.2 a
 ## Deployment
 
 Use a Docker Space with this repository at the build root. Check /docs, then test a two-page report and verify a page citation. The default mode needs no API token.
+
+## Search modes and checks
+
+The live static app supports direct comparisons. Try “Compare Apple and Microsoft net margins in 2025”. PDF mode uses 520-character passages with 100 characters of overlap, BM25 ranking, finance synonyms, and year filtering. A year must appear in the passage to match a dated query. Headings on other pages may be missed. Run node dashboard.test.cjs for dashboard checks.
+
+For a separate CPU cloud server, build with docker build --build-arg WITH_AI=1 -t finance-ai . and set SEMANTIC=1 at runtime. MiniLM embeds the question and each candidate passage. Reciprocal rank fusion combines BM25 and cosine rankings. The 0.35 cosine cutoff is provisional. The model downloads on first use and document embeddings are recomputed per request. Set ADAPTER separately only after validating the trained weights. With both features enabled, the Qwen selector receives the four best hybrid passages and may abstain. A missing model yields HTTP 503. Keep the default server private until access and resource limits are configured.
+
+The unit tests inject synthetic cosine scores to isolate ranking behavior. They do not measure model quality. The static site operates independently of this server.

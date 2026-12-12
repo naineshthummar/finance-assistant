@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finance Assistant</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142e33;font:15px system-ui}main,header div{max-width:1120px;padding:0 24px;margin:auto}header{background:#102e33;color:white}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:74px;font-size:19px;font-weight:650}i{color:#82e6bd;font-style:normal}small,label{font-size:13px;font-weight:500;color:#536969}header small{color:#abe3d2}h1{font-size:34px;letter-spacing:-1.3px;margin:32px 0 6px}h2{font-size:18px;margin:0 0 16px}p{line-height:1.55;margin:6px 0 14px}section{border:1px solid #dfe6e2;border-radius:16px;background:white;padding:22px;min-width:0}button,select,input{font:inherit;padding:11px 14px;border:1px solid #d4dfda;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:#096852;color:white;border:0;font-weight:600}button:hover{background:#11463e}.grid,#stats{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin:18px 0}#stats{grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:clamp(20px,3vw,29px);letter-spacing:-1px;margin:8px 0}b{color:#13725a}.bar{height:13px;background:#eff3f2;border-radius:4px;margin:8px 0 19px;overflow:hidden}.bar div{height:100%;background:#167961}form{display:flex;gap:6px;margin:16px 0}form input{flex:1;min-width:0}article{padding:14px;background:#f1f7f4;border-left:3px solid #64b395;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 5px;border-bottom:1px solid #edf1ef}td:first-child,th:first-child{text-align:left}main{padding-bottom:50px}.scroll{overflow:auto}#file{font-size:13px;width:100%}@media(max-width:740px){.grid,#stats{grid-template-columns:1fr}header small{display:none}main{padding:0 12px 30px}section{padding:15px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142e33;font:15px system-ui}main,header div{max-width:1120px;padding:0 24px;margin:auto}header{background:#102e33;color:white}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:74px;font-size:19px;font-weight:650}i{color:#82e6bd;font-style:normal}small,label{font-size:13px;font-weight:500;color:#536969}header small{color:#abe3d2}h1{font-size:34px;letter-spacing:-1.3px;margin:32px 0 6px}h2{font-size:18px;margin:0 0 16px}p{line-height:1.55;margin:6px 0 14px}section{border:1px solid #dfe6e2;border-radius:16px;background:white;padding:22px;min-width:0}button,select,input{font:inherit;padding:11px 14px;border:1px solid #d4dfda;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:#096852;color:white;border:0;font-weight:600}button:hover{background:#11463e}.grid,#stats{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin:18px 0}#stats{grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:clamp(20px,3vw,29px);letter-spacing:-1px;margin:8px 0}b{color:#13725a}.bar{height:13px;background:#eff3f2;border-radius:4px;margin:8px 0 19px;overflow:hidden}.bar div{height:100%;background:#167961}form{display:flex;gap:6px;margin:16px 0}form input{flex:1;min-width:0}article a{display:block;color:#096852;margin-top:8px}article{padding:14px;background:#f1f7f4;border-left:3px solid #64b395;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 5px;border-bottom:1px solid #edf1ef}td:first-child,th:first-child{text-align:left}main{padding-bottom:50px}.scroll{overflow:auto}#file{font-size:13px;width:100%}@media(max-width:740px){.grid,#stats{grid-template-columns:1fr}header small{display:none}main{padding:0 12px 30px}section{padding:15px}}
 </style>
 <header><div><span><i>▥</i> &nbsp;Finance Assistant</span><small>Research workspace</small></div></header>
 <main><div class="flex"><div><h1>Company overview</h1><p>SEC filings · USD millions · FY 2025</p></div><select aria-label="Company" id="company"></select></div>
 <div id="stats"></div><div class="grid"><section><h2>Revenue by year</h2><p><a id="filing" target="_blank" rel="noopener"></a></p><div id="chart"></div><h2>Compare companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue</th><th>Net income</th><th>Margin</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>Net margin = net income ÷ revenue. Apple’s FY 2025 ended September 27 and Microsoft’s ended June 30. Growth compares each company with its prior year.</small></p></section>
 <section><h2>Report search</h2><p id="source"></p><input id="file" aria-label="Choose a public PDF" type="file" accept=".pdf"><p><small id="hint">Use public PDFs only. PDF text stays in this tab. The PDF reader loads from jsDelivr. Charts stay on the selected company.</small></p>
-<form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div></main>
+<small>Try “Compare Apple and Microsoft net margins in 2025” or search a PDF by metric and year.</small><form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div></main>
 <script>
 const $=id=>document.getElementById(id),demo={Apple:[383285,391035,416161,112010],Microsoft:[211915,245122,281724,101832]},income={Apple:[96995,93736,112010],Microsoft:[72361,88136,101832]},filing={Apple:'https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm',Microsoft:'https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm'}
 let pages=[],version=0
@@ -25,19 +25,72 @@ function draw(){
  ])
  search()
 }
+function normalize(value){
+ return value.toLowerCase().replace(/\bfy\s*(20\d\d)/g,'$1')
+ .replace(/\b(net sales|sales|turnover|top line)\b/g,'revenue')
+ .replace(/\b(profit margin|net profit margin|net margin)\b/g,'margin')
+ .replace(/\b(net profit|net income|earnings|bottom line)\b/g,'income')
+ .replace(/\b(cash from operations|net cash provided by operating activities|operating cash flow)\b/g,'operatingcash')
+ .replace(/\b(research and development|r&d)\b/g,'researchcost')
+ .replace(/\b(capital expenditures?|capex)\b/g,'capex')
+}
+function rank(question,documents,builtin){
+ const tokenize=s=>normalize(s).match(/[\p{L}\d]+/gu)||[]
+ const terms=[...new Set(tokenize(question.replace(/margins/gi,'margin')).filter(w=>!'what was were the in of is for did how much a and to have report compare between vs'.split(' ').includes(w)))]
+ const dates=terms.filter(t=>/^20\d\d$/.test(t))
+ const metrics=terms.filter(t=>['revenue','margin','income'].includes(t))
+ if(builtin){
+  const companies=Object.keys(demo).filter(name=>terms.includes(name.toLowerCase()))
+  if(!companies.length)companies.push($('company').value)
+  if(!metrics.length||dates.some(d=>+d<2023||+d>2025)||terms.some(t=>['operating','gross','tax','eps','quarter','quarterly','growth','debt','ebitda','diluted','assets','capex','operatingcash'].includes(t)))return []
+  const hits=[]
+  for(const name of companies){
+   for(const year of dates.length?dates:['2025','2024','2023']){
+    const i=+year-2023,r=demo[name][i],n=income[name][i]
+    for(const metric of metrics){
+     const result=metric==='margin'?'net margin was '+(n*100/r).toFixed(2)+'% (calculated)':(metric==='income'?'net income':'revenue')+' was $'+(metric==='income'?n:r).toLocaleString('en-US')+' million'
+     hits.push({name,text:name+' FY '+year+' '+result+'.'})
+    }
+   }
+  }
+  return hits
+ }
+ const chunks=[]
+ for(const [index,page] of documents.entries()){
+  for(let i=0;i<page.length;i+=420){
+   const text=page.slice(i,i+520),tokens=tokenize(text),counts=new Map()
+   for(const t of tokens)counts.set(t,(counts.get(t)||0)+1)
+   chunks.push({page:index+1,text,counts,size:tokens.length})
+   if(i+520>=page.length)break
+  }
+ }
+ const avg=chunks.reduce((s,c)=>s+c.size,0)/chunks.length||1
+ const weights=terms.map(t=>Math.log((1+chunks.length)/(.5+chunks.filter(c=>c.counts.has(t)).length)))
+ const hits=[]
+ for(const c of chunks){
+  if(dates.length&&!dates.some(d=>c.counts.has(d)))continue
+  if(!terms.some(t=>!dates.includes(t)&&c.counts.has(t)))continue
+  c.score=terms.reduce((s,t,i)=>{
+   const tf=c.counts.get(t)||0
+   return s+weights[i]*tf*2.2/(tf+1.2*(.25+.75*c.size/avg))
+  },0)
+  hits.push(c)
+ }
+ const seen=new Set()
+ return hits.sort((a,b)=>b.score-a.score).filter(c=>{
+  if(seen.has(c.text))return false
+  seen.add(c.text);return true
+ }).slice(0,4)
+}
 async function search(){
  const id=++version,q=$('q').value.trim();$('results').replaceChildren();$('status').textContent='Searching…'
  if(!q||!pages.length){$('status').textContent='Choose a report and enter a question.';return}
  try{
-  const words=s=>s.toLowerCase().replace(/fy *(20[0-9]{2})/g,'$1').replace(/\b(net sales|sales|turnover)\b/g,'revenue').replace(/\b(net profit|earnings)\b/g,'net income').match(/[\p{L}\d]+/gu)||[]
- const terms=[...new Set(words(q).filter(w=>!'what was were the in of is for did how much a and to have report'.split(' ').includes(w)))]
- const chunks=pages.flatMap((p,i)=>(p.match(/[\s\S]{1,500}/g)||[]).map(text=>({text,page:i+1,t:new Set(words(text))})))
- if(!$('file').value&&!terms.some(w=>['income','revenue','margin'].includes(w))){$('status').textContent='Search revenue, net income or net margin for FY 2023–2025.';return}
- const weights=terms.map(w=>1+Math.log((1+chunks.length)/(1+chunks.filter(x=>x.t.has(w)).length)))
- const mode='Matching passages',rows=chunks.map(x=>({...x,s:terms.reduce((s,w,i)=>s+(x.t.has(w)?weights[i]:0),0)})).filter(x=>x.s&&($('file').value||terms.filter(w=>['income','margin','revenue','apple','microsoft'].includes(w)||/^20[0-9]{2}$/.test(w)).every(w=>x.t.has(w)))).sort((a,b)=>b.s-a.s).slice(0,3)
+ const builtin=!$('file').value
+ const rows=rank(q,pages,builtin),mode=builtin?'Filing figures':'Ranked PDF passages'
  if(id!==version)return
- $('status').textContent=rows.length?mode+' · Check figures against the original.':'No matching evidence found.'
- for(const r of rows){let a=document.createElement('article');a.textContent=($('file').value?'Page '+r.page:'FY 2025 Form 10-K · Financial statements')+'\n'+r.text;$('results').append(a)}
+ $('status').textContent=rows.length?mode+' · Check figures against the original.':builtin?'Try revenue, net income or net margin for FY 2023–2025.':'No matching evidence found.'
+ for(const r of rows){let a=document.createElement('article');a.textContent=(builtin?'FY 2025 Form 10-K · Financial statements':'Page '+r.page)+'\n'+r.text;if(r.name){let link=document.createElement('a');link.href=filing[r.name];link.target='_blank';link.rel='noopener';link.textContent='Open '+r.name+' filing ↗';a.append(link)}$('results').append(a)}
  }catch(e){if(version===id)$('status').textContent=e.message}
 }
 $('file').onchange=async()=>{

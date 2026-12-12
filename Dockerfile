@@ -1,7 +1,9 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY requirements.txt .
+COPY requirements*.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+ARG WITH_AI=0
+RUN if [ "$WITH_AI" = "1" ]; then pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements-ai.txt; fi
 RUN useradd -m -u 1000 analyst
 COPY app.py index.html ./
 USER analyst
