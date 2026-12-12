@@ -52,3 +52,19 @@ assert(box.rank('Apple growth in 2025',[],true)[0].text.includes('6.43%'))
 assert.equal(box.rank('Example income 2022',[],true).length,1)
 assert.equal(box.rank('Unknown income 2022',[],true).length,0)
 assert.equal(box.excerpts('Report highlights',['Revenue increased.','Material risks are listed.']).length,2)
+els.company.value='Apple'
+els.company.onchange()
+els.metric.value='margin'
+els.yearPick.value='1'
+els.align.checked=true
+els.yearPick.onchange()
+assert(els.detail.textContent.includes('24.0%'))
+assert(els.stats.innerHTML.includes('$391,035M'))
+assert(els.chart.innerHTML.includes('Select 2023'))
+assert(els.compare.innerHTML.includes('No 2024 record'))
+els.yearPick.value='0'
+els.metric.value='growth'
+els.metric.onchange()
+assert(els.detail.textContent.includes('—'))
+assert(els.compare.innerHTML.includes('No 2023 record'))
+assert.equal(box.series([{year:2021,r:8},{year:2023,r:20}],'growth')[1],null)

@@ -18,6 +18,14 @@ Search annual filings, compare company performance, and trace each figure to its
 
 Filter by company name or ticker to find the SEC identifier (CIK), first and last period ends, and number of annual periods available. The directory groups tickers by CIK. For example, Alphabet’s GOOG and GOOGL share one issuer. The workbook reflects the linked snapshot and does not refresh automatically.
 
+## Interactive KPIs
+
+A stock ticker is a short code that identifies a security on an exchange. For example, enter `AAPL` for Apple or `MSFT` for Microsoft.
+
+In the [interactive dashboard source](static/index.html), choose a KPI to chart revenue, net income, net margin or year-over-year revenue growth. Select a bar or use the year selector to inspect a fiscal year. Turn on **Match the selected year across companies** to flag missing records. Check the filing dates because fiscal years can end in different months.
+
+Try Apple’s net margin. Select 2024 and then 2025. Net income divided by revenue rose from 24.0% to 26.9%, a gain of about 2.9 percentage points. Growth requires two consecutive years of revenue.
+
 ## Dashboard walkthrough
 
 Find `TSLA`, compare Apple and Tesla’s 2025 net margins, then ask **“And 2024?”** to keep both companies and change the year. Follow the SEC links to check each company’s fiscal period.
@@ -122,6 +130,14 @@ For other companies, upload a text PDF and check the suggested amounts and page 
 | Evidence selection | Qwen chooses a passage number or abstains | Requires a validated adapter and inference server |
 
 The public site runs without an LLM. The experiment trains evidence selection only. Generating free-form answers with citation verification remains future work.
+
+## Experimental Qwen 1.5B training
+
+[Open the v3 notebook in Colab](https://colab.research.google.com/github/naineshthummar/finance-assistant/blob/main/v3/experiment.ipynb) with a GPU runtime and run the cells in order. Download `finance-v3.zip` before closing the runtime. This experimental adapter is separate from the existing 0.5B setup and the public dashboard.
+
+The [dataset builder](v3/dataset.py) generates 10,000 training examples and 500 each for validation and testing. Issuers are separate across splits. Tasks include lookups, ratios, short summaries, loss and revenue-decline flags, comparisons, tables, evidence selection and declining unsupported questions. These are template-generated exercises based on SEC figures. They do not measure performance on arbitrary PDF narratives.
+
+QLoRA freezes the quantized base model and trains 1,089,536 adapter parameters (about 0.071%). This saves GPU memory. Evaluate the adapter against the base model before using it as a replacement.
 
 ## Cloud model and evaluation
 
