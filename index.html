@@ -6,7 +6,16 @@
 <main><div class="flex"><div><h1>Company overview</h1><p>SEC filings · USD millions · FY 2025</p></div><select aria-label="Company" id="company"></select></div>
 <div id="stats"></div><div class="grid"><section><h2>Revenue by year</h2><p><a id="filing" target="_blank" rel="noopener"></a></p><div id="chart"></div><h2>Compare companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue</th><th>Net income</th><th>Margin</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>Net margin = net income ÷ revenue. Apple’s FY 2025 ended September 27 and Microsoft’s ended June 30. Growth compares each company with its prior year.</small></p></section>
 <section><h2>Report search</h2><p id="source"></p><input id="file" aria-label="Choose a public PDF" type="file" accept=".pdf"><p><small id="hint">Use public PDFs only. Uploads go to the server for text extraction. Charts stay on the selected company.</small></p>
-<form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div></main>
+<form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div><section id="annualPanel" hidden>
+<h2>SEC calculator</h2>
+<p>Choose a ticker and the calendar year in which the fiscal period ended. Amounts are in USD millions.</p>
+<form id="annualForm" style="flex-wrap:wrap">
+<input aria-label="Stock ticker" id="symbol" value="AAPL" required maxlength="16" style="width:7em">
+<input aria-label="Period ending year" id="endYear" type="number" value="2025" min="1900" max="2100" required style="width:7em">
+<select aria-label="Financial metric" id="measure"><option value="margin">Net margin</option><option value="growth">Revenue growth</option><option value="summary">Annual summary</option><option value="revenue">Revenue</option><option value="net income">Net income</option></select>
+<button>Calculate</button></form>
+<p id="annualResult" aria-live="polite"></p></section>
+</main>
 <script>
 const $=id=>document.getElementById(id),demo={Apple:[383285,391035,416161,112010],Microsoft:[211915,245122,281724,101832]},income={Apple:[96995,93736,112010],Microsoft:[72361,88136,101832]},filing={Apple:'https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm',Microsoft:'https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm'},online=location.protocol.startsWith('http')
 let pages=[],version=0
@@ -48,4 +57,24 @@ $('file').onchange=async()=>{
 }
 if(!online){$('file').hidden=true;$('hint').textContent='Offline · Run the server for PDF uploads and ranked search.'}
 $('company').onchange=draw;document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};draw()
+$('annualPanel').hidden=!online
+$('annualForm').onsubmit=async e=>{
+ e.preventDefault()
+ const result=$('annualResult'),button=e.target.querySelector('button')
+ const ticker=$('symbol').value.toUpperCase(),year=Number($('endYear').value),metric=$('measure').value
+ button.disabled=true
+ result.textContent='Checking SEC figures…'
+ try{
+  const data=await post('/annual',JSON.stringify({ticker,year,metric}))
+  result.textContent=ticker+' · '+year+' · '+data.answer
+  for(const s of data.sources)for(const url of s.filings){
+   const a=document.createElement('a')
+   a.href=url
+   a.textContent=' ['+s.row+'] SEC filing · '+s.end+' ↗'
+   a.target='_blank'
+   a.rel='noopener'
+   result.append(document.createElement('br'),a)
+  }
+ }catch(err){result.textContent=err.message}finally{button.disabled=false}
+}
 </script></html>

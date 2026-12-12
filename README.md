@@ -131,6 +131,34 @@ For other companies, upload a text PDF and check the suggested amounts and page 
 
 The public site runs without an LLM. The experiment trains evidence selection only. Generating free-form answers with citation verification remains future work.
 
+## SEC calculator and Qwen evaluation
+
+Run the server or Docker app and scroll to **SEC calculator**. Enter AAPL, 2025 and Net margin to see 26.92% with a filing link. The static Space has its own dashboard. This calculator uses the repository's companies.json snapshot and needs no GPU. The year refers to the period end.
+
+POST to `/annual` with `{"ticker":"AAPL","year":2025,"metric":"growth"}`. Supported metrics are `revenue`, `net income`, `margin`, `growth` and `summary`. Python retrieves one or two annual records, calculates with decimal arithmetic and attaches SEC links. It rejects missing or ambiguous years.
+
+For an optional local Qwen cross-check, install the AI dependencies and set ANNUAL_ADAPTER to the extracted v3 adapter directory before starting uvicorn. This loads Qwen2.5-1.5B-Instruct on demand and supplies only the retrieved table and question. The API reports matched, overridden, unavailable or disabled. The calculator always supplies the displayed number. The PDF selector still uses its separate v2 adapter.
+
+### Evaluation scope
+
+The initial Colab run on generated table questions produced these strict text matches, including citation and formatting requirements.
+
+| Run | Exact matches |
+| --- | --- |
+| Base model, test | 0/500 |
+| Fine-tuned v3, validation | 281/500 |
+| Fine-tuned v3, test | 282/500 (56.4%) |
+
+The subsequent rule-based calculator matched 250 of 250 routed test questions (100 lookups, 75 ratios and 75 summaries). It also matched 250 of 250 routed validation questions. This checks supplied table arithmetic and formatting on known templates. It covers half the questions and does not test retrieval, PDF reasoning or general model accuracy. The rules were developed with access to the templates and examples. A combined score requires the saved model predictions.
+
+Run from the repository root with Python 3.12.
+
+    python v3/dataset.py
+    python score_financial.py test.jsonl
+    python score_financial.py v3-final.json
+
+The last command requires the Colab evaluation file. It reuses original model predictions on unrouted questions and reports strict and tolerance-based matches separately. Tolerance allows 0.01 percentage point per percentage with unchanged sign, wording, citations and monetary amounts. This replay does not test the new optional prompt.
+
 ## Experimental Qwen 1.5B training
 
 [Open the v3 notebook in Colab](https://colab.research.google.com/github/naineshthummar/finance-assistant/blob/main/v3/experiment.ipynb) with a GPU runtime and run the cells in order. Download `finance-v3.zip` before closing the runtime. This experimental adapter is separate from the existing 0.5B setup and the public dashboard.

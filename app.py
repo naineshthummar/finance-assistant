@@ -122,3 +122,63 @@ def ask(body:Question):
         y=model.generate(x,max_new_tokens=3,do_sample=False)
         answer=tok.decode(y[0,len(x[0]):],skip_special_tokens=True).strip()
     return dict(mode="Qwen selection",rows=rows[int(answer)-1:int(answer)] if answer in ("1","2","3","4") else [])
+
+
+from typing import Literal
+from financial import calculate, retrieve_records, table_prompt
+
+
+class AnnualQuestion(BaseModel):
+    ticker: str = Field(pattern=r'^[A-Za-z0-9.-]{1,16}$')
+    year: int = Field(ge=1900, le=2100)
+    metric: Literal['margin', 'growth', 'summary', 'revenue', 'net income']
+
+
+@lru_cache(maxsize=1)
+def load_annual():
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    from peft import PeftModel
+    base = 'Qwen/Qwen2.5-1.5B-Instruct'
+    model = AutoModelForCausalLM.from_pretrained(base)
+    return AutoTokenizer.from_pretrained(base), PeftModel.from_pretrained(
+        model, os.environ['ANNUAL_ADAPTER']).eval()
+
+
+def verify_annual(records, metric, expected):
+    # The v3 adapter is independent of the smaller PDF evidence selector.
+    c = records[-1]
+    question = {
+        'margin': f'Calculate net margin for {c.ticker} in the period ending {c.end}.',
+        'growth': f'How much did {c.ticker} revenue change year over year?',
+        'summary': f'Summarize the latest {c.ticker} figures and revenue trend.'
+    }.get(metric, f'Find {metric} for {c.ticker} at {c.end}.')
+    system = ('Use only the supplied annual rows. Money is in USD millions. '
+              'Cite each supporting row as [1] or [2]. Use two decimals for percentages. '
+              'Include the sign for growth. Give only the answer. Abstain if unsupported.')
+    with lock:
+        tok, model = load_annual()
+        ids = tok.apply_chat_template([
+            dict(role='system', content=system),
+            dict(role='user', content=table_prompt(records, question))
+        ], add_generation_prompt=True, return_tensors='pt', return_dict=False)
+        out = model.generate(ids, max_new_tokens=96, do_sample=False)
+        draft = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip()
+    return 'matched' if draft == expected else 'overridden'
+
+
+@app.post('/annual')
+def annual(body: AnnualQuestion):
+    try:
+        records, sources = retrieve_records(body.ticker, body.year, body.metric)
+        answer = calculate(body.metric, records[-1], records[0] if len(records)>1 else None)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(503, 'Annual snapshot unavailable.') from exc
+    status = 'disabled'
+    if os.getenv('ANNUAL_ADAPTER'):
+        try:
+            status = verify_annual(records, body.metric, answer)
+        except (ImportError, ValueError, RuntimeError, OSError):
+            status = 'unavailable'
+    return dict(answer=answer, sources=sources, model_check=status)
