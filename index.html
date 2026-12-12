@@ -12,7 +12,8 @@
 <form id="annualForm" style="flex-wrap:wrap">
 <input aria-label="Stock ticker" id="symbol" value="AAPL" required maxlength="16" style="width:7em">
 <input aria-label="Period ending year" id="endYear" type="number" value="2025" min="1900" max="2100" required style="width:7em">
-<select aria-label="Financial metric" id="measure"><option value="margin">Net margin</option><option value="growth">Revenue growth</option><option value="summary">Annual summary</option><option value="revenue">Revenue</option><option value="net income">Net income</option></select>
+<select aria-label="Financial metric" id="measure"><option value="margin">Net margin</option><option value="compare">Compare net margins</option><option value="growth">Revenue growth</option><option value="summary">Annual summary</option><option value="revenue">Revenue</option><option value="net income">Net income</option></select>
+<input id="peer" aria-label="Second stock ticker" placeholder="Second ticker" value="MSFT" maxlength="16" style="width:9em" hidden disabled required>
 <button>Calculate</button></form>
 <p id="annualResult" aria-live="polite"></p></section>
 </main>
@@ -58,6 +59,12 @@ $('file').onchange=async()=>{
 if(!online){$('file').hidden=true;$('hint').textContent='Offline · Run the server for PDF uploads and ranked search.'}
 $('company').onchange=draw;document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};draw()
 $('annualPanel').hidden=!online
+function syncPeer(){
+ const compare=$('measure').value==='compare'
+ $('peer').hidden=$('peer').disabled=!compare
+}
+$('measure').onchange=syncPeer
+syncPeer()
 $('annualForm').onsubmit=async e=>{
  e.preventDefault()
  const result=$('annualResult'),button=e.target.querySelector('button')
@@ -65,12 +72,12 @@ $('annualForm').onsubmit=async e=>{
  button.disabled=true
  result.textContent='Checking SEC figures…'
  try{
-  const data=await post('/annual',JSON.stringify({ticker,year,metric}))
-  result.textContent=ticker+' · '+year+' · '+data.answer
+  const data=await post('/annual',JSON.stringify({ticker,year,metric,peer:metric==='compare'?$('peer').value.trim().toUpperCase():undefined}))
+  result.textContent=(metric==='compare'?'':ticker+' · '+year+' · ')+data.answer
   for(const s of data.sources)for(const url of s.filings){
    const a=document.createElement('a')
    a.href=url
-   a.textContent=' ['+s.row+'] SEC filing · '+s.end+' ↗'
+   a.textContent=' ['+s.row+'] '+s.ticker+' SEC filing · '+s.end+' ↗'
    a.target='_blank'
    a.rel='noopener'
    result.append(document.createElement('br'),a)

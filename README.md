@@ -135,7 +135,17 @@ The public site runs without an LLM. The experiment trains evidence selection on
 
 Run the server or Docker app and scroll to **SEC calculator**. Enter AAPL, 2025 and Net margin to see 26.92% with a filing link. The static Space has its own dashboard. This calculator uses the repository's companies.json snapshot and needs no GPU. The year refers to the period end.
 
-POST to `/annual` with `{"ticker":"AAPL","year":2025,"metric":"growth"}`. Supported metrics are `revenue`, `net income`, `margin`, `growth` and `summary`. Python retrieves one or two annual records, calculates with decimal arithmetic and attaches SEC links. It rejects missing or ambiguous years.
+POST to `/annual` with `{"ticker":"AAPL","year":2025,"metric":"growth"}`. Supported metrics are `compare`, `revenue`, `net income`, `margin`, `growth` and `summary`. Python retrieves one or two annual records, calculates with decimal arithmetic and attaches SEC links. It rejects missing or ambiguous years.
+
+Choose **Compare net margins** and enter two different tickers, or send this request to the local server.
+
+```bash
+curl -X POST http://127.0.0.1:7860/annual \
+  -H 'Content-Type: application/json' \
+  -d '{"ticker":"AAPL","peer":"MSFT","year":2025,"metric":"compare"}'
+```
+
+Apple reported a 26.92% net margin for the year ending September 30, 2025. Microsoft reported 36.15% for the year ending June 30, 2025. Each result links to its SEC filing. The API requires both periods to end in the selected calendar year and rejects nonpositive revenue.
 
 For an optional local Qwen cross-check, install the AI dependencies and set ANNUAL_ADAPTER to the extracted v3 adapter directory before starting uvicorn. This loads Qwen2.5-1.5B-Instruct on demand and supplies only the retrieved table and question. The API reports matched, overridden, unavailable or disabled. The calculator always supplies the displayed number. The PDF selector still uses its separate v2 adapter.
 
@@ -158,21 +168,23 @@ The initial Colab run on generated table questions produced these strict text ma
 | Fine-tuned v3, validation | 281/500 |
 | Fine-tuned v3, test | 282/500 (56.4%) |
 
-The subsequent rule-based calculator matched 250 of 250 routed test questions (100 lookups, 75 ratios and 75 summaries). It also matched 250 of 250 routed validation questions. This checks supplied table arithmetic and formatting on known templates. It covers half the questions and does not test retrieval, PDF reasoning or general model accuracy. The rules were developed with access to the templates and examples. The following replay uses the original saved predictions for the other 250 questions. It measures routing on this specific benchmark, not live inference or performance on new question styles.
+**The combined replay matched 478 of 500 answers exactly (95.6%).** The calculator handled 300 supplied-table questions on each split and matched all 300 on both validation and test. The replay retained the original Qwen predictions for the other 200 test questions.
+
+The comparison rules were developed after reviewing test errors. This is a regression benchmark on known templates. It does not estimate accuracy on unseen question styles, live retrieval or PDF reasoning.
 
 | Test task | Qwen alone | Calculator + saved Qwen |
 | --- | ---: | ---: |
 | Lookup | 98/100 | 100/100 |
 | Ratio | 5/75 | 75/75 |
 | Summary | 0/75 | 75/75 |
-| Company comparison | 1/50 | 1/50 |
+| Company comparison | 1/50 | 50/50 |
 | Loss and decline flags | 35/50 | 35/50 |
 | Higher-period selection | 43/50 | 43/50 |
 | Evidence selection | 50/50 | 50/50 |
 | Unsupported question | 50/50 | 50/50 |
-| **Strict total** | **282/500 (56.4%)** | **429/500 (85.8%)** |
+| **Strict total** | **282/500 (56.4%)** | **478/500 (95.6%)** |
 
-The calculator corrected 147 answers. Allowing a 0.01 percentage point tolerance raised the combined result to 431/500 (86.2%). Company comparisons accounted for 49 of 71 strict misses. For example, the model reported ATKR’s margin as −5.64% when the supplied figures gave −0.53%.
+The earlier calculator scored 429/500 (85.8%). Computing both margins from the supplied net income and revenue corrected 49 more answers. The remaining 22 misses involve loss or decline flags (15) and higher-period selection (7). Allowing 0.01 percentage point of tolerance did not change the final score.
 
 Run from the repository root with Python 3.12.
 

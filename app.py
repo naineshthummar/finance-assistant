@@ -125,13 +125,14 @@ def ask(body:Question):
 
 
 from typing import Literal
-from financial import calculate, retrieve_records, table_prompt
+from financial import calculate, compare_margins, retrieve_records, table_prompt
 
 
 class AnnualQuestion(BaseModel):
     ticker: str = Field(pattern=r'^[A-Za-z0-9.-]{1,16}$')
     year: int = Field(ge=1900, le=2100)
-    metric: Literal['margin', 'growth', 'summary', 'revenue', 'net income']
+    peer: str | None = Field(default=None, pattern=r'^[A-Za-z0-9.-]{1,16}$')
+    metric: Literal['compare', 'margin', 'growth', 'summary', 'revenue', 'net income']
 
 
 @lru_cache(maxsize=1)
@@ -148,6 +149,7 @@ def verify_annual(records, metric, expected):
     # The v3 adapter is independent of the smaller PDF evidence selector.
     c = records[-1]
     question = {
+        'compare': f'Compare {records[0].ticker} and {c.ticker} net margins for the periods shown.',
         'margin': f'Calculate net margin for {c.ticker} in the period ending {c.end}.',
         'growth': f'How much did {c.ticker} revenue change year over year?',
         'summary': f'Summarize the latest {c.ticker} figures and revenue trend.'
@@ -170,7 +172,15 @@ def verify_annual(records, metric, expected):
 def annual(body: AnnualQuestion):
     try:
         records, sources = retrieve_records(body.ticker, body.year, body.metric)
-        answer = calculate(body.metric, records[-1], records[0] if len(records)>1 else None)
+        if body.metric == 'compare':
+            if not body.peer or body.peer.upper() == body.ticker.upper():
+                raise ValueError('Choose two different tickers.')
+            peer, citations = retrieve_records(body.peer, body.year, 'margin', start=2)
+            records.extend(peer)
+            sources.extend(citations)
+            answer = compare_margins(*records)
+        else:
+            answer = calculate(body.metric, records[-1], records[0] if len(records)>1 else None)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     except OSError as exc:

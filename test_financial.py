@@ -44,3 +44,33 @@ class Financial(unittest.TestCase):
                      prediction='0',answer='ABC reported 120 million USD in revenue [1].')]
         self.assertEqual(audit(rows)['combined_exact'],1)
         self.assertEqual(audit(rows)['model_exact'],0)
+
+
+class Comparison(unittest.TestCase):
+    def setUp(self):
+        self.body = dict(ticker='abc', peer='XYZ', year=2024, metric='compare')
+        self.rows = ('Ticker | Period end | Revenue | Net income\n'
+                     '[1] XYZ | 2024-06-30 | 300 | 4\n'
+                     '[2] ABC | 2024-12-31 | 120 | -12\n')
+        self.expected = 'ABC (2024-12-31): -10.00%. XYZ (2024-06-30): 1.33% [1] [2].'
+
+    def test_reverse_rows(self):
+        self.assertEqual(route(self.rows+'Compare ABC and XYZ net margins for the periods shown.'), self.expected)
+
+    def test_reject_unsupported(self):
+        question = 'Compare ABC and XYZ net margins for the periods shown.'
+        for text in [self.rows.replace('300 |','0 |')+question, self.rows+question.replace('XYZ','DEF'),
+                     self.rows+question.replace('net margins','revenue')]:
+            self.assertIsNone(route(text))
+
+    def test_api_comparison(self):
+        peer = dict(ticker='XYZ', cik=456, years=[
+            dict(end='2024-06-30', r=[300,'02-24'], n=[4,'02-24'])])
+        with patch('financial.directory', return_value=dict(sample, XYZ=peer)):
+            result = client.post('/annual', json=self.body).json()
+            self.assertEqual(result['answer'], self.expected)
+            self.assertEqual([(r['row'],r['ticker']) for r in result['sources']], [(1,'ABC'),(2,'XYZ')])
+            self.assertIn('/456/0224/',result['sources'][1]['filings'][0])
+            for bad in [None, 'ABC', 'missing']:
+                self.assertEqual(client.post('/annual',json=dict(self.body,peer=bad)).status_code,422)
+            self.assertEqual(client.post('/annual',json=dict(self.body,year=2023)).status_code,422)

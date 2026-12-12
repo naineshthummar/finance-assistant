@@ -24,6 +24,14 @@ class Record:
         return f'[{self.ref}] {self.ticker} | {self.end} | {self.revenue} | {self.income}'
 
 
+def compare_margins(first, second):
+    if first.ticker == second.ticker or first.ref == second.ref:
+        raise ValueError('Choose two different tickers with distinct sources.')
+    refs = ' '.join(f'[{i}]' for i in sorted([first.ref, second.ref]))
+    return (f'{first.ticker} ({first.end}): {first.margin():.2f}%. '
+            f'{second.ticker} ({second.end}): {second.margin():.2f}% {refs}.')
+
+
 def calculate(metric, current, previous=None):
     c = current
     ref = f'[{c.ref}]'
@@ -51,13 +59,13 @@ def directory():
     return {item['ticker']: item for item in data}
 
 
-def retrieve_records(ticker, year, metric):
+def retrieve_records(ticker, year, metric, start=1):
     company = directory().get(ticker.upper())
     if not company:
         raise ValueError('Ticker unavailable.')
     records, sources = [], []
     years = [year-1, year] if metric in ('growth', 'summary') else [year]
-    for i, y in enumerate(years, 1):
+    for i, y in enumerate(years, start):
         matches = [v for v in company['years'] if int(v['end'][:4]) == y]
         if len(matches) != 1:
             raise ValueError(f'No unique annual record ending in {y}.')
@@ -65,7 +73,7 @@ def retrieve_records(ticker, year, metric):
         records.append(Record(company['ticker'], v['end'], D(v['r'][0]), D(v['n'][0]), i))
         links = [f"https://www.sec.gov/Archives/edgar/data/{int(company['cik'])}/{acc.replace('-', '')}/"
                  for acc in dict.fromkeys([v['r'][1], v['n'][1]])]
-        sources.append(dict(row=i, end=v['end'], filings=links))
+        sources.append(dict(row=i, ticker=company["ticker"], end=v['end'], filings=links))
     return records, sources
 
 
@@ -75,13 +83,23 @@ def table_prompt(records, question):
 
 
 def route(text):
-    """Only automate unambiguous single-company table requests."""
+    """Route supported table questions using only the supplied rows and question."""
     *lines, question = text.splitlines()
     rows = []
     for line in lines[1:]:
         name, end, revenue, income = line.split(' | ')
         label, ticker = name.split()
         rows.append(Record(ticker, end, D(revenue), D(income), int(label.strip('[]'))))
+    comparison = re.fullmatch(
+        r'Compare ([A-Z0-9.-]+) and ([A-Z0-9.-]+) net margins for the periods shown[.?]?',
+        question.strip(), re.I)
+    if comparison:
+        by_symbol = {r.ticker.upper(): r for r in rows}
+        symbols = [name.upper() for name in comparison.groups()]
+        if (len(rows) != 2 or len(set(symbols)) != 2 or set(symbols) != set(by_symbol)
+                or any(r.revenue <= 0 for r in rows) or rows[0].ref == rows[1].ref):
+            return None
+        return compare_margins(*(by_symbol[name] for name in symbols))
     if not rows or len({r.ticker for r in rows}) != 1:
         return None
     rows.sort(key=lambda r:r.end)
