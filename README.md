@@ -10,6 +10,14 @@ Search annual filings, compare company performance, and trace each figure to its
 
 **[Open the live dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)** · **[Watch the 36-second demo](https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/media/finance-assistant.mp4)** · [Download MP4](https://github.com/naineshthummar/finance-assistant/raw/refs/heads/main/media/finance-assistant.mp4)
 
+## Company directory
+
+**3,857 distinct SEC issuers · 4,538 ticker records · Up to five annual periods per issuer**
+
+[Download the searchable Excel directory](https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/data/Finance-Assistant-Companies.xlsx) · [Browse the source data](https://github.com/naineshthummar/finance-assistant/blob/e9d731b474b8e6fe2d9d0f453e5d70b52aea2eb1/companies.json)
+
+Filter by company name or ticker to find the SEC identifier (CIK), first and last period ends, and number of annual periods available. The directory groups tickers by CIK. For example, Alphabet’s GOOG and GOOGL share one issuer. The workbook reflects the linked snapshot and does not refresh automatically.
+
 ## Dashboard walkthrough
 
 Find `TSLA`, compare Apple and Tesla’s 2025 net margins, then ask **“And 2024?”** to keep both companies and change the year. Follow the SEC links to check each company’s fiscal period.
@@ -91,7 +99,7 @@ Look for **Qwen selection** in the response. The model selects a retrieved excer
 
 ## Search and compare
 
-Use **Find company** with a ticker such as TSLA or NVDA, or search a name. Add both before asking “Compare TSLA and NVDA revenue in 2025”. The comparison table uses the last available period for each issuer. Check the end dates before comparing. The bundled Apple and Microsoft examples cover FY 2023–2025. The searchable index loads on demand and covers 4,538 ticker records in the first successful build. Multiple securities can represent one company.
+Use **Find company** with a ticker such as TSLA or NVDA, or search a name. Add both before asking “Compare TSLA and NVDA revenue in 2025”. The comparison table uses the last available period for each issuer. Check the end dates before comparing. The bundled Apple and Microsoft examples cover FY 2023–2025. The searchable index loads on demand.
 
 The [refresh workflow](.github/workflows/filings.yml) runs on demand or when its inputs change. [refresh.py](refresh.py) joins [CIK mappings](https://github.com/jadchaar/sec-cik-mapper) to a [public SEC statement snapshot](https://huggingface.co/datasets/erlenbusch/sec-edgar). It selects up to five annual periods from 2021–2026 where a 10-K or amendment contains both an unambiguous supported revenue tag and net income in USD. Period labels use the dataset's year-end dates, which can be normalized to month-end. Check original filings for exact dates and accounting definitions. Coverage varies and prices are not included.
 
