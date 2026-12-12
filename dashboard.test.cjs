@@ -27,3 +27,21 @@ assert.equal(box.rank('turnover FY2025',pdf,false)[0].page,2)
 assert.equal(box.rank('operating cash flow',pdf,false)[0].page,3)
 assert.equal(box.rank('debt 2025',pdf,false).length,0)
 assert.equal(box.rank('gross margin 2025',[],true).length,0)
+box.selectRecord({ticker:'TEST',name:'Example & Co',cik:456,years:[{end:'2022-12-31',r:[10,'0000000456-23-000001'],n:[-2,'0000000456-23-000001']},{end:'2023-12-31',r:[12,'0000000456-24-000001'],n:[1,'0000000456-24-000001']}]})
+assert(els.stats.innerHTML.includes('20.0%'))
+assert(els.results.rows[0].includes('$12 million'))
+assert(els.filing.innerHTML.includes('/456/000000045624000001/'))
+assert.equal(box.rank('TEST income 2022',[],true)[0].text.includes('$-2'),true)
+assert.equal(box.rank('Unlisted revenue 2025',[],true).length,0)
+const [r,n]=box.candidates(['Total revenue $1,230.45','Net income (10.55)'])
+assert.equal(r.number,1230.45)
+assert.equal(n.number,-10.55)
+assert.equal(n.page,2)
+for(const field of ['issuer','sales','profit','year']) document.getElementById(field)
+els.issuer.value='Demo <b>'
+els.sales.value='200'
+els.profit.value='-20'
+els.year.value='2024'
+els.apply.onclick()
+assert(els.stats.innerHTML.includes('-10.0%'))
+assert(els.compare.innerHTML.includes('Demo &#60;b&#62;'))

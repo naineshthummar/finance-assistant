@@ -11,6 +11,16 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
+      - run: node dashboard.test.cjs
+      - run: |
+          python3 -m pip install duckdb
+          python3 - <<'PYTHON'
+          import json,urllib.request
+          meta=json.load(urllib.request.urlopen('https://huggingface.co/api/datasets/erlenbusch/sec-edgar'))
+          print(meta['siblings'])
+          path=next(s['rfilename'] for s in meta['siblings'] if s['rfilename'].endswith('.duckdb'))
+          urllib.request.urlretrieve('https://huggingface.co/datasets/erlenbusch/sec-edgar/resolve/main/'+path,'sec_edgar.duckdb')
+          PYTHON
       - run: python3 refresh.py
       - run: |
           git config user.name "github-actions[bot]"

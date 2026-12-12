@@ -1,45 +1,46 @@
-"""Build the US issuer search index from SEC calendar frames."""
-import csv, json, time, urllib.request
-from datetime import date
+"""Rebuild annual USD financials from a public SEC financial statement snapshot."""
+import csv, json, urllib.request
 from pathlib import Path
-
-def read(url):
-    for attempt in range(3):
-        time.sleep(1+attempt*3)
-        try:
-            request=urllib.request.Request(url,headers={"User-Agent":"Finance Assistant naineshthummar@users.noreply.github.com"})
-            with urllib.request.urlopen(request,timeout=45) as response:
-                return list(csv.DictReader(response.read().decode().splitlines())) if url.endswith(".csv") else json.load(response)
-        except OSError:
-            if attempt==2: raise
+import duckdb
 
 def build():
-    issuers=read("https://raw.githubusercontent.com/jadchaar/sec-cik-mapper/main/mappings/stocks/mappings.csv")
+    url="https://raw.githubusercontent.com/jadchaar/sec-cik-mapper/main/mappings/stocks/mappings.csv"
+    with urllib.request.urlopen(url,timeout=45) as response:
+        issuers=list(csv.DictReader(response.read().decode().splitlines()))
+    db=duckdb.connect("sec_edgar.duckdb",read_only=True,config={"enable_external_access":"false","threads":2,"memory_limit":"4GB"})
+    cols={row[0].lower() for row in db.execute("describe numbers").fetchall()}
+    print(cols,flush=True)
+    filters="".join(f" and coalesce(trim(cast(n.{c} as varchar)),'')=''" for c in ('coreg','segments') if c in cols)
+    rows=db.execute("""
+        SELECT s.cik, s.adsh, s.filed, n.ddate, n.tag, n.value
+        FROM numbers n JOIN submissions s ON s.adsh=n.adsh
+        WHERE s.form in ('10-K','10-K/A') AND n.uom='USD' AND n.qtrs=4
+        AND n.tag IN ('NetIncomeLoss','RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet')
+        AND n.value IS NOT NULL AND left(cast(n.ddate as varchar),4) between '2021' and '2026'
+        AND n.ddate=s.period
+    """+filters+" order by s.filed desc").fetchall()
     records={}
-    for tag in ("NetIncomeLoss","RevenueFromContractWithCustomerExcludingAssessedTax","Revenues","SalesRevenueNet"):
-        for year in range(2022,2027):
-            url=f"https://data.sec.gov/api/xbrl/frames/us-gaap/{tag}/USD/CY{year}.json"
-            try: data=read(url)["data"]
-            except urllib.error.HTTPError as error:
-                if error.code==404: continue
-                raise
-            for row in data:
-                if (row.get("start","")[:4] < "2020" or
-                    not 350 <= (date.fromisoformat(row["end"])-date.fromisoformat(row["start"])).days <= 378): continue
-                key=(row["cik"],row["start"],row["end"])
-                slot=records.setdefault(key,{})
-                slot.setdefault("n" if tag=="NetIncomeLoss" else "r",[row["val"]/1e6,row["accn"],tag])
+    for cik,acc,_,day,tag,val in rows:
+        day=str(day).replace('-','')[:8]
+        end=f"{day[:4]}-{day[4:6]}-{day[6:]}"
+        rec=records.setdefault((int(cik),end,acc),{})
+        rec.setdefault(tag,set()).add(float(val)/1e6)
     by_id={}
-    for (cik,start,end),pair in records.items():
-        if len(pair)==2 and pair["r"][0]>0:
-            by_id.setdefault(cik,[]).append(dict(start=start,end=end,**pair))
+    for (cik,end,acc),rec in records.items():
+        rev=next((k for k in ('RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet') if k in rec),None)
+        if not rev or len(rec[rev])!=1 or len(rec.get('NetIncomeLoss',[]))!=1:continue
+        r=next(iter(rec[rev]))
+        if r<=0:continue
+        by_id.setdefault(cik,{}).setdefault(end,dict(end=end,r=[r,acc,rev],n=[next(iter(rec['NetIncomeLoss'])),acc,'NetIncomeLoss']))
     output=[]
-    for company in issuers:
-        cik=int(company["CIK"])
+    for c in issuers:
+        cik=int(c["CIK"])
         if cik in by_id:
-            output.append(dict(cik=cik,ticker=company["Ticker"],name=company["Name"],years=sorted(by_id[cik],key=lambda x:x["end"])[-5:]))
-    if len(output)<500: raise RuntimeError("Insufficient matched companies")
-    print(len(output),"ticker records")
-    Path("companies.json").write_text(json.dumps(output,separators=(',',':')))
+            output.append(dict(cik=cik,ticker=c["Ticker"],name=c["Name"],years=sorted(by_id[cik].values(),key=lambda x:x["end"])[-5:]))
+    print(len(output),"ticker records",flush=True)
+    if len(output)<500:raise RuntimeError("Insufficient matched companies")
+    for item in output:
+        if item['ticker'] in ('AAPL','NVDA','TSLA','MSFT'):print(item)
+    Path("companies.json").write_text(json.dumps(output,separators=(',',':'),allow_nan=False))
 
-if __name__=="__main__": build()
+if __name__=="__main__":build()
