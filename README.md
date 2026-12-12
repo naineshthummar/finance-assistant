@@ -35,6 +35,12 @@ Find `TSLA`, compare Apple and Tesla’s 2025 net margins, then ask **“And 202
 
 The walkthrough shows the public dashboard. The optional Qwen evidence selector runs separately in the local or Colab setup.
 
+## System architecture
+
+[![SEC financial statements feed the dashboard through DuckDB and SQL. PDF passages are ranked with BM25 and MiniLM, combined by reciprocal rank fusion, then passed to a QLoRA-tuned Qwen evidence selector.](media/finance-assistant-architecture.webp)](media/finance-assistant-architecture.webp)
+
+The public dashboard uses financial data and keyword search. The Docker and Colab versions add semantic retrieval and Qwen. Qwen can select a supporting passage or abstain. The application attaches the source citation.
+
 ## Run the AI version with Docker Compose
 
 [![Docker verification](https://github.com/naineshthummar/finance-assistant/actions/workflows/docker.yml/badge.svg)](https://github.com/naineshthummar/finance-assistant/actions/workflows/docker.yml)
