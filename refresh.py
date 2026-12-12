@@ -1,5 +1,5 @@
 """Build the US issuer search index from SEC calendar frames."""
-import json, time, urllib.request
+import csv, json, time, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -9,12 +9,12 @@ def read(url):
         try:
             request=urllib.request.Request(url,headers={"User-Agent":"Finance Assistant naineshthummar@users.noreply.github.com"})
             with urllib.request.urlopen(request,timeout=45) as response:
-                return json.load(response)
+                return list(csv.DictReader(response.read().decode().splitlines())) if url.endswith(".csv") else json.load(response)
         except OSError:
             if attempt==2: raise
 
 def build():
-    issuers=read("https://www.sec.gov/files/company_tickers.json")
+    issuers=read("https://raw.githubusercontent.com/jadchaar/sec-cik-mapper/main/mappings/stocks/mappings.csv")
     records={}
     for tag in ("NetIncomeLoss","RevenueFromContractWithCustomerExcludingAssessedTax","Revenues","SalesRevenueNet"):
         for year in range(2022,2027):
@@ -34,10 +34,10 @@ def build():
         if len(pair)==2 and pair["r"][0]>0:
             by_id.setdefault(cik,[]).append(dict(start=start,end=end,**pair))
     output=[]
-    for company in issuers.values():
-        cik=company["cik_str"]
+    for company in issuers:
+        cik=int(company["CIK"])
         if cik in by_id:
-            output.append(dict(cik=cik,ticker=company["ticker"],name=company["title"],years=sorted(by_id[cik],key=lambda x:x["end"])[-5:]))
+            output.append(dict(cik=cik,ticker=company["Ticker"],name=company["Name"],years=sorted(by_id[cik],key=lambda x:x["end"])[-5:]))
     if len(output)<500: raise RuntimeError("Insufficient matched companies")
     print(len(output),"ticker records")
     Path("companies.json").write_text(json.dumps(output,separators=(',',':')))
