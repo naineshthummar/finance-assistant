@@ -21,7 +21,7 @@ jobs:
         run: |
           docker build -t search-only .
           docker run -d --name basic -p 127.0.0.1:7860:7860 search-only
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:7860/ >/dev/null
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 2 http://127.0.0.1:7860/ >/dev/null
           python3 smoke.py
           docker rm -f basic
       - name: Build AI service and verify adapter
