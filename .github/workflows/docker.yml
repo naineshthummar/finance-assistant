@@ -1,0 +1,41 @@
+name: Docker verification
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'start_ai.py', 'requirements*.txt', 'app.py', 'index.html', 'smoke.py', '.github/workflows/docker.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check Compose and install PDF fixture dependency
+        run: |
+          docker compose config --quiet
+          python3 -m pip install reportlab
+      - name: Build and verify search-only image
+        run: |
+          docker build -t search-only .
+          docker run -d --name basic -p 127.0.0.1:7860:7860 search-only
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:7860/ >/dev/null
+          python3 smoke.py
+          docker rm -f basic
+      - name: Build AI service and verify adapter
+        run: docker compose up --build -d --wait --wait-timeout 200
+      - name: Run MiniLM and Qwen on a two-page report
+        run: python3 smoke.py --ai
+      - name: Verify the persistent cache after a restart
+        run: |
+          docker compose down
+          docker compose up -d --wait
+          python3 smoke.py --ai
+      - name: Collect logs and clean up runner
+        if: always()
+        run: |
+          docker logs basic 2>/dev/null || true
+          docker compose logs --tail 60
+          docker compose down -v

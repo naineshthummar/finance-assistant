@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements*.txt
+!app.py
+!start_ai.py
+!index.html

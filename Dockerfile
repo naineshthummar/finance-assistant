@@ -3,9 +3,9 @@ WORKDIR /app
 COPY requirements*.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 ARG WITH_AI=0
-RUN if [ "$WITH_AI" = "1" ]; then pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements-ai.txt; fi
-RUN useradd -m -u 1000 analyst
-COPY app.py index.html ./
+RUN if [ "$WITH_AI" = "1" ]; then pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements-ai.txt; fi
+RUN useradd -m -u 1000 analyst && install -d -o analyst -g analyst /home/analyst/cache
+COPY app.py start_ai.py index.html ./
 USER analyst
 EXPOSE 7860
 CMD ["uvicorn","app:app","--host","0.0.0.0","--port","7860"]
