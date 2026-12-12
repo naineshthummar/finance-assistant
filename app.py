@@ -113,15 +113,19 @@ def ask(body:Question):
         raise HTTPException(503, "Semantic search unavailable") from exc
     if not os.getenv("ADAPTER") or not rows:
         return dict(mode="Hybrid search" if hybrid else "Ranked excerpts",rows=rows)
+    return dict(mode="Qwen selection", rows=select_evidence(body.q, rows))
+
+
+def select_evidence(q, rows):
     with lock:
         try:
             tok,model=load()
         except (ImportError, OSError, RuntimeError, ValueError) as exc:
             raise HTTPException(503, "Evidence selector unavailable") from exc
-        x=tok.apply_chat_template([dict(role="user",content=prompt(body.q,rows))],add_generation_prompt=True,return_tensors="pt")
+        x=tok.apply_chat_template([dict(role="user",content=prompt(q,rows))],add_generation_prompt=True,return_tensors="pt")
         y=model.generate(x,max_new_tokens=3,do_sample=False)
         answer=tok.decode(y[0,len(x[0]):],skip_special_tokens=True).strip()
-    return dict(mode="Qwen selection",rows=rows[int(answer)-1:int(answer)] if answer in ("1","2","3","4") else [])
+    return rows[int(answer)-1:int(answer)] if answer in ("1","2","3","4") else []
 
 
 from typing import Literal

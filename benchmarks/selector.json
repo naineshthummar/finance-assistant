@@ -1,0 +1,1482 @@
+[
+  {
+    "q": "What was Eaco Corp's revenue for the year ending 2023-08-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Eaco Corp | Period ended 2024-08-31 | revenue: USD 356.231 million",
+      "Eaco Corp | Period ended 2025-08-31 | revenue: USD 427.931 million",
+      "Eaco Corp | Period ended 2023-08-31 | net income: USD 21.185 million",
+      "Eaco Corp | Period ended 2025-08-31 | net income: USD 32.294 million",
+      "Eaco Corp | Period ended 2024-08-31 | net income: USD 14.951 million"
+    ],
+    "cik": 784539,
+    "accession": "0001410578-23-002581"
+  },
+  {
+    "q": "What was Clean Energy Fuels Corp.'s net income for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Clean Energy Fuels Corp. | Period ended 2025-12-31 | revenue: USD 424.833 million",
+      "Clean Energy Fuels Corp. | Period ended 2025-12-31 | net income: USD -222.024 million",
+      "Clean Energy Fuels Corp. | Period ended 2024-12-31 | net income: USD -83.07 million",
+      "Clean Energy Fuels Corp. | Period ended 2024-12-31 | revenue: USD 415.865 million",
+      "Clean Energy Fuels Corp. | Period ended 2023-12-31 | revenue: USD 425.159 million",
+      "Clean Energy Fuels Corp. | Period ended 2023-12-31 | net income: USD -99.497 million"
+    ],
+    "cik": 1368265,
+    "accession": "0001558370-24-002174"
+  },
+  {
+    "q": "What was Kontoor Brands, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Kontoor Brands, Inc. | Period ended 2025-12-31 | net income: USD 227.452 million",
+      "Kontoor Brands, Inc. | Period ended 2023-12-31 | revenue: USD 2,607.472 million",
+      "Kontoor Brands, Inc. | Period ended 2025-12-31 | revenue: USD 3,152.456 million",
+      "Kontoor Brands, Inc. | Period ended 2024-12-31 | revenue: USD 2,607.578 million",
+      "Kontoor Brands, Inc. | Period ended 2024-12-31 | net income: USD 245.802 million",
+      "Kontoor Brands, Inc. | Period ended 2023-12-31 | net income: USD 230.994 million"
+    ],
+    "cik": 1760965,
+    "accession": "0001760965-25-000011"
+  },
+  {
+    "q": "What was Hawkins Inc's net income for the year ending 2024-03-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Hawkins Inc | Period ended 2023-03-31 | revenue: USD 935.098 million",
+      "Hawkins Inc | Period ended 2025-03-31 | net income: USD 84.345 million",
+      "Hawkins Inc | Period ended 2023-03-31 | net income: USD 60.041 million",
+      "Hawkins Inc | Period ended 2025-03-31 | revenue: USD 974.431 million",
+      "Hawkins Inc | Period ended 2024-03-31 | net income: USD 75.363 million",
+      "Hawkins Inc | Period ended 2024-03-31 | revenue: USD 919.162 million"
+    ],
+    "cik": 46250,
+    "accession": "0000046250-24-000013"
+  },
+  {
+    "q": "What was Liberty Broadband Corp's revenue for the year ending 2024-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Liberty Broadband Corp | Period ended 2022-12-31 | revenue: USD 975.0 million",
+      "Liberty Broadband Corp | Period ended 2022-12-31 | net income: USD 1,257.0 million",
+      "Liberty Broadband Corp | Period ended 2024-12-31 | net income: USD 869.0 million",
+      "Liberty Broadband Corp | Period ended 2023-12-31 | revenue: USD 981.0 million",
+      "Liberty Broadband Corp | Period ended 2023-12-31 | net income: USD 688.0 million",
+      "Liberty Broadband Corp | Period ended 2024-12-31 | revenue: USD 1,016.0 million"
+    ],
+    "cik": 1611983,
+    "accession": "0001558370-25-001788"
+  },
+  {
+    "q": "What was Anterix Inc.'s net income for the year ending 2025-03-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Anterix Inc. | Period ended 2023-03-31 | revenue: USD 1.919 million",
+      "Anterix Inc. | Period ended 2025-03-31 | revenue: USD 6.031 million",
+      "Anterix Inc. | Period ended 2024-03-31 | revenue: USD 4.191 million",
+      "Anterix Inc. | Period ended 2024-03-31 | net income: USD -9.128 million",
+      "Anterix Inc. | Period ended 2023-03-31 | net income: USD -16.317 million"
+    ],
+    "cik": 1304492,
+    "accession": "0001304492-25-000056"
+  },
+  {
+    "q": "What was Cerence Inc.'s revenue for the year ending 2023-09-30?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Cerence Inc. | Period ended 2024-09-30 | revenue: USD 331.504 million",
+      "Cerence Inc. | Period ended 2023-09-30 | net income: USD -56.254 million",
+      "Cerence Inc. | Period ended 2025-09-30 | revenue: USD 251.781 million",
+      "Cerence Inc. | Period ended 2023-09-30 | revenue: USD 294.475 million",
+      "Cerence Inc. | Period ended 2025-09-30 | net income: USD -18.714 million",
+      "Cerence Inc. | Period ended 2024-09-30 | net income: USD -588.078 million"
+    ],
+    "cik": 1768267,
+    "accession": "0000950170-23-066654"
+  },
+  {
+    "q": "What was Mdwerks, Inc.'s net income for the year ending 2023-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Mdwerks, Inc. | Period ended 2025-12-31 | revenue: USD 2.214542 million",
+      "Mdwerks, Inc. | Period ended 2024-12-31 | net income: USD -1.621117 million",
+      "Mdwerks, Inc. | Period ended 2023-12-31 | net income: USD -0.291672 million",
+      "Mdwerks, Inc. | Period ended 2023-12-31 | revenue: USD 0.104066 million",
+      "Mdwerks, Inc. | Period ended 2024-12-31 | revenue: USD 2.364093 million",
+      "Mdwerks, Inc. | Period ended 2025-12-31 | net income: USD -3.79799 million"
+    ],
+    "cik": 1295514,
+    "accession": "0001493152-24-025571"
+  },
+  {
+    "q": "What was Chewy, Inc.'s revenue for the year ending 2025-01-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Chewy, Inc. | Period ended 2025-01-31 | revenue: USD 11,861.335 million",
+      "Chewy, Inc. | Period ended 2025-01-31 | net income: USD 392.738 million",
+      "Chewy, Inc. | Period ended 2026-01-31 | net income: USD 222.8 million",
+      "Chewy, Inc. | Period ended 2024-01-31 | revenue: USD 11,147.72 million",
+      "Chewy, Inc. | Period ended 2026-01-31 | revenue: USD 12,601.5 million",
+      "Chewy, Inc. | Period ended 2024-01-31 | net income: USD 39.58 million"
+    ],
+    "cik": 1766502,
+    "accession": "0001766502-25-000014"
+  },
+  {
+    "q": "What was Peloton Interactive, Inc.'s net income for the year ending 2024-06-30?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Peloton Interactive, Inc. | Period ended 2023-06-30 | net income: USD -1,261.7 million",
+      "Peloton Interactive, Inc. | Period ended 2025-06-30 | net income: USD -118.9 million",
+      "Peloton Interactive, Inc. | Period ended 2024-06-30 | net income: USD -551.9 million",
+      "Peloton Interactive, Inc. | Period ended 2024-06-30 | revenue: USD 2,700.5 million",
+      "Peloton Interactive, Inc. | Period ended 2025-06-30 | revenue: USD 2,490.8 million",
+      "Peloton Interactive, Inc. | Period ended 2023-06-30 | revenue: USD 2,800.2 million"
+    ],
+    "cik": 1639825,
+    "accession": "0001639825-24-000128"
+  },
+  {
+    "q": "What was Old Market Capital Corp's revenue for the year ending 2025-03-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Old Market Capital Corp | Period ended 2023-03-31 | net income: USD -34.119 million",
+      "Old Market Capital Corp | Period ended 2022-03-31 | revenue: USD 49.779 million",
+      "Old Market Capital Corp | Period ended 2023-03-31 | revenue: USD 44.336 million",
+      "Old Market Capital Corp | Period ended 2025-03-31 | net income: USD -5.149 million",
+      "Old Market Capital Corp | Period ended 2022-03-31 | net income: USD 2.998 million"
+    ],
+    "cik": 1000045,
+    "accession": "0000950170-25-091151"
+  },
+  {
+    "q": "What was Serve Robotics Inc. /De/'s net income for the year ending 2025-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Serve Robotics Inc. /De/ | Period ended 2025-12-31 | revenue: USD 2.651 million",
+      "Serve Robotics Inc. /De/ | Period ended 2025-12-31 | net income: USD -101.361 million",
+      "Serve Robotics Inc. /De/ | Period ended 2023-12-31 | revenue: USD 0.207545 million",
+      "Serve Robotics Inc. /De/ | Period ended 2024-12-31 | revenue: USD 1.812483 million",
+      "Serve Robotics Inc. /De/ | Period ended 2023-12-31 | net income: USD -24.813736 million",
+      "Serve Robotics Inc. /De/ | Period ended 2024-12-31 | net income: USD -39.191052 million"
+    ],
+    "cik": 1832483,
+    "accession": "0001832483-26-000010"
+  },
+  {
+    "q": "What was Dave Inc./De's revenue for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Dave Inc./De | Period ended 2024-12-31 | net income: USD 57.873 million",
+      "Dave Inc./De | Period ended 2023-12-31 | net income: USD -48.517 million",
+      "Dave Inc./De | Period ended 2025-12-31 | net income: USD 195.865 million",
+      "Dave Inc./De | Period ended 2024-12-31 | revenue: USD 347.076 million",
+      "Dave Inc./De | Period ended 2025-12-31 | revenue: USD 554.182 million",
+      "Dave Inc./De | Period ended 2023-12-31 | revenue: USD 259.093 million"
+    ],
+    "cik": 1841408,
+    "accession": "0000950170-24-026024"
+  },
+  {
+    "q": "What was Orion Group Holdings Inc's net income for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Orion Group Holdings Inc | Period ended 2025-12-31 | revenue: USD 852.26 million",
+      "Orion Group Holdings Inc | Period ended 2025-12-31 | net income: USD 2.488 million",
+      "Orion Group Holdings Inc | Period ended 2024-12-31 | revenue: USD 796.394 million",
+      "Orion Group Holdings Inc | Period ended 2024-12-31 | net income: USD -1.644 million",
+      "Orion Group Holdings Inc | Period ended 2023-12-31 | revenue: USD 711.778 million",
+      "Orion Group Holdings Inc | Period ended 2023-12-31 | net income: USD -17.875 million"
+    ],
+    "cik": 1402829,
+    "accession": "0001402829-24-000015"
+  },
+  {
+    "q": "What was Unum Group's revenue for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Unum Group | Period ended 2024-12-31 | net income: USD 1,779.1 million",
+      "Unum Group | Period ended 2025-12-31 | net income: USD 738.5 million",
+      "Unum Group | Period ended 2024-12-31 | revenue: USD 12,887.3 million",
+      "Unum Group | Period ended 2023-12-31 | net income: USD 1,283.8 million",
+      "Unum Group | Period ended 2025-12-31 | revenue: USD 13,075.5 million",
+      "Unum Group | Period ended 2023-12-31 | revenue: USD 12,385.9 million"
+    ],
+    "cik": 5513,
+    "accession": "0000005513-25-000015"
+  },
+  {
+    "q": "What was Ennis, Inc.'s net income for the year ending 2024-02-29?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Ennis, Inc. | Period ended 2023-02-28 | net income: USD 47.3 million",
+      "Ennis, Inc. | Period ended 2023-02-28 | revenue: USD 431.837 million",
+      "Ennis, Inc. | Period ended 2025-02-28 | net income: USD 40.222 million",
+      "Ennis, Inc. | Period ended 2024-02-29 | revenue: USD 420.109 million",
+      "Ennis, Inc. | Period ended 2025-02-28 | revenue: USD 394.618 million"
+    ],
+    "cik": 33002,
+    "accession": "0000950170-24-057691"
+  },
+  {
+    "q": "What was Xponential Fitness, Inc.'s revenue for the year ending 2025-12-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Xponential Fitness, Inc. | Period ended 2023-12-31 | net income: USD -0.903 million",
+      "Xponential Fitness, Inc. | Period ended 2025-12-31 | net income: USD -38.683 million",
+      "Xponential Fitness, Inc. | Period ended 2023-12-31 | revenue: USD 318.66 million",
+      "Xponential Fitness, Inc. | Period ended 2024-12-31 | revenue: USD 320.346 million",
+      "Xponential Fitness, Inc. | Period ended 2025-12-31 | revenue: USD 314.879 million",
+      "Xponential Fitness, Inc. | Period ended 2024-12-31 | net income: USD -67.658 million"
+    ],
+    "cik": 1802156,
+    "accession": "0001802156-26-000016"
+  },
+  {
+    "q": "What was Brown Forman Corp's net income for the year ending 2025-04-30?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Brown Forman Corp | Period ended 2024-04-30 | net income: USD 1,024.0 million",
+      "Brown Forman Corp | Period ended 2024-04-30 | revenue: USD 4,178.0 million",
+      "Brown Forman Corp | Period ended 2025-04-30 | net income: USD 869.0 million",
+      "Brown Forman Corp | Period ended 2023-04-30 | revenue: USD 4,228.0 million",
+      "Brown Forman Corp | Period ended 2023-04-30 | net income: USD 783.0 million",
+      "Brown Forman Corp | Period ended 2025-04-30 | revenue: USD 3,975.0 million"
+    ],
+    "cik": 14693,
+    "accession": "0000014693-25-000062"
+  },
+  {
+    "q": "What was Oncocyte Corp's revenue for the year ending 2023-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Oncocyte Corp | Period ended 2024-12-31 | revenue: USD 1.881 million",
+      "Oncocyte Corp | Period ended 2023-12-31 | revenue: USD 1.503 million",
+      "Oncocyte Corp | Period ended 2024-12-31 | net income: USD -60.663 million",
+      "Oncocyte Corp | Period ended 2023-12-31 | net income: USD -27.781 million",
+      "Oncocyte Corp | Period ended 2025-12-31 | net income: USD -50.222 million",
+      "Oncocyte Corp | Period ended 2025-12-31 | revenue: USD 4.055 million"
+    ],
+    "cik": 1642380,
+    "accession": "0001493152-24-014720"
+  },
+  {
+    "q": "What was Hain Celestial Group Inc's net income for the year ending 2023-06-30?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Hain Celestial Group Inc | Period ended 2023-06-30 | net income: USD -116.537 million",
+      "Hain Celestial Group Inc | Period ended 2025-06-30 | revenue: USD 1,559.78 million",
+      "Hain Celestial Group Inc | Period ended 2023-06-30 | revenue: USD 1,796.643 million",
+      "Hain Celestial Group Inc | Period ended 2024-06-30 | net income: USD -75.042 million",
+      "Hain Celestial Group Inc | Period ended 2025-06-30 | net income: USD -530.841 million",
+      "Hain Celestial Group Inc | Period ended 2024-06-30 | revenue: USD 1,736.286 million"
+    ],
+    "cik": 910406,
+    "accession": "0000910406-23-000053"
+  },
+  {
+    "q": "What was Robert Half Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Robert Half Inc. | Period ended 2024-12-31 | net income: USD 251.598 million",
+      "Robert Half Inc. | Period ended 2023-12-31 | revenue: USD 6,392.517 million",
+      "Robert Half Inc. | Period ended 2025-12-31 | net income: USD 132.99 million",
+      "Robert Half Inc. | Period ended 2025-12-31 | revenue: USD 5,378.506 million",
+      "Robert Half Inc. | Period ended 2023-12-31 | net income: USD 411.146 million"
+    ],
+    "cik": 315213,
+    "accession": "0000315213-25-000007"
+  },
+  {
+    "q": "What was Regis Corp's net income for the year ending 2024-06-30?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Regis Corp | Period ended 2024-06-30 | net income: USD 91.06 million",
+      "Regis Corp | Period ended 2025-06-30 | net income: USD 123.536 million",
+      "Regis Corp | Period ended 2023-06-30 | net income: USD -7.385 million",
+      "Regis Corp | Period ended 2023-06-30 | revenue: USD 233.326 million",
+      "Regis Corp | Period ended 2025-06-30 | revenue: USD 210.134 million",
+      "Regis Corp | Period ended 2024-06-30 | revenue: USD 202.982 million"
+    ],
+    "cik": 716643,
+    "accession": "0000716643-24-000031"
+  },
+  {
+    "q": "What was Ocean Power Technologies, Inc.'s revenue for the year ending 2025-04-30?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Ocean Power Technologies, Inc. | Period ended 2025-04-30 | revenue: USD 5.861 million",
+      "Ocean Power Technologies, Inc. | Period ended 2023-04-30 | revenue: USD 2.732 million",
+      "Ocean Power Technologies, Inc. | Period ended 2024-04-30 | revenue: USD 5.525 million",
+      "Ocean Power Technologies, Inc. | Period ended 2023-04-30 | net income: USD -26.326 million",
+      "Ocean Power Technologies, Inc. | Period ended 2025-04-30 | net income: USD -21.511 million",
+      "Ocean Power Technologies, Inc. | Period ended 2024-04-30 | net income: USD -27.483 million"
+    ],
+    "cik": 1378140,
+    "accession": "0001641172-25-020888"
+  },
+  {
+    "q": "What was Soligenix, Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Soligenix, Inc. | Period ended 2023-12-31 | revenue: USD 0.839359 million",
+      "Soligenix, Inc. | Period ended 2024-12-31 | net income: USD -8.266576 million",
+      "Soligenix, Inc. | Period ended 2022-12-31 | revenue: USD 0.948911 million",
+      "Soligenix, Inc. | Period ended 2024-12-31 | revenue: USD 0.119371 million",
+      "Soligenix, Inc. | Period ended 2023-12-31 | net income: USD -6.14073 million",
+      "Soligenix, Inc. | Period ended 2022-12-31 | net income: USD -13.798339 million"
+    ],
+    "cik": 812796,
+    "accession": "0001558370-25-003459"
+  },
+  {
+    "q": "What was Avis Budget Group, Inc.'s revenue for the year ending 2023-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Avis Budget Group, Inc. | Period ended 2024-12-31 | net income: USD -1,821.0 million",
+      "Avis Budget Group, Inc. | Period ended 2023-12-31 | revenue: USD 12,008.0 million",
+      "Avis Budget Group, Inc. | Period ended 2025-12-31 | net income: USD -889.0 million",
+      "Avis Budget Group, Inc. | Period ended 2024-12-31 | revenue: USD 11,789.0 million",
+      "Avis Budget Group, Inc. | Period ended 2023-12-31 | net income: USD 1,632.0 million",
+      "Avis Budget Group, Inc. | Period ended 2025-12-31 | revenue: USD 11,652.0 million"
+    ],
+    "cik": 723612,
+    "accession": "0000723612-24-000007"
+  },
+  {
+    "q": "What was Accolade, Inc.'s net income for the year ending 2022-02-28?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Accolade, Inc. | Period ended 2024-02-29 | net income: USD -99.805 million",
+      "Accolade, Inc. | Period ended 2024-02-29 | revenue: USD 414.292 million",
+      "Accolade, Inc. | Period ended 2022-02-28 | revenue: USD 310.021 million",
+      "Accolade, Inc. | Period ended 2023-02-28 | net income: USD -459.65 million",
+      "Accolade, Inc. | Period ended 2023-02-28 | revenue: USD 363.142 million"
+    ],
+    "cik": 1481646,
+    "accession": "0001558370-22-006561"
+  },
+  {
+    "q": "What was Spx Technologies, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Spx Technologies, Inc. | Period ended 2025-12-31 | revenue: USD 2,265.1 million",
+      "Spx Technologies, Inc. | Period ended 2023-12-31 | revenue: USD 1,741.2 million",
+      "Spx Technologies, Inc. | Period ended 2024-12-31 | revenue: USD 1,983.9 million",
+      "Spx Technologies, Inc. | Period ended 2023-12-31 | net income: USD 89.9 million",
+      "Spx Technologies, Inc. | Period ended 2024-12-31 | net income: USD 200.5 million",
+      "Spx Technologies, Inc. | Period ended 2025-12-31 | net income: USD 244.0 million"
+    ],
+    "cik": 88205,
+    "accession": "0000088205-25-000007"
+  },
+  {
+    "q": "What was Dupont De Nemours, Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Dupont De Nemours, Inc. | Period ended 2025-12-31 | net income: USD -779.0 million",
+      "Dupont De Nemours, Inc. | Period ended 2024-12-31 | revenue: USD 12,386.0 million",
+      "Dupont De Nemours, Inc. | Period ended 2024-12-31 | net income: USD 703.0 million",
+      "Dupont De Nemours, Inc. | Period ended 2025-12-31 | revenue: USD 6,849.0 million",
+      "Dupont De Nemours, Inc. | Period ended 2023-12-31 | net income: USD 423.0 million",
+      "Dupont De Nemours, Inc. | Period ended 2023-12-31 | revenue: USD 12,068.0 million"
+    ],
+    "cik": 1666700,
+    "accession": "0001666700-25-000005"
+  },
+  {
+    "q": "What was Selective Insurance Group Inc's revenue for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Selective Insurance Group Inc | Period ended 2025-12-31 | net income: USD 466.411 million",
+      "Selective Insurance Group Inc | Period ended 2023-12-31 | net income: USD 365.238 million",
+      "Selective Insurance Group Inc | Period ended 2024-12-31 | net income: USD 207.012 million",
+      "Selective Insurance Group Inc | Period ended 2023-12-31 | revenue: USD 4,232.106 million",
+      "Selective Insurance Group Inc | Period ended 2024-12-31 | revenue: USD 4,861.664 million",
+      "Selective Insurance Group Inc | Period ended 2025-12-31 | revenue: USD 5,336.928 million"
+    ],
+    "cik": 230557,
+    "accession": "0000230557-26-000006"
+  },
+  {
+    "q": "What was Drilling Tools International Corp's net income for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Drilling Tools International Corp | Period ended 2025-12-31 | revenue: USD 159.626 million",
+      "Drilling Tools International Corp | Period ended 2023-12-31 | net income: USD 14.748 million",
+      "Drilling Tools International Corp | Period ended 2024-12-31 | revenue: USD 154.446 million",
+      "Drilling Tools International Corp | Period ended 2023-12-31 | revenue: USD 152.034 million",
+      "Drilling Tools International Corp | Period ended 2024-12-31 | net income: USD 3.014 million",
+      "Drilling Tools International Corp | Period ended 2025-12-31 | net income: USD -3.761 million"
+    ],
+    "cik": 1884516,
+    "accession": "0001193125-26-095973"
+  },
+  {
+    "q": "What was Zai Lab Ltd's revenue for the year ending 2023-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Zai Lab Ltd | Period ended 2023-12-31 | net income: USD -334.62 million",
+      "Zai Lab Ltd | Period ended 2024-12-31 | net income: USD -257.103 million",
+      "Zai Lab Ltd | Period ended 2025-12-31 | net income: USD -175.537 million",
+      "Zai Lab Ltd | Period ended 2025-12-31 | revenue: USD 457.182 million",
+      "Zai Lab Ltd | Period ended 2024-12-31 | revenue: USD 397.614 million"
+    ],
+    "cik": 1704292,
+    "accession": "0001628280-24-007235"
+  },
+  {
+    "q": "What was Conduent Inc's net income for the year ending 2022-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Conduent Inc | Period ended 2024-12-31 | revenue: USD 3,356.0 million",
+      "Conduent Inc | Period ended 2024-12-31 | net income: USD 426.0 million",
+      "Conduent Inc | Period ended 2023-12-31 | revenue: USD 3,722.0 million",
+      "Conduent Inc | Period ended 2023-12-31 | net income: USD -296.0 million",
+      "Conduent Inc | Period ended 2022-12-31 | revenue: USD 3,858.0 million",
+      "Conduent Inc | Period ended 2022-12-31 | net income: USD -182.0 million"
+    ],
+    "cik": 1677703,
+    "accession": "0001677703-23-000011"
+  },
+  {
+    "q": "What was Bt Brands, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Bt Brands, Inc. | Period ended 2025-12-31 | net income: USD -0.687839 million",
+      "Bt Brands, Inc. | Period ended 2023-12-31 | revenue: USD 14.076653 million",
+      "Bt Brands, Inc. | Period ended 2025-12-31 | revenue: USD 13.486629 million",
+      "Bt Brands, Inc. | Period ended 2024-12-31 | net income: USD -2.311208 million",
+      "Bt Brands, Inc. | Period ended 2023-12-31 | net income: USD -0.887368 million",
+      "Bt Brands, Inc. | Period ended 2024-12-31 | revenue: USD 14.823472 million"
+    ],
+    "cik": 1718224,
+    "accession": "0001477932-25-002248"
+  },
+  {
+    "q": "What was Block, Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Block, Inc. | Period ended 2023-12-31 | revenue: USD 21,915.623 million",
+      "Block, Inc. | Period ended 2024-12-31 | revenue: USD 24,121.053 million",
+      "Block, Inc. | Period ended 2025-12-31 | net income: USD 1,305.636 million",
+      "Block, Inc. | Period ended 2023-12-31 | net income: USD 9.772 million",
+      "Block, Inc. | Period ended 2025-12-31 | revenue: USD 24,193.683 million",
+      "Block, Inc. | Period ended 2024-12-31 | net income: USD 2,897.047 million"
+    ],
+    "cik": 1512673,
+    "accession": "0001628280-25-007376"
+  },
+  {
+    "q": "What was Xtant Medical Holdings, Inc.'s revenue for the year ending 2025-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Xtant Medical Holdings, Inc. | Period ended 2025-12-31 | revenue: USD 133.927 million",
+      "Xtant Medical Holdings, Inc. | Period ended 2025-12-31 | net income: USD 4.973 million",
+      "Xtant Medical Holdings, Inc. | Period ended 2023-12-31 | revenue: USD 91.303 million",
+      "Xtant Medical Holdings, Inc. | Period ended 2024-12-31 | net income: USD -16.449 million",
+      "Xtant Medical Holdings, Inc. | Period ended 2024-12-31 | revenue: USD 117.267 million",
+      "Xtant Medical Holdings, Inc. | Period ended 2023-12-31 | net income: USD 0.66 million"
+    ],
+    "cik": 1453593,
+    "accession": "0001493152-26-013792"
+  },
+  {
+    "q": "What was Acv Auctions Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Acv Auctions Inc. | Period ended 2023-12-31 | revenue: USD 481.234 million",
+      "Acv Auctions Inc. | Period ended 2023-12-31 | net income: USD -75.261 million",
+      "Acv Auctions Inc. | Period ended 2025-12-31 | revenue: USD 759.606 million",
+      "Acv Auctions Inc. | Period ended 2024-12-31 | revenue: USD 637.156 million",
+      "Acv Auctions Inc. | Period ended 2024-12-31 | net income: USD -79.7 million"
+    ],
+    "cik": 1637873,
+    "accession": "0001637873-26-000011"
+  },
+  {
+    "q": "What was Elme Communities's revenue for the year ending 2022-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Elme Communities | Period ended 2023-12-31 | net income: USD -52.977 million",
+      "Elme Communities | Period ended 2024-12-31 | revenue: USD 241.935 million",
+      "Elme Communities | Period ended 2022-12-31 | net income: USD -30.868 million",
+      "Elme Communities | Period ended 2024-12-31 | net income: USD -13.103 million",
+      "Elme Communities | Period ended 2023-12-31 | revenue: USD 227.911 million",
+      "Elme Communities | Period ended 2022-12-31 | revenue: USD 209.38 million"
+    ],
+    "cik": 104894,
+    "accession": "0000104894-23-000028"
+  },
+  {
+    "q": "What was Tarsus Pharmaceuticals, Inc.'s net income for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2024-12-31 | revenue: USD 182.953 million",
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2024-12-31 | net income: USD -115.554 million",
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2025-12-31 | net income: USD -66.418 million",
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2023-12-31 | revenue: USD 17.447 million",
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2025-12-31 | revenue: USD 451.36 million",
+      "Tarsus Pharmaceuticals, Inc. | Period ended 2023-12-31 | net income: USD -135.893 million"
+    ],
+    "cik": 1819790,
+    "accession": "0001819790-24-000018"
+  },
+  {
+    "q": "What was Coterra Energy Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Coterra Energy Inc. | Period ended 2025-12-31 | revenue: USD 7,294.0 million",
+      "Coterra Energy Inc. | Period ended 2024-12-31 | net income: USD 1,121.0 million",
+      "Coterra Energy Inc. | Period ended 2025-12-31 | net income: USD 1,717.0 million",
+      "Coterra Energy Inc. | Period ended 2023-12-31 | revenue: USD 5,684.0 million",
+      "Coterra Energy Inc. | Period ended 2023-12-31 | net income: USD 1,625.0 million",
+      "Coterra Energy Inc. | Period ended 2024-12-31 | revenue: USD 5,461.0 million"
+    ],
+    "cik": 858470,
+    "accession": "0000858470-25-000075"
+  },
+  {
+    "q": "What was Labcorp Holdings Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Labcorp Holdings Inc. | Period ended 2023-12-31 | net income: USD 418.0 million",
+      "Labcorp Holdings Inc. | Period ended 2024-12-31 | net income: USD 746.0 million",
+      "Labcorp Holdings Inc. | Period ended 2023-12-31 | revenue: USD 12,161.6 million",
+      "Labcorp Holdings Inc. | Period ended 2024-12-31 | revenue: USD 13,008.9 million",
+      "Labcorp Holdings Inc. | Period ended 2025-12-31 | revenue: USD 13,951.7 million",
+      "Labcorp Holdings Inc. | Period ended 2025-12-31 | net income: USD 876.5 million"
+    ],
+    "cik": 920148,
+    "accession": "0000920148-25-000032"
+  },
+  {
+    "q": "What was Immersion Corp's revenue for the year ending 2025-04-30?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Immersion Corp | Period ended 2023-12-31 | net income: USD 33.976 million",
+      "Immersion Corp | Period ended 2023-12-31 | revenue: USD 33.919 million",
+      "Immersion Corp | Period ended 2022-12-31 | revenue: USD 38.461 million",
+      "Immersion Corp | Period ended 2025-04-30 | net income: USD 64.284 million",
+      "Immersion Corp | Period ended 2022-12-31 | net income: USD 30.664 million"
+    ],
+    "cik": 1058811,
+    "accession": "0001193125-26-102681"
+  },
+  {
+    "q": "What was Strawberry Fields Reit, Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Strawberry Fields Reit, Inc. | Period ended 2024-12-31 | net income: USD 4.095 million",
+      "Strawberry Fields Reit, Inc. | Period ended 2025-12-31 | revenue: USD 154.999 million",
+      "Strawberry Fields Reit, Inc. | Period ended 2023-12-31 | revenue: USD 99.805 million",
+      "Strawberry Fields Reit, Inc. | Period ended 2024-12-31 | revenue: USD 117.058 million",
+      "Strawberry Fields Reit, Inc. | Period ended 2023-12-31 | net income: USD 2.496 million",
+      "Strawberry Fields Reit, Inc. | Period ended 2025-12-31 | net income: USD 7.575 million"
+    ],
+    "cik": 1782430,
+    "accession": "0001493152-26-011682"
+  },
+  {
+    "q": "What was Laredo Oil, Inc.'s revenue for the year ending 2022-05-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Laredo Oil, Inc. | Period ended 2025-05-31 | revenue: USD 0.009423 million",
+      "Laredo Oil, Inc. | Period ended 2025-05-31 | net income: USD -3.181874 million",
+      "Laredo Oil, Inc. | Period ended 2022-05-31 | revenue: USD 0.667608 million",
+      "Laredo Oil, Inc. | Period ended 2024-05-31 | net income: USD -2.867299 million",
+      "Laredo Oil, Inc. | Period ended 2022-05-31 | net income: USD -0.895847 million",
+      "Laredo Oil, Inc. | Period ended 2024-05-31 | revenue: USD 0.036482 million"
+    ],
+    "cik": 1442492,
+    "accession": "0001199835-22-000539"
+  },
+  {
+    "q": "What was Streamline Health Solutions Inc.'s net income for the year ending 2023-01-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Streamline Health Solutions Inc. | Period ended 2023-01-31 | revenue: USD 24.889 million",
+      "Streamline Health Solutions Inc. | Period ended 2024-01-31 | net income: USD -18.697 million",
+      "Streamline Health Solutions Inc. | Period ended 2024-01-31 | revenue: USD 22.596 million",
+      "Streamline Health Solutions Inc. | Period ended 2025-01-31 | net income: USD -10.159 million",
+      "Streamline Health Solutions Inc. | Period ended 2023-01-31 | net income: USD -11.379 million",
+      "Streamline Health Solutions Inc. | Period ended 2025-01-31 | revenue: USD 17.901 million"
+    ],
+    "cik": 1008586,
+    "accession": "0001493152-23-013852"
+  },
+  {
+    "q": "What was Evolent Health, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Evolent Health, Inc. | Period ended 2025-12-31 | revenue: USD 1,876.229 million",
+      "Evolent Health, Inc. | Period ended 2025-12-31 | net income: USD -534.51 million",
+      "Evolent Health, Inc. | Period ended 2024-12-31 | revenue: USD 2,554.741 million",
+      "Evolent Health, Inc. | Period ended 2024-12-31 | net income: USD -61.623 million",
+      "Evolent Health, Inc. | Period ended 2023-12-31 | net income: USD -113.04 million",
+      "Evolent Health, Inc. | Period ended 2023-12-31 | revenue: USD 1,963.896 million"
+    ],
+    "cik": 1628908,
+    "accession": "0001628908-25-000020"
+  },
+  {
+    "q": "What was Smith & Wesson Brands, Inc.'s net income for the year ending 2024-04-30?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Smith & Wesson Brands, Inc. | Period ended 2023-04-30 | revenue: USD 479.242 million",
+      "Smith & Wesson Brands, Inc. | Period ended 2025-04-30 | revenue: USD 474.661 million",
+      "Smith & Wesson Brands, Inc. | Period ended 2024-04-30 | revenue: USD 535.833 million",
+      "Smith & Wesson Brands, Inc. | Period ended 2023-04-30 | net income: USD 36.876 million",
+      "Smith & Wesson Brands, Inc. | Period ended 2025-04-30 | net income: USD 13.425 million"
+    ],
+    "cik": 1092796,
+    "accession": "0000950170-24-075584"
+  },
+  {
+    "q": "What was Lexaria Bioscience Corp.'s revenue for the year ending 2025-08-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Lexaria Bioscience Corp. | Period ended 2024-08-31 | net income: USD -5.795345 million",
+      "Lexaria Bioscience Corp. | Period ended 2025-08-31 | revenue: USD 0.705923 million",
+      "Lexaria Bioscience Corp. | Period ended 2023-08-31 | net income: USD -6.664899 million",
+      "Lexaria Bioscience Corp. | Period ended 2025-08-31 | net income: USD -11.901841 million",
+      "Lexaria Bioscience Corp. | Period ended 2024-08-31 | revenue: USD 0.464278 million",
+      "Lexaria Bioscience Corp. | Period ended 2023-08-31 | revenue: USD 0.226208 million"
+    ],
+    "cik": 1348362,
+    "accession": "0001640334-25-002225"
+  },
+  {
+    "q": "What was Macerich Co's net income for the year ending 2025-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Macerich Co | Period ended 2023-12-31 | net income: USD -274.065 million",
+      "Macerich Co | Period ended 2025-12-31 | net income: USD -197.149 million",
+      "Macerich Co | Period ended 2024-12-31 | net income: USD -194.12 million",
+      "Macerich Co | Period ended 2023-12-31 | revenue: USD 884.068 million",
+      "Macerich Co | Period ended 2025-12-31 | revenue: USD 1,013.983 million",
+      "Macerich Co | Period ended 2024-12-31 | revenue: USD 918.204 million"
+    ],
+    "cik": 912242,
+    "accession": "0000912242-26-000016"
+  },
+  {
+    "q": "What was Ares Management Corp's revenue for the year ending 2023-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Ares Management Corp | Period ended 2025-12-31 | revenue: USD 5,601.482 million",
+      "Ares Management Corp | Period ended 2023-12-31 | revenue: USD 3,631.884 million",
+      "Ares Management Corp | Period ended 2024-12-31 | net income: USD 463.742 million",
+      "Ares Management Corp | Period ended 2024-12-31 | revenue: USD 3,884.781 million",
+      "Ares Management Corp | Period ended 2025-12-31 | net income: USD 527.362 million",
+      "Ares Management Corp | Period ended 2023-12-31 | net income: USD 474.326 million"
+    ],
+    "cik": 1176948,
+    "accession": "0001628280-24-007014"
+  },
+  {
+    "q": "What was Bespoke Extracts, Inc.'s net income for the year ending 2022-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Bespoke Extracts, Inc. | Period ended 2022-12-31 | net income: USD -4.116227 million",
+      "Bespoke Extracts, Inc. | Period ended 2023-12-31 | revenue: USD 0.785453 million",
+      "Bespoke Extracts, Inc. | Period ended 2024-12-31 | net income: USD -1.037475 million",
+      "Bespoke Extracts, Inc. | Period ended 2023-12-31 | net income: USD -1.482843 million",
+      "Bespoke Extracts, Inc. | Period ended 2022-12-31 | revenue: USD 0.003407 million",
+      "Bespoke Extracts, Inc. | Period ended 2024-12-31 | revenue: USD 1.117452 million"
+    ],
+    "cik": 1409197,
+    "accession": "0001213900-23-033118"
+  },
+  {
+    "q": "What was Methode Electronics Inc's revenue for the year ending 2024-04-30?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Methode Electronics Inc | Period ended 2023-04-30 | net income: USD 77.1 million",
+      "Methode Electronics Inc | Period ended 2024-04-30 | net income: USD -123.3 million",
+      "Methode Electronics Inc | Period ended 2025-04-30 | revenue: USD 1,048.1 million",
+      "Methode Electronics Inc | Period ended 2025-04-30 | net income: USD -62.6 million",
+      "Methode Electronics Inc | Period ended 2023-04-30 | revenue: USD 1,179.6 million"
+    ],
+    "cik": 65270,
+    "accession": "0000950170-24-082852"
+  },
+  {
+    "q": "What was Marketaxess Holdings Inc's net income for the year ending 2024-12-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Marketaxess Holdings Inc | Period ended 2025-12-31 | revenue: USD 846.268 million",
+      "Marketaxess Holdings Inc | Period ended 2025-12-31 | net income: USD 246.627 million",
+      "Marketaxess Holdings Inc | Period ended 2023-12-31 | revenue: USD 752.547 million",
+      "Marketaxess Holdings Inc | Period ended 2024-12-31 | revenue: USD 817.097 million",
+      "Marketaxess Holdings Inc | Period ended 2024-12-31 | net income: USD 274.181 million",
+      "Marketaxess Holdings Inc | Period ended 2023-12-31 | net income: USD 258.055 million"
+    ],
+    "cik": 1278021,
+    "accession": "0000950170-25-025606"
+  },
+  {
+    "q": "What was Scynexis Inc's revenue for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Scynexis Inc | Period ended 2024-12-31 | net income: USD -21.288 million",
+      "Scynexis Inc | Period ended 2023-12-31 | net income: USD 67.041 million",
+      "Scynexis Inc | Period ended 2023-12-31 | revenue: USD 140.141 million",
+      "Scynexis Inc | Period ended 2024-12-31 | revenue: USD 3.746 million",
+      "Scynexis Inc | Period ended 2025-12-31 | net income: USD -8.609 million",
+      "Scynexis Inc | Period ended 2025-12-31 | revenue: USD 20.601 million"
+    ],
+    "cik": 1178253,
+    "accession": "0001178253-26-000007"
+  },
+  {
+    "q": "What was Global Water Resources, Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Global Water Resources, Inc. | Period ended 2023-12-31 | revenue: USD 53.028 million",
+      "Global Water Resources, Inc. | Period ended 2023-12-31 | net income: USD 7.982 million",
+      "Global Water Resources, Inc. | Period ended 2025-12-31 | net income: USD 2.957 million",
+      "Global Water Resources, Inc. | Period ended 2024-12-31 | revenue: USD 52.692 million",
+      "Global Water Resources, Inc. | Period ended 2024-12-31 | net income: USD 5.789 million",
+      "Global Water Resources, Inc. | Period ended 2025-12-31 | revenue: USD 55.758 million"
+    ],
+    "cik": 1434728,
+    "accession": "0001628280-26-014659"
+  },
+  {
+    "q": "What was Flowers Foods Inc's revenue for the year ending 2023-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Flowers Foods Inc | Period ended 2024-12-31 | net income: USD 248.116 million",
+      "Flowers Foods Inc | Period ended 2025-12-31 | revenue: USD 5,256.479 million",
+      "Flowers Foods Inc | Period ended 2023-12-31 | net income: USD 123.416 million",
+      "Flowers Foods Inc | Period ended 2023-12-31 | revenue: USD 5,090.83 million",
+      "Flowers Foods Inc | Period ended 2025-12-31 | net income: USD 83.825 million",
+      "Flowers Foods Inc | Period ended 2024-12-31 | revenue: USD 5,103.487 million"
+    ],
+    "cik": 1128928,
+    "accession": "0000950170-24-017647"
+  },
+  {
+    "q": "What was Kimco Realty Corp's net income for the year ending 2023-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Kimco Realty Corp | Period ended 2024-12-31 | net income: USD 410.785 million",
+      "Kimco Realty Corp | Period ended 2023-12-31 | revenue: USD 1,783.4 million",
+      "Kimco Realty Corp | Period ended 2025-12-31 | net income: USD 584.741 million",
+      "Kimco Realty Corp | Period ended 2024-12-31 | revenue: USD 2,037.014 million",
+      "Kimco Realty Corp | Period ended 2025-12-31 | revenue: USD 2,140.116 million"
+    ],
+    "cik": 879101,
+    "accession": "0001437749-24-005407"
+  },
+  {
+    "q": "What was Arcturus Therapeutics Holdings Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2023-12-31 | revenue: USD 166.799 million",
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2025-12-31 | revenue: USD 82.031 million",
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2023-12-31 | net income: USD -29.725 million",
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2025-12-31 | net income: USD -65.783 million",
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2024-12-31 | revenue: USD 152.31 million",
+      "Arcturus Therapeutics Holdings Inc. | Period ended 2024-12-31 | net income: USD -80.941 million"
+    ],
+    "cik": 1768224,
+    "accession": "0000950170-25-034787"
+  },
+  {
+    "q": "What was Kinder Morgan, Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Kinder Morgan, Inc. | Period ended 2025-12-31 | net income: USD 3,056.0 million",
+      "Kinder Morgan, Inc. | Period ended 2023-12-31 | revenue: USD 15,334.0 million",
+      "Kinder Morgan, Inc. | Period ended 2024-12-31 | revenue: USD 15,100.0 million",
+      "Kinder Morgan, Inc. | Period ended 2023-12-31 | net income: USD 2,391.0 million",
+      "Kinder Morgan, Inc. | Period ended 2025-12-31 | revenue: USD 16,937.0 million",
+      "Kinder Morgan, Inc. | Period ended 2024-12-31 | net income: USD 2,613.0 million"
+    ],
+    "cik": 1506307,
+    "accession": "0001506307-25-000008"
+  },
+  {
+    "q": "What was 60 Degrees Pharmaceuticals, Inc.'s revenue for the year ending 2025-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2023-12-31 | revenue: USD 0.253573 million",
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2024-12-31 | net income: USD -7.947107 million",
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2023-12-31 | net income: USD -3.765702 million",
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2025-12-31 | revenue: USD 1.005471 million",
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2024-12-31 | revenue: USD 0.607574 million",
+      "60 Degrees Pharmaceuticals, Inc. | Period ended 2025-12-31 | net income: USD -7.365158 million"
+    ],
+    "cik": 1946563,
+    "accession": "0001554855-26-000467"
+  },
+  {
+    "q": "What was Kroger Co's net income for the year ending 2026-01-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Kroger Co | Period ended 2026-01-31 | net income: USD 1,016.0 million",
+      "Kroger Co | Period ended 2025-01-31 | revenue: USD 147,123.0 million",
+      "Kroger Co | Period ended 2024-01-31 | net income: USD 2,164.0 million",
+      "Kroger Co | Period ended 2024-01-31 | revenue: USD 150,039.0 million",
+      "Kroger Co | Period ended 2025-01-31 | net income: USD 2,665.0 million",
+      "Kroger Co | Period ended 2026-01-31 | revenue: USD 147,642.0 million"
+    ],
+    "cik": 56873,
+    "accession": "0001104659-26-037723"
+  },
+  {
+    "q": "What was Victory Capital Holdings, Inc.'s revenue for the year ending 2023-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Victory Capital Holdings, Inc. | Period ended 2025-12-31 | net income: USD 330.062 million",
+      "Victory Capital Holdings, Inc. | Period ended 2024-12-31 | net income: USD 288.864 million",
+      "Victory Capital Holdings, Inc. | Period ended 2025-12-31 | revenue: USD 1,306.131 million",
+      "Victory Capital Holdings, Inc. | Period ended 2024-12-31 | revenue: USD 893.477 million",
+      "Victory Capital Holdings, Inc. | Period ended 2023-12-31 | net income: USD 213.157 million"
+    ],
+    "cik": 1570827,
+    "accession": "0000950170-24-022869"
+  },
+  {
+    "q": "What was Merit Medical Systems Inc's net income for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Merit Medical Systems Inc | Period ended 2023-12-31 | revenue: USD 1,257.366 million",
+      "Merit Medical Systems Inc | Period ended 2025-12-31 | net income: USD 128.489 million",
+      "Merit Medical Systems Inc | Period ended 2024-12-31 | revenue: USD 1,356.514 million",
+      "Merit Medical Systems Inc | Period ended 2025-12-31 | revenue: USD 1,515.906 million",
+      "Merit Medical Systems Inc | Period ended 2024-12-31 | net income: USD 120.357 million",
+      "Merit Medical Systems Inc | Period ended 2023-12-31 | net income: USD 94.411 million"
+    ],
+    "cik": 856982,
+    "accession": "0000856982-24-000015"
+  },
+  {
+    "q": "What was Dine Brands Global, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Dine Brands Global, Inc. | Period ended 2023-12-31 | net income: USD 97.176 million",
+      "Dine Brands Global, Inc. | Period ended 2025-12-31 | net income: USD 17.1 million",
+      "Dine Brands Global, Inc. | Period ended 2024-12-31 | net income: USD 64.89 million",
+      "Dine Brands Global, Inc. | Period ended 2024-12-31 | revenue: USD 812.306 million",
+      "Dine Brands Global, Inc. | Period ended 2025-12-31 | revenue: USD 879.3 million",
+      "Dine Brands Global, Inc. | Period ended 2023-12-31 | revenue: USD 831.068 million"
+    ],
+    "cik": 49754,
+    "accession": "0001628280-25-010259"
+  },
+  {
+    "q": "What was Nextracker Inc.'s net income for the year ending 2024-03-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Nextracker Inc. | Period ended 2023-03-31 | net income: USD 1.143 million",
+      "Nextracker Inc. | Period ended 2024-03-31 | net income: USD 306.241 million",
+      "Nextracker Inc. | Period ended 2025-03-31 | revenue: USD 2,959.197 million",
+      "Nextracker Inc. | Period ended 2024-03-31 | revenue: USD 2,499.841 million",
+      "Nextracker Inc. | Period ended 2025-03-31 | net income: USD 509.168 million",
+      "Nextracker Inc. | Period ended 2023-03-31 | revenue: USD 1,902.137 million"
+    ],
+    "cik": 1852131,
+    "accession": "0001628280-24-025460"
+  },
+  {
+    "q": "What was Custom Truck One Source, Inc.'s revenue for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Custom Truck One Source, Inc. | Period ended 2024-12-31 | revenue: USD 1,802.28 million",
+      "Custom Truck One Source, Inc. | Period ended 2023-12-31 | net income: USD 50.712 million",
+      "Custom Truck One Source, Inc. | Period ended 2025-12-31 | net income: USD -31.052 million",
+      "Custom Truck One Source, Inc. | Period ended 2024-12-31 | net income: USD -28.655 million",
+      "Custom Truck One Source, Inc. | Period ended 2023-12-31 | revenue: USD 1,865.1 million",
+      "Custom Truck One Source, Inc. | Period ended 2025-12-31 | revenue: USD 1,943.957 million"
+    ],
+    "cik": 1709682,
+    "accession": "0001709682-26-000008"
+  },
+  {
+    "q": "What was W.W. Grainger, Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "W.W. Grainger, Inc. | Period ended 2024-12-31 | revenue: USD 17,168.0 million",
+      "W.W. Grainger, Inc. | Period ended 2023-12-31 | net income: USD 1,829.0 million",
+      "W.W. Grainger, Inc. | Period ended 2023-12-31 | revenue: USD 16,478.0 million",
+      "W.W. Grainger, Inc. | Period ended 2024-12-31 | net income: USD 1,909.0 million",
+      "W.W. Grainger, Inc. | Period ended 2025-12-31 | revenue: USD 17,942.0 million"
+    ],
+    "cik": 277135,
+    "accession": "0000277135-26-000011"
+  },
+  {
+    "q": "What was Boeing Co's revenue for the year ending 2023-12-31?",
+    "expected": 5,
+    "predicted": 5,
+    "choices": [
+      "Boeing Co | Period ended 2025-12-31 | net income: USD 2,235.0 million",
+      "Boeing Co | Period ended 2024-12-31 | revenue: USD 66,517.0 million",
+      "Boeing Co | Period ended 2024-12-31 | net income: USD -11,817.0 million",
+      "Boeing Co | Period ended 2025-12-31 | revenue: USD 89,463.0 million",
+      "Boeing Co | Period ended 2023-12-31 | revenue: USD 77,794.0 million",
+      "Boeing Co | Period ended 2023-12-31 | net income: USD -2,222.0 million"
+    ],
+    "cik": 12927,
+    "accession": "0000012927-24-000010"
+  },
+  {
+    "q": "What was Twin Vee Powercats, Co.'s net income for the year ending 2023-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Twin Vee Powercats, Co. | Period ended 2023-12-31 | net income: USD -7.192176 million",
+      "Twin Vee Powercats, Co. | Period ended 2024-12-31 | revenue: USD 14.388517 million",
+      "Twin Vee Powercats, Co. | Period ended 2025-12-31 | revenue: USD 14.81913 million",
+      "Twin Vee Powercats, Co. | Period ended 2025-12-31 | net income: USD -8.607273 million",
+      "Twin Vee Powercats, Co. | Period ended 2023-12-31 | revenue: USD 33.425912 million",
+      "Twin Vee Powercats, Co. | Period ended 2024-12-31 | net income: USD -11.045971 million"
+    ],
+    "cik": 1855509,
+    "accession": "0001731122-24-000500"
+  },
+  {
+    "q": "What was Dzs Inc.'s revenue for the year ending 2022-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Dzs Inc. | Period ended 2022-12-31 | revenue: USD 357.528 million",
+      "Dzs Inc. | Period ended 2023-12-31 | net income: USD -135.218 million",
+      "Dzs Inc. | Period ended 2021-12-31 | net income: USD -34.683 million",
+      "Dzs Inc. | Period ended 2021-12-31 | revenue: USD 350.206 million",
+      "Dzs Inc. | Period ended 2023-12-31 | revenue: USD 244.541 million",
+      "Dzs Inc. | Period ended 2022-12-31 | net income: USD -41.27 million"
+    ],
+    "cik": 1101680,
+    "accession": "0000950170-24-096338"
+  },
+  {
+    "q": "What was Funko, Inc.'s net income for the year ending 2024-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Funko, Inc. | Period ended 2025-12-31 | revenue: USD 908.209 million",
+      "Funko, Inc. | Period ended 2024-12-31 | net income: USD -14.718 million",
+      "Funko, Inc. | Period ended 2023-12-31 | revenue: USD 1,096.086 million",
+      "Funko, Inc. | Period ended 2024-12-31 | revenue: USD 1,049.85 million",
+      "Funko, Inc. | Period ended 2025-12-31 | net income: USD -67.36 million",
+      "Funko, Inc. | Period ended 2023-12-31 | net income: USD -154.079 million"
+    ],
+    "cik": 1704711,
+    "accession": "0001704711-25-000031"
+  },
+  {
+    "q": "What was Chord Energy Corp's revenue for the year ending 2025-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Chord Energy Corp | Period ended 2023-12-31 | revenue: USD 3,896.641 million",
+      "Chord Energy Corp | Period ended 2024-12-31 | revenue: USD 5,251.082 million",
+      "Chord Energy Corp | Period ended 2024-12-31 | net income: USD 848.627 million",
+      "Chord Energy Corp | Period ended 2023-12-31 | net income: USD 1,023.779 million",
+      "Chord Energy Corp | Period ended 2025-12-31 | net income: USD 44.459 million"
+    ],
+    "cik": 1486159,
+    "accession": "0001486159-26-000005"
+  },
+  {
+    "q": "What was Mccormick & Co Inc's net income for the year ending 2025-11-30?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Mccormick & Co Inc | Period ended 2025-11-30 | revenue: USD 6,840.3 million",
+      "Mccormick & Co Inc | Period ended 2024-11-30 | revenue: USD 6,723.7 million",
+      "Mccormick & Co Inc | Period ended 2023-11-30 | net income: USD 680.6 million",
+      "Mccormick & Co Inc | Period ended 2025-11-30 | net income: USD 789.4 million",
+      "Mccormick & Co Inc | Period ended 2023-11-30 | revenue: USD 6,662.2 million",
+      "Mccormick & Co Inc | Period ended 2024-11-30 | net income: USD 788.5 million"
+    ],
+    "cik": 63754,
+    "accession": "0000063754-26-000037"
+  },
+  {
+    "q": "What was Ouster, Inc.'s revenue for the year ending 2023-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Ouster, Inc. | Period ended 2024-12-31 | net income: USD -97.045 million",
+      "Ouster, Inc. | Period ended 2025-12-31 | revenue: USD 169.384 million",
+      "Ouster, Inc. | Period ended 2023-12-31 | net income: USD -374.11 million",
+      "Ouster, Inc. | Period ended 2024-12-31 | revenue: USD 111.101 million",
+      "Ouster, Inc. | Period ended 2025-12-31 | net income: USD -60.377 million",
+      "Ouster, Inc. | Period ended 2023-12-31 | revenue: USD 83.279 million"
+    ],
+    "cik": 1816581,
+    "accession": "0001628280-24-013619"
+  },
+  {
+    "q": "What was Interpublic Group Of Companies, Inc.'s net income for the year ending 2022-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Interpublic Group Of Companies, Inc. | Period ended 2024-12-31 | net income: USD 689.5 million",
+      "Interpublic Group Of Companies, Inc. | Period ended 2024-12-31 | revenue: USD 9,187.6 million",
+      "Interpublic Group Of Companies, Inc. | Period ended 2022-12-31 | revenue: USD 9,449.4 million",
+      "Interpublic Group Of Companies, Inc. | Period ended 2022-12-31 | net income: USD 938.0 million",
+      "Interpublic Group Of Companies, Inc. | Period ended 2023-12-31 | net income: USD 1,098.4 million",
+      "Interpublic Group Of Companies, Inc. | Period ended 2023-12-31 | revenue: USD 9,400.6 million"
+    ],
+    "cik": 51644,
+    "accession": "0000051644-23-000010"
+  },
+  {
+    "q": "What was Assurant, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Assurant, Inc. | Period ended 2023-12-31 | revenue: USD 11,131.6 million",
+      "Assurant, Inc. | Period ended 2024-12-31 | revenue: USD 11,877.5 million",
+      "Assurant, Inc. | Period ended 2025-12-31 | revenue: USD 12,814.3 million",
+      "Assurant, Inc. | Period ended 2023-12-31 | net income: USD 642.5 million",
+      "Assurant, Inc. | Period ended 2024-12-31 | net income: USD 760.2 million",
+      "Assurant, Inc. | Period ended 2025-12-31 | net income: USD 872.7 million"
+    ],
+    "cik": 1267238,
+    "accession": "0001267238-25-000008"
+  },
+  {
+    "q": "What was Janel Corp's net income for the year ending 2024-09-30?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Janel Corp | Period ended 2024-09-30 | revenue: USD 183.184 million",
+      "Janel Corp | Period ended 2023-09-30 | revenue: USD 186.449 million",
+      "Janel Corp | Period ended 2025-09-30 | net income: USD 5.657 million",
+      "Janel Corp | Period ended 2023-09-30 | net income: USD 0.723 million",
+      "Janel Corp | Period ended 2025-09-30 | revenue: USD 207.443 million"
+    ],
+    "cik": 1133062,
+    "accession": "0001140361-24-048684"
+  },
+  {
+    "q": "What was Claritev Corp's revenue for the year ending 2025-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Claritev Corp | Period ended 2025-12-31 | net income: USD -284.282 million",
+      "Claritev Corp | Period ended 2024-12-31 | revenue: USD 930.624 million",
+      "Claritev Corp | Period ended 2023-12-31 | net income: USD -91.697 million",
+      "Claritev Corp | Period ended 2025-12-31 | revenue: USD 965.413 million",
+      "Claritev Corp | Period ended 2023-12-31 | revenue: USD 961.524 million",
+      "Claritev Corp | Period ended 2024-12-31 | net income: USD -1,645.831 million"
+    ],
+    "cik": 1793229,
+    "accession": "0001793229-26-000017"
+  },
+  {
+    "q": "What was Cvr Partners, Lp's net income for the year ending 2025-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Cvr Partners, Lp | Period ended 2024-12-31 | revenue: USD 525.324 million",
+      "Cvr Partners, Lp | Period ended 2025-12-31 | net income: USD 98.662 million",
+      "Cvr Partners, Lp | Period ended 2023-12-31 | revenue: USD 681.477 million",
+      "Cvr Partners, Lp | Period ended 2025-12-31 | revenue: USD 606.038 million",
+      "Cvr Partners, Lp | Period ended 2024-12-31 | net income: USD 60.9 million",
+      "Cvr Partners, Lp | Period ended 2023-12-31 | net income: USD 172.433 million"
+    ],
+    "cik": 1425292,
+    "accession": "0001425292-26-000011"
+  },
+  {
+    "q": "What was Remark Holdings, Inc.'s revenue for the year ending 2021-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Remark Holdings, Inc. | Period ended 2021-12-31 | revenue: USD 15.99 million",
+      "Remark Holdings, Inc. | Period ended 2021-12-31 | net income: USD 27.472 million",
+      "Remark Holdings, Inc. | Period ended 2022-12-31 | net income: USD -55.483 million",
+      "Remark Holdings, Inc. | Period ended 2022-12-31 | revenue: USD 11.666 million",
+      "Remark Holdings, Inc. | Period ended 2023-12-31 | net income: USD -29.147 million",
+      "Remark Holdings, Inc. | Period ended 2023-12-31 | revenue: USD 4.402 million"
+    ],
+    "cik": 1368365,
+    "accession": "0001368365-22-000016"
+  },
+  {
+    "q": "What was Asgn Inc's net income for the year ending 2023-12-31?",
+    "expected": 4,
+    "predicted": 4,
+    "choices": [
+      "Asgn Inc | Period ended 2024-12-31 | revenue: USD 4,099.7 million",
+      "Asgn Inc | Period ended 2023-12-31 | revenue: USD 4,450.6 million",
+      "Asgn Inc | Period ended 2025-12-31 | revenue: USD 3,980.4 million",
+      "Asgn Inc | Period ended 2023-12-31 | net income: USD 219.3 million",
+      "Asgn Inc | Period ended 2025-12-31 | net income: USD 113.5 million",
+      "Asgn Inc | Period ended 2024-12-31 | net income: USD 175.2 million"
+    ],
+    "cik": 890564,
+    "accession": "0000890564-24-000006"
+  },
+  {
+    "q": "What was Legalzoom.Com, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Legalzoom.Com, Inc. | Period ended 2023-12-31 | net income: USD 13.953 million",
+      "Legalzoom.Com, Inc. | Period ended 2024-12-31 | net income: USD 29.963 million",
+      "Legalzoom.Com, Inc. | Period ended 2023-12-31 | revenue: USD 660.727 million",
+      "Legalzoom.Com, Inc. | Period ended 2025-12-31 | revenue: USD 756.043 million",
+      "Legalzoom.Com, Inc. | Period ended 2025-12-31 | net income: USD 15.427 million"
+    ],
+    "cik": 1286139,
+    "accession": "0001286139-25-000044"
+  },
+  {
+    "q": "What was Vericel Corp's net income for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Vericel Corp | Period ended 2024-12-31 | revenue: USD 237.224 million",
+      "Vericel Corp | Period ended 2025-12-31 | revenue: USD 276.259 million",
+      "Vericel Corp | Period ended 2024-12-31 | net income: USD 10.362 million",
+      "Vericel Corp | Period ended 2023-12-31 | revenue: USD 197.516 million",
+      "Vericel Corp | Period ended 2023-12-31 | net income: USD -3.182 million",
+      "Vericel Corp | Period ended 2025-12-31 | net income: USD 16.518 million"
+    ],
+    "cik": 887359,
+    "accession": "0001628280-25-008447"
+  },
+  {
+    "q": "What was Neuraxis, Inc's revenue for the year ending 2025-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Neuraxis, Inc | Period ended 2025-12-31 | revenue: USD 3.569282 million",
+      "Neuraxis, Inc | Period ended 2024-12-31 | revenue: USD 2.685925 million",
+      "Neuraxis, Inc | Period ended 2023-12-31 | revenue: USD 2.460049 million",
+      "Neuraxis, Inc | Period ended 2025-12-31 | net income: USD -7.800555 million",
+      "Neuraxis, Inc | Period ended 2023-12-31 | net income: USD -14.626683 million",
+      "Neuraxis, Inc | Period ended 2024-12-31 | net income: USD -8.241501 million"
+    ],
+    "cik": 1933567,
+    "accession": "0001493152-26-011505"
+  },
+  {
+    "q": "What was Allurion Technologies, Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Allurion Technologies, Inc. | Period ended 2024-12-31 | net income: USD -7.198 million",
+      "Allurion Technologies, Inc. | Period ended 2025-12-31 | net income: USD -28.755 million",
+      "Allurion Technologies, Inc. | Period ended 2023-12-31 | net income: USD -82.817 million",
+      "Allurion Technologies, Inc. | Period ended 2024-12-31 | revenue: USD 32.11 million",
+      "Allurion Technologies, Inc. | Period ended 2025-12-31 | revenue: USD 15.23 million",
+      "Allurion Technologies, Inc. | Period ended 2023-12-31 | revenue: USD 53.467 million"
+    ],
+    "cik": 1964979,
+    "accession": "0001193125-26-130483"
+  },
+  {
+    "q": "What was Dolphin Entertainment, Inc.'s revenue for the year ending 2023-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Dolphin Entertainment, Inc. | Period ended 2024-12-31 | revenue: USD 51.684984 million",
+      "Dolphin Entertainment, Inc. | Period ended 2024-12-31 | net income: USD -12.603225 million",
+      "Dolphin Entertainment, Inc. | Period ended 2023-12-31 | revenue: USD 43.123075 million",
+      "Dolphin Entertainment, Inc. | Period ended 2025-12-31 | net income: USD -3.088768 million",
+      "Dolphin Entertainment, Inc. | Period ended 2023-12-31 | net income: USD -24.396725 million",
+      "Dolphin Entertainment, Inc. | Period ended 2025-12-31 | revenue: USD 56.699389 million"
+    ],
+    "cik": 1282224,
+    "accession": "0001079973-24-000452"
+  },
+  {
+    "q": "What was Merus N.V.'s net income for the year ending 2022-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Merus N.V. | Period ended 2024-12-31 | revenue: USD 36.133 million",
+      "Merus N.V. | Period ended 2024-12-31 | net income: USD -215.326 million",
+      "Merus N.V. | Period ended 2023-12-31 | net income: USD -154.939 million",
+      "Merus N.V. | Period ended 2023-12-31 | revenue: USD 43.947 million",
+      "Merus N.V. | Period ended 2022-12-31 | revenue: USD 41.586 million"
+    ],
+    "cik": 1651311,
+    "accession": "0000950170-23-005070"
+  },
+  {
+    "q": "What was Strata Skin Sciences, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Strata Skin Sciences, Inc. | Period ended 2023-12-31 | net income: USD -10.83 million",
+      "Strata Skin Sciences, Inc. | Period ended 2023-12-31 | revenue: USD 33.358 million",
+      "Strata Skin Sciences, Inc. | Period ended 2024-12-31 | revenue: USD 33.562 million",
+      "Strata Skin Sciences, Inc. | Period ended 2024-12-31 | net income: USD -10.086 million",
+      "Strata Skin Sciences, Inc. | Period ended 2025-12-31 | net income: USD -6.261 million",
+      "Strata Skin Sciences, Inc. | Period ended 2025-12-31 | revenue: USD 30.696 million"
+    ],
+    "cik": 1051514,
+    "accession": "0001140361-25-010772"
+  },
+  {
+    "q": "What was Taitron Components Inc's net income for the year ending 2023-12-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Taitron Components Inc | Period ended 2024-12-31 | net income: USD 0.902 million",
+      "Taitron Components Inc | Period ended 2023-12-31 | net income: USD 1.845 million",
+      "Taitron Components Inc | Period ended 2022-12-31 | net income: USD 3.208 million",
+      "Taitron Components Inc | Period ended 2024-12-31 | revenue: USD 4.141 million",
+      "Taitron Components Inc | Period ended 2023-12-31 | revenue: USD 6.108 million",
+      "Taitron Components Inc | Period ended 2022-12-31 | revenue: USD 8.423 million"
+    ],
+    "cik": 942126,
+    "accession": "0001185185-24-000345"
+  },
+  {
+    "q": "What was Lands' End, Inc.'s revenue for the year ending 2026-01-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Lands' End, Inc. | Period ended 2025-01-31 | revenue: USD 1,362.935 million",
+      "Lands' End, Inc. | Period ended 2024-01-31 | net income: USD -130.684 million",
+      "Lands' End, Inc. | Period ended 2026-01-31 | revenue: USD 1,335.146 million",
+      "Lands' End, Inc. | Period ended 2025-01-31 | net income: USD 6.233 million",
+      "Lands' End, Inc. | Period ended 2026-01-31 | net income: USD 5.508 million",
+      "Lands' End, Inc. | Period ended 2024-01-31 | revenue: USD 1,472.508 million"
+    ],
+    "cik": 799288,
+    "accession": "0001193125-26-126210"
+  },
+  {
+    "q": "What was Dutch Bros Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Dutch Bros Inc. | Period ended 2024-12-31 | revenue: USD 1,281.015 million",
+      "Dutch Bros Inc. | Period ended 2023-12-31 | revenue: USD 965.776 million",
+      "Dutch Bros Inc. | Period ended 2025-12-31 | net income: USD 79.842 million",
+      "Dutch Bros Inc. | Period ended 2024-12-31 | net income: USD 35.258 million",
+      "Dutch Bros Inc. | Period ended 2025-12-31 | revenue: USD 1,638.159 million",
+      "Dutch Bros Inc. | Period ended 2023-12-31 | net income: USD 1.718 million"
+    ],
+    "cik": 1866581,
+    "accession": "0001866581-26-000006"
+  },
+  {
+    "q": "What was Nowtransit Inc's revenue for the year ending 2023-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Nowtransit Inc | Period ended 2025-12-31 | revenue: USD 5.688717 million",
+      "Nowtransit Inc | Period ended 2024-12-31 | net income: USD 0.087 million",
+      "Nowtransit Inc | Period ended 2025-12-31 | net income: USD 0.64209 million",
+      "Nowtransit Inc | Period ended 2023-12-31 | net income: USD -0.2515 million",
+      "Nowtransit Inc | Period ended 2024-12-31 | revenue: USD 1.844966 million"
+    ],
+    "cik": 1784440,
+    "accession": "0001185185-24-000327"
+  },
+  {
+    "q": "What was Keros Therapeutics, Inc.'s net income for the year ending 2023-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Keros Therapeutics, Inc. | Period ended 2024-12-31 | net income: USD -187.353 million",
+      "Keros Therapeutics, Inc. | Period ended 2025-12-31 | revenue: USD 244.061 million",
+      "Keros Therapeutics, Inc. | Period ended 2023-12-31 | net income: USD -152.992 million",
+      "Keros Therapeutics, Inc. | Period ended 2024-12-31 | revenue: USD 3.55 million",
+      "Keros Therapeutics, Inc. | Period ended 2023-12-31 | revenue: USD 0.151 million",
+      "Keros Therapeutics, Inc. | Period ended 2025-12-31 | net income: USD 87.014 million"
+    ],
+    "cik": 1664710,
+    "accession": "0001664710-24-000017"
+  },
+  {
+    "q": "What was Cirrus Logic, Inc.'s revenue for the year ending 2024-03-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Cirrus Logic, Inc. | Period ended 2024-03-31 | net income: USD 274.572 million",
+      "Cirrus Logic, Inc. | Period ended 2023-03-31 | revenue: USD 1,897.617 million",
+      "Cirrus Logic, Inc. | Period ended 2025-03-31 | net income: USD 331.507 million",
+      "Cirrus Logic, Inc. | Period ended 2023-03-31 | net income: USD 176.703 million",
+      "Cirrus Logic, Inc. | Period ended 2025-03-31 | revenue: USD 1,896.077 million",
+      "Cirrus Logic, Inc. | Period ended 2024-03-31 | revenue: USD 1,788.89 million"
+    ],
+    "cik": 772406,
+    "accession": "0000772406-24-000031"
+  },
+  {
+    "q": "What was Sherwin Williams Co's net income for the year ending 2024-12-31?",
+    "expected": 1,
+    "predicted": 1,
+    "choices": [
+      "Sherwin Williams Co | Period ended 2024-12-31 | net income: USD 2,681.4 million",
+      "Sherwin Williams Co | Period ended 2023-12-31 | revenue: USD 23,051.9 million",
+      "Sherwin Williams Co | Period ended 2023-12-31 | net income: USD 2,388.8 million",
+      "Sherwin Williams Co | Period ended 2025-12-31 | net income: USD 2,568.5 million",
+      "Sherwin Williams Co | Period ended 2025-12-31 | revenue: USD 23,574.3 million",
+      "Sherwin Williams Co | Period ended 2024-12-31 | revenue: USD 23,098.5 million"
+    ],
+    "cik": 89800,
+    "accession": "0000089800-25-000030"
+  },
+  {
+    "q": "What was Stanley Black & Decker, Inc.'s revenue for the year ending 2025-12-31?",
+    "expected": 6,
+    "predicted": 6,
+    "choices": [
+      "Stanley Black & Decker, Inc. | Period ended 2024-12-31 | revenue: USD 15,365.7 million",
+      "Stanley Black & Decker, Inc. | Period ended 2023-12-31 | net income: USD -310.5 million",
+      "Stanley Black & Decker, Inc. | Period ended 2023-12-31 | revenue: USD 15,781.1 million",
+      "Stanley Black & Decker, Inc. | Period ended 2025-12-31 | net income: USD 401.9 million",
+      "Stanley Black & Decker, Inc. | Period ended 2024-12-31 | net income: USD 294.3 million",
+      "Stanley Black & Decker, Inc. | Period ended 2025-12-31 | revenue: USD 15,130.4 million"
+    ],
+    "cik": 93556,
+    "accession": "0000093556-26-000009"
+  },
+  {
+    "q": "What was Urgent.Ly Inc.'s net income for the year ending 2025-12-31?",
+    "expected": 0,
+    "predicted": 0,
+    "choices": [
+      "Urgent.Ly Inc. | Period ended 2025-12-31 | revenue: USD 129.194 million",
+      "Urgent.Ly Inc. | Period ended 2024-12-31 | net income: USD -44.027 million",
+      "Urgent.Ly Inc. | Period ended 2023-12-31 | revenue: USD 184.653 million",
+      "Urgent.Ly Inc. | Period ended 2023-12-31 | net income: USD 74.729 million",
+      "Urgent.Ly Inc. | Period ended 2024-12-31 | revenue: USD 142.905 million"
+    ],
+    "cik": 1603652,
+    "accession": "0001193125-26-128957"
+  },
+  {
+    "q": "What was Boston Beer Co Inc's revenue for the year ending 2023-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Boston Beer Co Inc | Period ended 2025-12-31 | revenue: USD 1,964.994 million",
+      "Boston Beer Co Inc | Period ended 2023-12-31 | net income: USD 76.25 million",
+      "Boston Beer Co Inc | Period ended 2023-12-31 | revenue: USD 2,008.625 million",
+      "Boston Beer Co Inc | Period ended 2025-12-31 | net income: USD 108.469 million",
+      "Boston Beer Co Inc | Period ended 2024-12-31 | net income: USD 59.695 million",
+      "Boston Beer Co Inc | Period ended 2024-12-31 | revenue: USD 2,012.926 million"
+    ],
+    "cik": 949870,
+    "accession": "0000950170-24-021189"
+  },
+  {
+    "q": "What was Applied Industrial Technologies Inc's net income for the year ending 2023-06-30?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Applied Industrial Technologies Inc | Period ended 2025-06-30 | revenue: USD 4,563.424 million",
+      "Applied Industrial Technologies Inc | Period ended 2024-06-30 | revenue: USD 4,479.406 million",
+      "Applied Industrial Technologies Inc | Period ended 2023-06-30 | net income: USD 346.739 million",
+      "Applied Industrial Technologies Inc | Period ended 2025-06-30 | net income: USD 392.988 million",
+      "Applied Industrial Technologies Inc | Period ended 2024-06-30 | net income: USD 385.762 million",
+      "Applied Industrial Technologies Inc | Period ended 2023-06-30 | revenue: USD 4,412.794 million"
+    ],
+    "cik": 109563,
+    "accession": "0000109563-23-000075"
+  },
+  {
+    "q": "What was Paycom Software, Inc.'s revenue for the year ending 2024-12-31?",
+    "expected": 3,
+    "predicted": 3,
+    "choices": [
+      "Paycom Software, Inc. | Period ended 2025-12-31 | revenue: USD 2,051.7 million",
+      "Paycom Software, Inc. | Period ended 2025-12-31 | net income: USD 453.4 million",
+      "Paycom Software, Inc. | Period ended 2024-12-31 | revenue: USD 1,883.2 million",
+      "Paycom Software, Inc. | Period ended 2023-12-31 | revenue: USD 1,693.674 million",
+      "Paycom Software, Inc. | Period ended 2023-12-31 | net income: USD 340.788 million",
+      "Paycom Software, Inc. | Period ended 2024-12-31 | net income: USD 502.0 million"
+    ],
+    "cik": 1590955,
+    "accession": "0000950170-25-024136"
+  },
+  {
+    "q": "What was Analog Devices Inc's net income for the year ending 2024-10-31?",
+    "expected": 2,
+    "predicted": 2,
+    "choices": [
+      "Analog Devices Inc | Period ended 2024-10-31 | revenue: USD 9,427.157 million",
+      "Analog Devices Inc | Period ended 2024-10-31 | net income: USD 1,635.273 million",
+      "Analog Devices Inc | Period ended 2025-10-31 | revenue: USD 11,019.707 million",
+      "Analog Devices Inc | Period ended 2023-10-31 | net income: USD 3,314.579 million",
+      "Analog Devices Inc | Period ended 2025-10-31 | net income: USD 2,267.342 million",
+      "Analog Devices Inc | Period ended 2023-10-31 | revenue: USD 12,305.539 million"
+    ],
+    "cik": 6281,
+    "accession": "0000006281-24-000204"
+  }
+]

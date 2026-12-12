@@ -1,0 +1,17 @@
+name: Selector baselines
+on:
+  workflow_dispatch:
+  push:
+    paths: ['benchmarks/selector.*', '.github/workflows/selector.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg WITH_AI=1 -t finance-eval .
+      - run: docker run --rm -v "$PWD/benchmarks:/app/benchmarks:ro" finance-eval python -m benchmarks.selector --hybrid
