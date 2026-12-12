@@ -6,7 +6,26 @@ app_port: 7860
 
 # Finance Assistant
 
-[Open Finance Assistant](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)
+Search annual filings, compare company performance, and trace each figure to its source.
+
+**[Open the live dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)** · **[Watch the 36-second demo](https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/media/finance-assistant.mp4)** · [Download MP4](https://github.com/naineshthummar/finance-assistant/raw/refs/heads/main/media/finance-assistant.mp4)
+
+## Dashboard walkthrough
+
+Find `TSLA`, compare Apple and Tesla’s 2025 net margins, then ask **“And 2024?”** to keep both companies and change the year. Follow the SEC links to check each company’s fiscal period.
+
+[![Finance Assistant showing Tesla revenue history, the comparison table and cited Apple and Tesla net margins](media/comparison.jpg)](https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/media/finance-assistant.mp4)
+
+<details>
+<summary>View the starting dashboard and Tesla lookup</summary>
+
+| Apple overview | Tesla lookup |
+| --- | --- |
+| [![Apple revenue and margin dashboard](media/overview.jpg)](media/overview.jpg) | [![Tesla revenue trend and filing link](media/tesla.jpg)](media/tesla.jpg) |
+
+</details>
+
+The walkthrough shows the public dashboard. The optional Qwen evidence selector runs separately in the local or Colab setup.
 
 ## Download the trained model and run locally
 
