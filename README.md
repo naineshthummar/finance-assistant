@@ -8,6 +8,46 @@ app_port: 7860
 
 [Open Finance Assistant](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)
 
+## Download the trained model and run locally
+
+[Download finance-evidence-v2.zip from Google Drive](https://drive.google.com/file/d/1cLcAWVJfoF86sw5IyO0rpwtNS8gh6bHr/view?usp=sharing) · **2.01 MB** (2,011,842 bytes). Click **Download** in the Drive preview. No retraining or access to the author's account is required.
+
+The ZIP contains the trained LoRA adapter, its configuration and a model card. It depends on the original Qwen model. The local server fetches the following weights on the first relevant search and caches them for later use.
+
+| Component | Approximate weights | Purpose |
+| --- | ---: | --- |
+| [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/main) | 988 MB | Base language model |
+| [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/main) | 90.9 MB | Semantic retrieval |
+| Finance Assistant v2 | 2.01 MB ZIP | Evidence selection |
+
+Budget about **1.08 GB** for weights plus additional space for tokenizers, dependencies and the Docker image. The CPU setup requires Docker, Git, unzip and an internet connection for the initial downloads.
+
+### Local setup (macOS or Linux)
+
+Save the ZIP in your Downloads folder, then run these commands from a terminal. If you already cloned the repository, start inside the project directory and skip the first two lines.
+
+```bash
+git clone https://github.com/naineshthummar/finance-assistant.git
+cd finance-assistant
+mkdir -p "$HOME/finance-assistant-models/v2"
+unzip "$HOME/Downloads/finance-evidence-v2.zip" -d "$HOME/finance-assistant-models/v2"
+docker build --build-arg WITH_AI=1 -t finance-ai .
+docker run --rm -p 127.0.0.1:7860:7860 \
+  -v "$HOME/finance-assistant-models/v2:/models/v2:ro" \
+  -v finance-model-cache:/home/analyst \
+  -e HF_HOME=/home/analyst/.cache/huggingface \
+  -e SEMANTIC=1 -e ADAPTER=/models/v2 finance-ai
+```
+
+Open [the local app](http://127.0.0.1:7860). The first search may take a few minutes. To verify the model path, run this in another terminal.
+
+```bash
+curl -s http://127.0.0.1:7860/ask -H 'Content-Type: application/json' \
+  -d '{"q":"What was revenue in 2025?","pages":["Revenue in 2025 was $79 million.","Net income in 2025 was $11 million."]}'
+```
+
+Look for **Qwen selection** in the response. The model selects a retrieved excerpt or abstains. Verify numbers in the source. If model loading fails, check that the mounted directory contains both `adapter_config.json` and `adapter_model.safetensors` directly and that Hugging Face is reachable. The public website uses independent browser-based search.
+
 ## Search and compare
 
 Use **Find company** with a ticker such as TSLA or NVDA, or search a name. Add both before asking “Compare TSLA and NVDA revenue in 2025”. The comparison table uses the last available period for each issuer. Check the end dates before comparing. The bundled Apple and Microsoft examples cover FY 2023–2025. The searchable index loads on demand and covers 4,538 ticker records in the first successful build. Multiple securities can represent one company.
