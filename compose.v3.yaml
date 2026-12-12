@@ -1,0 +1,11 @@
+services:
+  assistant:
+    environment:
+      ANNUAL_ZIP: /models/finance-v3.zip
+    volumes:
+      - type: bind
+        source: ${FINANCE_V3_ZIP:?Set FINANCE_V3_ZIP to the absolute path of finance-v3.zip}
+        target: /models/finance-v3.zip
+        read_only: true
+        bind:
+          create_host_path: false

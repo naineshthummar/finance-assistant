@@ -139,6 +139,15 @@ POST to `/annual` with `{"ticker":"AAPL","year":2025,"metric":"growth"}`. Suppor
 
 For an optional local Qwen cross-check, install the AI dependencies and set ANNUAL_ADAPTER to the extracted v3 adapter directory before starting uvicorn. This loads Qwen2.5-1.5B-Instruct on demand and supplies only the retrieved table and question. The API reports matched, overridden, unavailable or disabled. The calculator always supplies the displayed number. The PDF selector still uses its separate v2 adapter.
 
+### Optional Docker setup for the original v3 adapter
+
+If you have the original training archive, keep it outside the repository. On macOS with Docker running, use the following commands from the repository root.
+
+    export FINANCE_V3_ZIP="$HOME/Downloads/finance-v3.zip"
+    docker compose -f compose.yaml -f compose.v3.yaml up --build
+
+The override mounts the ZIP read-only and verifies its SHA-256 before extracting the adapter. The first calculator request downloads the Qwen 1.5B base model if uncached. The standard Docker command works without this private ZIP. The static demo does not load either adapter.
+
 ### Evaluation scope
 
 The initial Colab run on generated table questions produced these strict text matches, including citation and formatting requirements.
@@ -149,7 +158,21 @@ The initial Colab run on generated table questions produced these strict text ma
 | Fine-tuned v3, validation | 281/500 |
 | Fine-tuned v3, test | 282/500 (56.4%) |
 
-The subsequent rule-based calculator matched 250 of 250 routed test questions (100 lookups, 75 ratios and 75 summaries). It also matched 250 of 250 routed validation questions. This checks supplied table arithmetic and formatting on known templates. It covers half the questions and does not test retrieval, PDF reasoning or general model accuracy. The rules were developed with access to the templates and examples. A combined score requires the saved model predictions.
+The subsequent rule-based calculator matched 250 of 250 routed test questions (100 lookups, 75 ratios and 75 summaries). It also matched 250 of 250 routed validation questions. This checks supplied table arithmetic and formatting on known templates. It covers half the questions and does not test retrieval, PDF reasoning or general model accuracy. The rules were developed with access to the templates and examples. The following replay uses the original saved predictions for the other 250 questions. It measures routing on this specific benchmark, not live inference or performance on new question styles.
+
+| Test task | Qwen alone | Calculator + saved Qwen |
+| --- | ---: | ---: |
+| Lookup | 98/100 | 100/100 |
+| Ratio | 5/75 | 75/75 |
+| Summary | 0/75 | 75/75 |
+| Company comparison | 1/50 | 1/50 |
+| Loss and decline flags | 35/50 | 35/50 |
+| Higher-period selection | 43/50 | 43/50 |
+| Evidence selection | 50/50 | 50/50 |
+| Unsupported question | 50/50 | 50/50 |
+| **Strict total** | **282/500 (56.4%)** | **429/500 (85.8%)** |
+
+The calculator corrected 147 answers. Allowing a 0.01 percentage point tolerance raised the combined result to 431/500 (86.2%). Company comparisons accounted for 49 of 71 strict misses. For example, the model reported ATKR’s margin as −5.64% when the supplied figures gave −0.53%.
 
 Run from the repository root with Python 3.12.
 

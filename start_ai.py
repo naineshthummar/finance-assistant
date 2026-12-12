@@ -32,6 +32,24 @@ def prepare(cache):
     return folder
 
 
+ANNUAL_DIGEST = "77977a21d7302cc848e32e469a185e8219b62704f2ba7b29272e275e598e1b9d"
+
+
+def prepare_annual(archive, cache):
+    data = archive.read_bytes()
+    if hashlib.sha256(data).hexdigest() != ANNUAL_DIGEST:
+        raise RuntimeError("Unexpected v3 archive. Use the original finance-v3.zip.")
+    folder = cache / "annual-v3"
+    folder.mkdir(parents=True, exist_ok=True)
+    with ZipFile(io.BytesIO(data)) as z:
+        for name in ("adapter_model.safetensors", "adapter_config.json"):
+            (folder / name).write_bytes(z.read(name))
+    return folder
+
+
 if __name__ == "__main__":
+    if os.getenv("ANNUAL_ZIP"):
+        os.environ["ANNUAL_ADAPTER"] = str(prepare_annual(
+            Path(os.environ["ANNUAL_ZIP"]), Path.home() / "cache"))
     os.environ["ADAPTER"] = str(prepare(Path.home() / "cache"))
     os.execvp("uvicorn", ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"])
