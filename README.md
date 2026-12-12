@@ -28,6 +28,23 @@ For other companies, upload a text PDF and check the suggested amounts and page 
 
 The public site runs without an LLM. The experiment trains evidence selection only. Generating free-form answers with citation verification remains future work.
 
+## Cloud model and evaluation
+
+The [reproducible Colab experiment](https://colab.research.google.com/github/naineshthummar/finance-assistant/blob/main/experiment.ipynb) trains a Qwen2.5-0.5B-Instruct evidence selector with 4-bit QLoRA. Run it in order on a GPU. It writes local outputs in the runtime and does not require the project owner's Drive. The [public dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) runs separately and never sends its PDFs to this model.
+
+| Test | Base | Adapter v1 | Adapter v2 |
+| --- | ---: | ---: | ---: |
+| Synthetic, 50 questions | 11 | 50 | — |
+| Structured annual figures, 100 questions | 23 | 39 | 100 |
+| Wrong selections on the 20 missing-answer cases in that set | 1 | 7 | 0 |
+| Hybrid retrieval and selection on 100 further issuers | — | — | 100 |
+
+Counts come from one Colab run. Version 1 trained on 320 synthetic examples. Version 2 continued on 480 additional issuers after the first evaluation. That evaluation is a development set. The final test uses 100 separate issuers and includes 20 cases requiring abstention. Each candidate is a templated record from the [pinned SEC snapshot](https://github.com/naineshthummar/finance-assistant/commit/1120818d814db01ff4d48604d16105f6556ecd25). Training and testing share wording and layout. The results do not measure accuracy on arbitrary PDFs, scans, narrative responses or investment questions. A separate controlled two-page PDF check correctly selected page two after loading the saved adapter from Drive.
+
+## Public dashboard guide
+
+Ask about a metric, then try “And 2024?” to carry forward the previous question. Select up to three public PDFs at once for per-document passages with page numbers. “Report highlights” and “Risk factors” return extracts, not generated analysis. Use Export CSV for all loaded years and Print / PDF for a printable view. Clear chat removes the conversation. Company data switches out of PDF mode.
+
 ## Try it
 
 Open index.html for the offline dashboard. For PDF search, build the Dockerfile and expose port 7860, or run these commands on a Python 3.12 server.
@@ -37,13 +54,13 @@ Open index.html for the offline dashboard. For PDF search, build the Dockerfile 
     pip install reportlab httpx
     python -m unittest
 
-Try “What was revenue in 2025?” and compare the first excerpt with the prior year. PDF page numbers count from the first page, including covers. Text extraction can lose column headings and table structure. Scans require external OCR. Limit uploads to 8 MB, 200 pages and 600,000 extracted characters. The browser sends the extracted pages on each search. The app does not intentionally persist reports. Use trusted public documents only. Restrict access and isolate PDF parsing before accepting untrusted traffic.
+Try “What was revenue in 2025?” and compare the first excerpt with the prior year. PDF page numbers count from the first page, including covers. Text extraction can lose column headings and table structure. Scans require external OCR. Limit uploads to 8 MB, 200 pages and 600,000 extracted characters. Only the optional FastAPI build sends pages to its own server. The public static version processes them in the browser. The app does not intentionally persist reports. Use trusted public documents only. Restrict access and isolate PDF parsing before accepting untrusted traffic.
 
 ## Evidence selection
 
 FastAPI extracts text with pypdf. Search normalizes selected synonyms, ranks overlapping passages by term rarity, frequency and length, and returns up to four verbatim excerpts. A keyword match can be irrelevant. Always check the source. There is no investment recommendation or automatic validation of financial claims.
 
-The optional Qwen experiment generates an excerpt index or abstains. The server returns only the selected source text. Import train.ipynb into a fresh Kaggle GPU notebook with internet enabled. It trains a 4-bit LoRA adapter on 320 synthetic examples and writes adapter/ and metrics.json. Compare exact selection counts and false selections on 50 held-out synthetic examples with a different year. These examples share templates and do not measure real filing performance. No trained weights or performance claims ship here.
+The optional Qwen experiment generates an excerpt index or abstains. The server returns only the selected source text. Import train.ipynb into a fresh Kaggle GPU notebook with internet enabled. It trains a 4-bit LoRA adapter on 320 synthetic examples and writes adapter/ and metrics.json. Compare exact selection counts and false selections on 50 held-out synthetic examples with a different year. These examples share templates and do not measure real filing performance. The original notebook is separate from the evaluated experiment above. No trained weights ship in this repository.
 
 For optional cloud inference install torch, transformers==4.51.3, peft==0.15.2 and accelerate==1.6.0 in the server image and set ADAPTER to a trusted adapter directory or model repository. The default CPU container uses search only. Test adapter accuracy and latency before enabling it publicly.
 

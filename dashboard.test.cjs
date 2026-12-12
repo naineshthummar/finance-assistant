@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={}, element=()=>({value:'',add(o){this.value ||=o.name},replaceChildren(){this.rows=[]},append(a){this.rows??=[];this.rows.push(a.textContent)}})
-const document={createElement:element,getElementById:id=>els[id]??=element(),querySelector:element}
+const form=element();const document={createElement:element,getElementById:id=>els[id]??=element(),querySelector:()=>form}
 document.getElementById('q').value='What was revenue in 2025?'
 vm.runInNewContext(fs.readFileSync('static/index.html','utf8').split('<script>')[1].split('</script>')[0],{document,Option:class{constructor(name){this.name=name}}})
 assert(els.results.rows[0].includes('$416,161'))
@@ -10,13 +10,13 @@ els.company.onchange()
 assert(els.stats.innerHTML.includes('36.1%'))
 assert(els.results.rows[0].includes('$281,724'))
 els.q.value='earnings FY2024'
-els.company.onchange()
+form.onsubmit({preventDefault(){}})
 assert(els.results.rows[0].includes('$88,136'))
 els.q.value='revenue 2030'
-els.company.onchange()
+form.onsubmit({preventDefault(){}})
 assert.equal(els.results.rows.length,0)
 els.q.value='Compare Apple and Microsoft net margins in 2025'
-els.company.onchange()
+form.onsubmit({preventDefault(){}})
 assert.equal(els.results.rows.length,2)
 assert(els.results.rows[0].includes('26.92%'))
 assert(els.results.rows[1].includes('36.15%'))
@@ -45,3 +45,10 @@ els.year.value='2024'
 els.apply.onclick()
 assert(els.stats.innerHTML.includes('-10.0%'))
 assert(els.compare.innerHTML.includes('Demo &#60;b&#62;'))
+assert.equal(box.resolveFollowup('And 2024?', 'Microsoft revenue in 2025').trim().replace(/ +/g,' '),'Microsoft revenue in 2024')
+assert(box.csvData().includes('2024,200,-20'))
+assert.equal(box.excerpts('Risk factors',['Cash on hand','Material risk from litigation'])[0].page,2)
+assert(box.rank('Apple growth in 2025',[],true)[0].text.includes('6.43%'))
+assert.equal(box.rank('Example income 2022',[],true).length,1)
+assert.equal(box.rank('Unknown income 2022',[],true).length,0)
+assert.equal(box.excerpts('Report highlights',['Revenue increased.','Material risks are listed.']).length,2)

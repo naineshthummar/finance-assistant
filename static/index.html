@@ -1,22 +1,24 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finance Assistant</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142e33;font:15px system-ui}main,header div{max-width:1120px;padding:0 24px;margin:auto}header{background:#102e33;color:white}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:74px;font-size:19px;font-weight:650}i{color:#82e6bd;font-style:normal}small,label{font-size:13px;font-weight:500;color:#536969}header small{color:#abe3d2}h1{font-size:34px;letter-spacing:-1.3px;margin:32px 0 6px}h2{font-size:18px;margin:0 0 16px}p{line-height:1.55;margin:6px 0 14px}section{border:1px solid #dfe6e2;border-radius:16px;background:white;padding:22px;min-width:0}button,select,input{font:inherit;padding:11px 14px;border:1px solid #d4dfda;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:#096852;color:white;border:0;font-weight:600}button:hover{background:#11463e}.grid,#stats{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin:18px 0}#stats{grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:clamp(20px,3vw,29px);letter-spacing:-1px;margin:8px 0}b{color:#13725a}.bar{height:13px;background:#eff3f2;border-radius:4px;margin:8px 0 19px;overflow:hidden}.bar div{height:100%;background:#167961}form{display:flex;gap:6px;margin:16px 0}form input{flex:1;min-width:0}article a{display:block;color:#096852;margin-top:8px}article{padding:14px;background:#f1f7f4;border-left:3px solid #64b395;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 5px;border-bottom:1px solid #edf1ef}td:first-child,th:first-child{text-align:left}main{padding-bottom:50px}.scroll{overflow:auto}#file{font-size:13px;width:100%}@media(max-width:740px){.grid,#stats{grid-template-columns:1fr}header small{display:none}main{padding:0 12px 30px}section{padding:15px}}
-summary{cursor:pointer;font-weight:600;color:#096852;margin-top:15px}details input{width:160px}#matches button{font-size:13px;margin:6px 0}#compare td{white-space:nowrap}strong{overflow-wrap:anywhere}select{max-width:min(100%,360px)}#proof{font-size:13px}a{color:#096852}details p{margin:12px 0}</style>
+summary{cursor:pointer;font-weight:600;color:#096852;margin-top:15px}details input{width:160px}#matches button{font-size:13px;margin:6px 0}#compare td{white-space:nowrap}strong{overflow-wrap:anywhere}select{max-width:min(100%,360px)}#proof{font-size:13px}a{color:#096852}details p{margin:12px 0}#asked{font-weight:650}#thread p{white-space:pre-wrap}#thread{max-height:210px;overflow:auto}#clear,#back,#csv,#print{font-size:13px;background:#e6f4ee;color:#165442;margin:6px 0}article{overflow-wrap:anywhere}#thread summary{margin:8px 0}#q{width:0}
+@media print{header,form,button,input,details,#hint,#matches,main>section{display:none}.grid{display:block}.scroll{overflow:visible}article{break-inside:avoid}table{font-size:11px}#compare td{white-space:normal}}
+</style>
 <header><div><span><i>▥</i> &nbsp;Finance Assistant</span><small>Research workspace</small></div></header>
 <main><div class="flex"><div><h1>Company overview</h1><p id="period"></p></div><select aria-label="Company" id="company"></select></div>
 <section style="margin-top:16px">
 <div class="flex"><input id="ticker" style="flex:1;min-width:180px" aria-label="Ticker or issuer" placeholder="Search SEC companies by ticker or name"><button id="lookup">Find company</button></div>
 <small id="notice" role="status">Search matching US GAAP annual filings. Add companies to compare their latest available periods.</small><div class="flex" id="matches"></div>
 <details id="manual"><summary>Build a dashboard from a PDF or your own figures</summary>
-<p>Upload a report under Report search for suggested values. Check the year, signs and units against the original. Convert both figures to USD millions before adding them.</p>
+<p>Upload a report under Ask about financials for suggested values. Check the year, signs and units against the original. Convert both figures to USD millions before adding them.</p>
 <p id="proof"></p>
 <div class="flex"><label>Company<br><input id="issuer" maxlength="70"></label><label>Year ending<br><input type="number" id="year"></label><label>Revenue ($M)<br><input type="number" id="sales" step="any"></label><label>Net income ($M)<br><input type="number" id="profit" step="any"></label><button id="apply">Update dashboard</button></div>
 <p id="message" role="status"></p></details>
-<details><summary>How search and AI work</summary><p>Company questions use financial statement data and formulas. PDF search uses BM25 and finance synonyms to rank passages with page numbers. This site does not generate answers with an LLM.</p><p>The separate Python backend supports MiniLM semantic retrieval and Qwen evidence selection. The QLoRA notebook trains a passage selector on synthetic examples. Neither model runs in this tab.</p><a href="https://github.com/naineshthummar/finance-assistant" target="_blank" rel="noopener">Explore the source code ↗</a></details>
+<details><summary>How search and AI work</summary><p>Company questions use financial statement data and formulas. PDF search uses BM25 and finance synonyms to rank passages with page numbers. This site does not generate answers with an LLM.</p><p>The separate Python backend supports MiniLM semantic retrieval and Qwen evidence selection. Qwen was fine-tuned to select supporting passages, including the option to abstain. Its separate Colab evaluation uses structured statements. Neither model runs in this tab.</p><a href="https://github.com/naineshthummar/finance-assistant" target="_blank" rel="noopener">Explore the source code ↗</a></details>
 </section>
-<div id="stats"></div><div class="grid"><section><h2>Revenue by year</h2><p><span id="filing"></span></p><div id="chart"></div><h2>Compare companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue</th><th>Net income</th><th>Margin</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>Net margin = net income ÷ revenue. Periods may differ. Growth uses consecutive year ends. Figures entered here stay in this tab.</small></p></section>
-<section><h2>Report search</h2><p id="source"></p><input id="file" aria-label="Choose a public PDF" type="file" accept=".pdf"><p><small id="hint">Use public PDFs only. PDF text stays in this tab. The PDF reader loads from jsDelivr. Check suggested figures above before updating the dashboard.</small></p>
-<small>Try “Compare Apple and Microsoft net margins in 2025” or search a PDF by metric and year.</small><form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Search</button></form><small id="status"></small><div id="results" aria-live="polite"></div></section></div></main>
+<div id="stats"></div><div class="grid"><section><h2>Revenue by year</h2><p><span id="filing"></span></p><div id="chart"></div><h2>Compare companies</h2><button id="csv">Export CSV</button> <button id="print">Print / PDF</button><div class="scroll"><table><thead><tr><th>Company</th><th>Revenue</th><th>Net income</th><th>Margin</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>Net margin = net income ÷ revenue. Periods may differ. Growth uses consecutive year ends. Figures entered here stay in this tab.</small></p></section>
+<section><h2>Ask about financials</h2><p id="source"></p><input id="file" aria-label="Choose up to three public PDFs" multiple type="file" accept=".pdf"><p><small id="hint">Select up to three public PDFs for side-by-side evidence. Suggested dashboard values use only the first PDF. PDF text stays in this tab. The PDF reader loads from jsDelivr. Check suggested figures above before updating the dashboard.</small></p>
+<small>Try “Compare Apple and Microsoft net margins in 2025” then “And 2024?” For reports try “Risk factors” or “Report highlights”.</small><div id="thread"></div><form><input aria-label="Question" id="q" required maxlength="350" value="What was revenue in 2025?"><button>Ask</button></form><p id="asked"></p><small id="status"></small><div id="results" aria-live="polite"></div><button id="clear">Clear chat</button> <button id="back">Company data</button></section></div></main>
 <script>
 const $=id=>document.getElementById(id),demo={Apple:[383285,391035,416161,112010],Microsoft:[211915,245122,281724,101832]},income={Apple:[96995,93736,112010],Microsoft:[72361,88136,101832]},filing={Apple:'https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm',Microsoft:'https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm'}
 let pages=[],version=0
@@ -101,6 +103,7 @@ function draw(keep=false){
  $('compare').innerHTML=[...book].map(([k,ys])=>{const x=ys.at(-1);return '<tr><td>'+safe(k)+'<br><small>'+safe(x.end)+'</small></td><td>$'+fmt(x.r)+'M</td><td>$'+fmt(x.n)+'M</td><td>'+(100*x.n/x.r).toFixed(1)+'%</td></tr>'}).join('')
  $('filing').innerHTML=links.map((url,i)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">Open SEC filing '+(i+1)+' ↗</a>').join(' · ')||'User-entered figures'
  if(!keep){
+ version++;docs=[];resetChat()
  $('file').value='';$('source').textContent=name+' · Annual figures';pages=['structured']
  }
  search()
@@ -118,20 +121,29 @@ function rank(question,documents,builtin){
  const tokenize=s=>normalize(s).match(/[\p{L}\d]+/gu)||[]
  const terms=[...new Set(tokenize(question.replace(/margins/gi,'margin')).filter(w=>!'what was were the in of is for did how much a and to have report compare between vs'.split(' ').includes(w)))]
  const dates=terms.filter(t=>/^(?:19|20|21)\d\d$/.test(t))
- const metrics=terms.filter(t=>['revenue','margin','income'].includes(t))
+ const metrics=terms.filter(t=>['revenue','margin','income','growth'].includes(t))
  if(builtin){
-  const companies=[...book.keys()].filter(name=>terms.includes(name.split(' · ')[0].toLowerCase()))
+  if(terms.includes('growth')&&(terms.includes('income')||terms.includes('margin')))return []
+  const companies=[...book.keys()].filter(name=>{
+   const [key,title]=name.toLowerCase().split(' · ')
+   return terms.includes(key)||Boolean(title&&title.split(/[^a-z0-9]+/)[0].length>=4&&terms.includes(title.split(/[^a-z0-9]+/)[0]))
+  })
   if(!companies.length){
-   const allowed='revenue net income margin profit year annual show me please total get give a company its at from by about find tell reported figures fiscal'.split(' ')
+   const allowed='growth revenue net income margin profit year annual show me please total get give a company its at from by about find tell reported figures fiscal'.split(' ')
    if(terms.some(t=>!allowed.includes(t)&&!dates.includes(t)))return []
    companies.push($('company').value)
   }
-  if(!metrics.length||terms.some(t=>['operating','gross','tax','eps','quarter','quarterly','growth','debt','ebitda','diluted','assets','capex','operatingcash'].includes(t)))return []
+  if(!metrics.length||terms.some(t=>['operating','gross','tax','eps','quarter','quarterly','debt','ebitda','diluted','assets','capex','operatingcash'].includes(t)))return []
   const hits=[]
   for(const name of companies){
    for(const {year,r,n,links} of [...book.get(name)].reverse()){
     if(dates.length&&!dates.includes(String(year)))continue
     for(const metric of metrics){
+     if(metric==='growth'){
+      const prior=book.get(name).find(x=>x.year===year-1)
+      if(prior)hits.push({name,links:[...new Set(links.concat(prior.links))],text:name+' FY '+year+' revenue growth was '+((r/prior.r-1)*100).toFixed(2)+'% versus '+(year-1)+'.'})
+      continue
+     }
      const result=metric==='margin'?'net margin was '+(n*100/r).toFixed(2)+'% (calculated)':(metric==='income'?'net income':'revenue')+' was $'+(metric==='income'?n:r).toLocaleString('en-US')+' million'
      hits.push({name,links,text:name+' FY '+year+' '+result+'.'})
     }
@@ -166,38 +178,116 @@ function rank(question,documents,builtin){
   seen.add(c.text);return true
  }).slice(0,4)
 }
-async function search(){
- const id=++version,q=$('q').value.trim();$('results').replaceChildren();$('status').textContent='Searching…'
- if(!q||!pages.length){$('status').textContent='Choose a report and enter a question.';return}
+let docs=[],last='',history=[]
+function resetChat(){
+ last='';history=[];$('thread').replaceChildren()
+}
+function resolveFollowup(q,previous){
+ const words=normalize(q).replace(/[?.,!]/g,'').trim()
+ if(!previous)return q
+ const date=words.match(/^(?:(?:and|in|what about|how about|for)\s+)*(20\d\d)$/)
+ if(date)return previous.replace(/\b(?:fy\s*)?20\d\d\b/ig,'')+' '+date[1]
+ const metric=words.match(/^(?:(?:and|what about|how about|its|the)\s+)*(revenue|income|margin|growth)$/)
+ if(metric)return normalize(previous).replace(/\b(revenue|income|margin|growth)\b/g,'')+' '+metric[1]
+ return q
+}
+function excerpts(q,source){
+ const summary=/\b(summary|summari[sz]e|overview|highlights)\b/i.test(q)
+ const risks=/\brisks?\b/i.test(q)
+ const terms=risks?['risk risks uncertainty uncertainties','liquidity default litigation disruption']:summary?['revenue income profit','cash flow liquidity','risk risks uncertainty outlook']:[q]
+ const found=[],seen=new Set()
+ for(const topic of terms){
+  const ranked=rank(topic,source,false)
+  for(const item of ranked){
+   if(seen.has(item.text))continue
+   seen.add(item.text);found.push(item)
+   if(terms.length>1)break
+  }
+ }
+ return found.slice(0,4)
+}
+function csvData(){
+ const lines=['Company,Period end,Revenue USD millions,Net income USD millions,Net margin percent,Source']
+ for(const [name,years] of book){
+  const label=name.replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')
+  for(const x of years)lines.push(['"'+label+'"',x.end,x.r,x.n,(x.n*100/x.r).toFixed(2),x.links.join(' ')||'Entered'].join(','))
+ }
+ return lines.join('\r\n')
+}
+$('csv').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([csvData()],{type:'text/csv'}))
+ link.download='finance-comparison.csv';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('print').onclick=()=>window.print()
+$('clear').onclick=()=>{resetChat();$('results').replaceChildren();$('q').value='';$('asked').textContent='';$('status').textContent='Ready for a new question.'}
+$('back').onclick=()=>{$('q').value='Revenue in '+book.get($('company').value).at(-1).year;draw()}
+function search(record=false){
+ const question=$('q').value.trim(),builtin=!docs.length
+ if(!question||!pages.length){$('status').textContent='Choose a report and enter a question.';return}
+ const q=record?resolveFollowup(question,last):question
+ const rows=builtin?rank(q,pages,true):docs.flatMap(d=>{
+   const hits=excerpts(q,d.pages)
+   return hits.length?hits.map(x=>({...x,file:d.name})):[{file:d.name,text:'No matching evidence in this report.'}]
+ })
+ const mode=builtin?'Financial statements':/summary|summari[sz]e|risks?|overview|highlights/i.test(q)?'Selected report excerpts':'Ranked passages'
+ const status=rows.length?mode+' · Check the original source.':builtin?'Try revenue, net income, growth or net margin. Add each ticker first.':'No evidence found.'
+ if(record&&history.length){
+  const old=history.at(-1),entry=document.createElement('details'),title=document.createElement('summary')
+  title.textContent=old.question;entry.append(title)
+  const body=document.createElement('p');body.textContent=old.answer;entry.append(body);$('thread').append(entry)
+ }
+ $('results').replaceChildren();$('status').textContent=status
+ $('asked').textContent=question===q?question:question+' · '+q
+ const notes=[]
+ for(const r of rows){
+  const a=document.createElement('article')
+  a.textContent=(builtin?(r.links.length?'Annual filing':'Entered figures'):r.file+(r.page?' · Page '+r.page:''))+'\n'+r.text
+  notes.push(a.textContent)
+  for(const url of r.links||[]){
+   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener'
+   link.textContent='Open '+r.name+' filing ↗';a.append(link)
+  }
+  $('results').append(a)
+ }
+ if(rows.length)last=q;else last=''
+ history.push({question,answer:notes.join('\n')||status})
+}
+async function readPDF(file,pdf){
+ if(file.size>8000000)throw Error('8 MB maximum per PDF.')
+ const doc=await pdf.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise
+ const texts=[]
  try{
- const builtin=!$('file').value
- const rows=rank(q,pages,builtin),mode=builtin?'Filing figures':'Ranked PDF passages'
- if(id!==version)return
- $('status').textContent=rows.length?mode+' · Check figures against the original.':builtin?'Try revenue, net income or net margin for an available year.':'No matching evidence found.'
- for(const r of rows){let a=document.createElement('article');a.textContent=(builtin?(r.links.length?'Annual filing':'Entered figures'):'Page '+r.page)+'\n'+r.text;for(const url of r.links||[]){let link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Open '+r.name+' filing ↗';a.append(link)}$('results').append(a)}
- }catch(e){if(version===id)$('status').textContent=e.message}
+  if(doc.numPages>200)throw Error('200 pages maximum per PDF.')
+  let total=0
+  for(let i=1;i<=doc.numPages;i++){
+   const page=await doc.getPage(i),content=await page.getTextContent()
+   const txt=content.items.map(x=>x.str).join(' ')
+   if((total+=txt.length)>600000)throw Error('Report too long.')
+   texts.push(txt);page.cleanup()
+  }
+  if(!texts.join('').trim())throw Error('Choose a text-based PDF.')
+  return {name:file.name,pages:texts}
+ }finally{await doc.destroy()}
 }
 $('file').onchange=async()=>{
- const file=$('file').files[0];if(!file)return
- const id=++version;pages=[];$('source').textContent=file.name;$('results').replaceChildren();$('status').textContent='Reading…'
- try{if(file.size>8000000)throw Error('8 MB maximum');const pdf=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs')
- pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'
- const doc=await pdf.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise
- const data={pages:[]}
+ const files=Array.from($('file').files)
+ if(!files.length)return
+ const id=++version;docs=[];pages=[];resetChat();$('results').replaceChildren();$('asked').textContent='';$('source').textContent='Opening reports';$('status').textContent='Reading…'
  try{
- if(doc.numPages>200)throw Error('200 pages maximum')
- let total=0
- for(let i=1;i<=doc.numPages;i++){
- if(id!==version)return
- const page=await doc.getPage(i),content=await page.getTextContent()
- const txt=content.items.map(x=>x.str).join(' ')
- if((total+=txt.length)>600000)throw Error('Report too long')
- data.pages.push(txt);page.cleanup()
- }
- if(!data.pages.join('').trim())throw Error('Choose a text-based PDF.')
- }finally{await doc.destroy()}
- if(id===version){pages=data.pages;suggest(file);search()}}catch(e){if(id===version)$('status').textContent=e.message}
+  if(files.length>3)throw Error('Select up to three reports.')
+  const pdf=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs')
+  pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'
+  const batch=[]
+  for(const file of files){batch.push(await readPDF(file,pdf));if(id!==version)return}
+  docs=batch;pages=docs[0].pages;$('source').textContent=docs.map(d=>d.name).join(' · ')
+  $('q').value='Report highlights'
+  suggest(files[0]);$('proof').textContent=files[0].name+' · '+$('proof').textContent
+  search()
+ }catch(e){if(id===version){$('status').textContent=e.message;$('source').textContent='Upload failed. Return to company data or choose another report.'}}
 }
-$('company').onchange=()=>draw();document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};draw()
+$('company').onchange=()=>{$('q').value='Revenue in '+book.get($('company').value).at(-1).year;draw()}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();search(true)}
+draw()
 </script></html>
-
