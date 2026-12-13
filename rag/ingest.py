@@ -1,7 +1,7 @@
 """Extract page-preserving sections and overlapping line groups from annual reports."""
 import hashlib,json,re,time
 from pathlib import Path
-import fitz,requests
+import fitz
 
 EVAL='NASDAQ_AAPL NYSE_JPM NYSE_WMT NASDAQ_TSLA NYSE_XOM'.split()
 TRAIN_URLS=json.loads(Path(__file__).with_name('training_sources.json').read_text())
@@ -14,11 +14,13 @@ def read(code,year=2024):
     path.parent.mkdir(exist_ok=True)
     if not path.exists():
         time.sleep(1)
+        import requests
         res=requests.get(url,timeout=50)
         res.raise_for_status()
         if not res.content.startswith(b'%PDF'):raise ValueError('Not a PDF')
         path.write_bytes(res.content)
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest!=json.loads(Path('pilot/sources.sha256.json').read_text())[ticker]:raise ValueError('Source PDF changed')
     with fitz.open(path) as doc:
         pages=[p.get_text(sort=True).strip() for p in doc]
         if ticker=='WMT' and '648,125' not in pages[55]:
