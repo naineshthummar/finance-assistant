@@ -1,0 +1,23 @@
+name: Filing pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [v4-filings]
+    paths: ['rag/**','pilot/**','.github/workflows/pilot.yml']
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install pymupdf==1.25.5 requests
+      - run: python -m rag.ingest --train
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extracted
+          path: corpus/*.json
+          retention-days: 1
