@@ -15,9 +15,10 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install pymupdf==1.25.5 requests
-      - run: python -m rag.ingest --train
+      - run: python -m rag.ingest
       - uses: actions/upload-artifact@v4
         with:
           name: extracted
           path: corpus/*.json
           retention-days: 1
+      - run: python -c "from pathlib import Path; assert len(list(Path('corpus').glob('*.json')))==5"

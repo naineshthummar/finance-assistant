@@ -1,5 +1,31 @@
 # Finance Assistant
 
+Finance Assistant is a research and education project. **This is not investment advice.**
+
+## v4 filing QA pilot
+
+The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10-K. The reports have different period ends.
+
+| Company | Ticker | Fiscal year | Year ended |
+| --- | --- | --- | --- |
+| [Apple](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) | AAPL | FY2024 | September 28, 2024 |
+| [JPMorgan Chase](https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm) | JPM | FY2024 | December 31, 2024 |
+| [Walmart](https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm) | WMT | FY2024 | January 31, 2024 |
+| [Tesla](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm) | TSLA | FY2024 | December 31, 2024 |
+| [ExxonMobil](https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm) | XOM | FY2024 | December 31, 2024 |
+
+## Deliverables
+
+- Filing search with page citations and a retrieval inspector
+- Base and fine-tuned model comparison
+- Benchmark results table with baselines and limitations.
+- Reproducible training scripts, loss curves and adapter
+- Docker setup, tests, architecture diagram and demo video
+
+The v4 work is in progress. The links below describe the current release.
+
+## Current dashboard
+
 Explore annual revenue, net income and margins across US SEC filings. Compare companies by fiscal year and follow the filing links to verify the numbers.
 
 **[Open the dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)** · [Watch the demo](https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/media/finance-assistant.mp4) · [Dashboard guide](docs/dashboard.md)

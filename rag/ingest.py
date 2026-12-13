@@ -9,11 +9,12 @@ TRAIN='NASDAQ_MSFT NASDAQ_AMZN NASDAQ_NVDA NYSE_KO NYSE_PG NYSE_JNJ NYSE_HD NYSE
 def read(code,year=2024):
     ticker=code.split('_')[1]
     url=f'https://www.annualreports.com/HostedData/AnnualReportArchive/{ticker[0].lower()}/{code}_{year}.pdf'
+    url=json.loads(Path(__file__).with_name('sources.json').read_text()).get(ticker,url)
     path=Path('corpus')/f'{ticker}-{year}.pdf'
     path.parent.mkdir(exist_ok=True)
     if not path.exists():
         time.sleep(1)
-        res=requests.get(url,timeout=60)
+        res=requests.get(url,timeout=18)
         res.raise_for_status()
         if not res.content.startswith(b'%PDF'):raise ValueError('Not a PDF')
         path.write_bytes(res.content)
@@ -47,4 +48,4 @@ if __name__=='__main__':
         try:
             doc=read(code)
             Path('corpus',doc['ticker']+'.json').write_text(json.dumps(doc))
-        except Exception as e:print('FAILED',code,str(e)[:160])
+        except Exception as e:print('FAILED',code,str(e)[:160],flush=True)
