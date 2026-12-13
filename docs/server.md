@@ -27,7 +27,7 @@ Use a public text-based PDF. Ask for a figure on a specific page and check the r
 
 To stop, press Ctrl+C or run `docker compose down` from the repository directory. The named volume retains model downloads. To see startup errors, run `docker compose logs assistant`. If the adapter download fails, use the manual setup below. For memory errors, increase the memory assigned to Docker or build without AI.
 
-[Verified Linux CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49027577832) · Qwen selected page 2 and the correct USD 79 million revenue figure before and after container recreation. This controlled fixture checks integration, not general model accuracy.
+[Verified Linux CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49102471168) · Qwen selected page 2 and the correct USD 79 million revenue figure before and after container recreation. This controlled fixture checks integration, not general model accuracy.
 
 The [Docker verification workflow](../.github/workflows/docker.yml) builds the search-only and AI images on a fresh Linux runner. It checks a two-page PDF over HTTP, then recreates the AI container with the same model cache and repeats the test. Run it from GitHub Actions or reproduce its checks using [smoke.py](../tests/smoke.py) and ReportLab.
 
@@ -83,3 +83,9 @@ With SEMANTIC=1 the server combines BM25 and MiniLM ranks using reciprocal rank 
     python -m unittest
     node tests/dashboard.test.cjs
     uvicorn app:app --port 7860
+
+## Architecture
+
+The diagram shows the original DuckDB snapshot build and v2 evidence selector. The [Company Facts importer](data.md) offers a separate refresh path. The [v3 calculator](annual.md) reads structured rows directly.
+
+![Original snapshot build, BM25 and MiniLM retrieval, and Qwen evidence selection](../media/finance-assistant-architecture.webp)

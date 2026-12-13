@@ -10,11 +10,12 @@ On this fixture a simple metric check tied the learned selector. The test does n
 | BM25 first passage with metric check | 80 | 0 | 100 |
 | BM25 + MiniLM first passage | 80 | 20 | 80 |
 | BM25 + MiniLM first passage with metric check | 80 | 0 | 100 |
+| Live BM25 + MiniLM + v2 Qwen | 80 | 0 | 100 |
 | Saved BM25 + MiniLM + v2 Qwen predictions | 80 | 0 | 100 |
 
-[Hybrid run](https://github.com/naineshthummar/finance-assistant/actions/runs/49039830728) · [Cases and saved choices](../benchmarks/selector.json) · [Evaluator](../benchmarks/selector.py)
+[Live head-to-head run](https://github.com/naineshthummar/finance-assistant/actions/runs/49102471215) · [Hybrid run](https://github.com/naineshthummar/finance-assistant/actions/runs/49039830728) · [Cases and saved choices](../benchmarks/selector.json) · [Evaluator](../benchmarks/selector.py)
 
-The guard abstains unless the first passage contains the normalized requested metric, revenue or net income. It was designed with knowledge of the templates. It cannot safely decide arbitrary PDF questions. The saved selector used the top four hybrid passages. The earlier structured 100-question set became development data when v2 was tuned after reviewing v1 results. Neither perfect score measures general PDF accuracy.
+The guard abstains unless the first passage contains the normalized requested metric, revenue or net income. It was designed with knowledge of the templates. It cannot safely decide arbitrary PDF questions. The live run passed the same ranked candidates to all three methods. The saved selector used the top four hybrid passages. The earlier structured 100-question set became development data when v2 was tuned after reviewing v1 results. Neither perfect score measures general PDF accuracy.
 
 ## Reproduce
 

@@ -14,7 +14,7 @@ Filter by company name or ticker to find the SEC identifier (CIK), first and las
 
 A stock ticker is a short code that identifies a security on an exchange. For example, enter `AAPL` for Apple or `MSFT` for Microsoft.
 
-In the [interactive dashboard source](../static/index.html), choose a KPI to chart revenue, net income, net margin or year-over-year revenue growth. Select a bar or use the year selector to inspect a fiscal year. Turn on **Match the selected year across companies** to flag missing records. Check the filing dates because fiscal years can end in different months.
+In the [live dashboard](https://huggingface.co/spaces/Naineeshthummar/finance-assistant), choose a KPI to chart revenue, net income, net margin or year-over-year revenue growth. Select a bar or use the year selector to inspect a fiscal year. Turn on **Match the selected year across companies** to flag missing records. Check the filing dates because fiscal years can end in different months.
 
 Try Apple’s net margin. Select 2024 and then 2025. Net income divided by revenue rose from 24.0% to 26.9%, a gain of about 2.9 percentage points. Growth requires two consecutive years of revenue.
 
@@ -44,4 +44,4 @@ Ask about a metric, then try “And 2024?” to carry forward the previous quest
 
 The [browser version](../static/index.html) loads the ticker index from GitHub on demand. PDF text stays in the browser. The PDF reader loads from jsDelivr. The hosted Space is a separate deployment. For the snapshot’s origin and coverage limits see [data sources](data.md).
 
-The repository version preserves PDF line breaks and carries recognized year headings into later passages within a table. An ellipsis separates header context from the passage. A new date line, blank line or page boundary ends that context. Verify the column visually when several years appear together. Scans and fragmented headers may still fail.
+The [dashboard source](../static/index.html) preserves PDF line breaks and carries recognized year headings into later passages within a table. An ellipsis separates header context from the passage. A new date line, blank line or page boundary ends that context. Verify the column visually when several years appear together. Scans and fragmented headers may still fail.
