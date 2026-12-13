@@ -10,7 +10,7 @@ from pypdf import PdfReader
 app=FastAPI(title="Finance Assistant")
 @app.get("/")
 def home():
-    return FileResponse("index.html")
+    return FileResponse("server/report.html")
 
 @app.post("/pdf")
 async def pdf(request: Request):
@@ -47,6 +47,40 @@ def semantic_scores(query, texts):
     return (vectors[1:] @ vectors[0]).tolist()
 
 
+YEAR = re.compile(r'\b(?:FY\s*)?20\d\d\b', re.I)
+
+
+def passages(page, dated):
+    # Split on explicit table headings. Never inherit context across pages,
+    # blank lines or later lines containing another date.
+    header = ''
+    block = []
+    def chunks():
+        text = '\n'.join(block)
+        for start in range(0, len(text), 420):
+            body = text[start:start+520].strip()
+            if body:
+                yield (header + '\n…\n' + body) if header else body
+            if start + 520 >= len(text):
+                break
+
+    for line in page.splitlines() if dated else [page]:
+        label = line.strip()
+        if dated and (not label or YEAR.search(label)):
+            yield from chunks()
+            block.clear()
+            header = ''
+            if not label:
+                continue
+            if len(label) <= 150 and re.fullmatch(
+                r'(?:(?:fiscal|years?|ended|ending|periods?|fy|as of|in millions|usd|december|june|september|march)|[\d\s|,./()$:-])+',
+                label, re.I):
+                header = label
+                continue
+        block.append(line)
+    yield from chunks()
+
+
 def retrieve(q, pages, semantic=False):
     query = set(terms(q))
     years = {t for t in query if re.fullmatch(r"20\d\d", t)}
@@ -56,14 +90,12 @@ def retrieve(q, pages, semantic=False):
     rows = []
     seen = set()
     for page_num, page in enumerate(pages, 1):
-        for start in range(0, len(page), 420):
-            span = page[start:start+520].strip()
+        for span in passages(page, bool(years)):
             bag = Counter(terms(span))
-            if span and span not in seen and (not years or years.intersection(bag)):
+            key = (page_num, span)
+            if span and key not in seen and (not years or years.intersection(bag)):
                 rows.append((page_num, span, bag))
-                seen.add(span)
-            if start + 520 >= len(page):
-                break
+                seen.add(key)
     if not rows:
         return []
     df = Counter(t for _, _, bag in rows for t in query.intersection(bag))

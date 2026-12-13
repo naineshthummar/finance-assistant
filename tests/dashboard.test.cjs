@@ -68,3 +68,8 @@ els.metric.onchange()
 assert(els.detail.textContent.includes('—'))
 assert(els.compare.innerHTML.includes('No 2023 record'))
 assert.equal(box.series([{year:2021,r:8},{year:2023,r:20}],'growth')[1],null)
+const tablePage='Years ended 2025 2024\n'+'Other items 12 11\n'.repeat(40)+'Revenue 83 72'
+const datedRows=box.rank('revenue 2025',[tablePage],false)
+assert(datedRows[0].text.includes('Years ended 2025 2024'))
+assert(datedRows[0].text.includes('Revenue 83 72'))
+assert.equal(box.rank('revenue 2025',['2025\nDebt 2\n2024\nRevenue 1'],false).length,0)

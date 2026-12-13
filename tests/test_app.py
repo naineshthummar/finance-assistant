@@ -48,3 +48,15 @@ class Ranking(unittest.TestCase):
     @patch('app.load',side_effect=ValueError())
     def test_missing_adapter(self, load):
         self.assertEqual(client.post('/ask',json=dict(q='debt',pages=['Debt'])).status_code,503)
+
+class TableHeaders(unittest.TestCase):
+    def test_long_table(self):
+        page = 'Years ended 2025 2024\n' + 'Other items 12 11\n'*40 + 'Revenue 83 72'
+        result = retrieve('Revenue 2025',[page])[0]
+        self.assertIn('Years ended 2025 2024',result['text'])
+        self.assertIn('Revenue 83 72',result['text'])
+
+    def test_boundaries(self):
+        for pages in [['2025\nDebt 2\n2024\nRevenue 1'],['2025\nDebt 2','Revenue 1'],
+                      ['2025\nDebt 2\n\nRevenue 1']]:
+            self.assertEqual(retrieve('Revenue 2025', pages), [])

@@ -3,6 +3,7 @@
 !requirements*.txt
 !app.py
 !start_ai.py
-!index.html
+!server/
+!server/report.html
 !financial.py
 !companies.json

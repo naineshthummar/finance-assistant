@@ -171,6 +171,31 @@ function normalize(value){
  .replace(/\b(research and development|r&d)\b/g,'researchcost')
  .replace(/\b(capital expenditures?|capex)\b/g,'capex')
 }
+function* pdfPassages(page,dated){
+ let header='',block=[]
+ function* chunks(){
+  const body=block.join('\n')
+  for(let i=0;i<body.length;i+=420){
+   const part=body.slice(i,i+520).trim()
+   if(part)yield header?header+'\n…\n'+part:part
+   if(i+520>=body.length)break
+  }
+ }
+ for(const line of dated?page.split(/\r?\n/):[page]){
+  const label=line.trim()
+  if(dated&&(!label||/\b(?:FY\s*)?20\d\d\b/i.test(label))){
+   yield* chunks()
+   block=[];header=''
+   if(!label)continue
+   if(label.length<=150&&/^(?:fiscal|years?|ended|ending|periods?|fy|as of|in millions|usd|december|june|september|march|[\d\s|,./()$:-])+$/i.test(label)){
+    header=label
+    continue
+   }
+  }
+  block.push(line)
+ }
+ yield* chunks()
+}
 function rank(question,documents,builtin){
  const tokenize=s=>normalize(s).match(/[\p{L}\d]+/gu)||[]
  const terms=[...new Set(tokenize(question.replace(/margins/gi,'margin')).filter(w=>!'what was were the in of is for did how much a and to have report compare between vs'.split(' ').includes(w)))]
@@ -207,11 +232,10 @@ function rank(question,documents,builtin){
  }
  const chunks=[]
  for(const [index,page] of documents.entries()){
-  for(let i=0;i<page.length;i+=420){
-   const text=page.slice(i,i+520),tokens=tokenize(text),counts=new Map()
+  for(const text of pdfPassages(page,dates.length)){
+   const tokens=tokenize(text),counts=new Map()
    for(const t of tokens)counts.set(t,(counts.get(t)||0)+1)
    chunks.push({page:index+1,text,counts,size:tokens.length})
-   if(i+520>=page.length)break
   }
  }
  const avg=chunks.reduce((s,c)=>s+c.size,0)/chunks.length||1
@@ -317,7 +341,7 @@ async function readPDF(file,pdf){
   let total=0
   for(let i=1;i<=doc.numPages;i++){
    const page=await doc.getPage(i),content=await page.getTextContent()
-   const txt=content.items.map(x=>x.str).join(' ')
+   const txt=content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')
    if((total+=txt.length)>600000)throw Error('Report too long.')
    texts.push(txt);page.cleanup()
   }

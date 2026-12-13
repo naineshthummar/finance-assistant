@@ -2,7 +2,7 @@ name: Docker verification
 on:
   workflow_dispatch:
   push:
-    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'start_ai.py', 'requirements*.txt', 'app.py', 'index.html', 'smoke.py', '.github/workflows/docker.yml']
+    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'start_ai.py', 'requirements*.txt', 'app.py', 'server/report.html', 'financial.py', 'tests/smoke.py', 'tests/*.py', '.github/workflows/docker.yml']
 permissions:
   contents: read
 jobs:
@@ -22,17 +22,17 @@ jobs:
           docker build -t search-only .
           docker run -d --name basic -p 127.0.0.1:7860:7860 search-only
           curl -fsS --retry 12 --retry-all-errors --retry-delay 2 http://127.0.0.1:7860/ >/dev/null
-          python3 smoke.py
+          python3 tests/smoke.py
           docker rm -f basic
       - name: Build AI service and verify adapter
         run: docker compose up --build -d --wait --wait-timeout 200
       - name: Run MiniLM and Qwen on a two-page report
-        run: python3 smoke.py --ai
+        run: python3 tests/smoke.py --ai
       - name: Verify the persistent cache after a restart
         run: |
           docker compose down
           docker compose up -d --wait
-          python3 smoke.py --ai
+          python3 tests/smoke.py --ai
       - name: Collect logs and clean up runner
         if: always()
         run: |

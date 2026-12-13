@@ -3,7 +3,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from app import app
 from financial import route
-from score_financial import close_percent, audit
+from benchmarks.annual import close_percent, audit
 
 client = TestClient(app)
 sample = {'ABC': {'ticker':'ABC','cik':123,'years':[

@@ -1,29 +1,23 @@
-name: Refresh annual financial data
+name: Review SEC Company Facts refresh
 on:
   workflow_dispatch:
-  push:
-    paths: ['refresh.py', '.github/workflows/filings.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  index:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 45
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
     steps:
       - uses: actions/checkout@v6
-      - run: node dashboard.test.cjs
+        with:
+          persist-credentials: false
       - run: |
-          python3 -m pip install duckdb
-          python3 - <<'PYTHON'
-          import json,urllib.request
-          meta=json.load(urllib.request.urlopen('https://huggingface.co/api/datasets/erlenbusch/sec-edgar'))
-          print(meta['siblings'])
-          path=next(s['rfilename'] for s in meta['siblings'] if s['rfilename'].endswith('.duckdb'))
-          urllib.request.urlretrieve('https://huggingface.co/datasets/erlenbusch/sec-edgar/resolve/main/'+path,'sec_edgar.duckdb')
-          PYTHON
-      - run: python3 refresh.py
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add companies.json
-          git diff --cached --quiet || (git commit -m "Update SEC annual figures" && git push)
+          test -n "$SEC_USER_AGENT" || { echo "Configure SEC_USER_AGENT with application and contact email"; exit 1; }
+          curl -fSL --retry 2 -A "$SEC_USER_AGENT" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip -o facts.zip
+          python3 scripts/companyfacts.py --bulk facts.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sec-company-facts
+          path: companies.next.json

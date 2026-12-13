@@ -6,7 +6,7 @@ from pathlib import Path
 import urllib.request
 from zipfile import ZipFile
 
-URL = "https://drive.usercontent.google.com/download?id=1cLcAWVJfoF86sw5IyO0rpwtNS8gh6bHr&export=download&confirm=t"
+URL = "https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/main/finance-evidence-v2.zip"
 DIGEST = "bd6a15ca162ac289756eef79ec1622aab32bffe22c0c64ea52bebf2e657a51d4"
 
 
