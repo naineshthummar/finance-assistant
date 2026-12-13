@@ -1,0 +1,8 @@
+corpus/
+index/
+training_docs/
+results/
+train.json
+validation.json
+*.safetensors
+__pycache__/

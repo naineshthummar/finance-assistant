@@ -1,0 +1,7 @@
+transformers==4.57.6
+peft==0.18.0
+accelerate>=1.6
+bitsandbytes>=0.46.1
+matplotlib>=3.8
+pymupdf==1.25.5
+requests>=2.32
