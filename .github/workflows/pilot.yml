@@ -3,22 +3,32 @@ on:
   workflow_dispatch:
   push:
     branches: [v4-filings]
-    paths: ['rag/**','pilot/**','.github/workflows/pilot.yml']
+    paths: ['rag/ingest.py','rag/*sources.json','.github/workflows/pilot.yml']
 permissions:
   contents: read
 jobs:
   corpus:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [training, evaluation]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: pip install pymupdf==1.25.5 requests
-      - run: python -m rag.ingest
+      - if: matrix.dataset == 'evaluation'
+        run: |
+          which tesseract || (sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr)
+          python -u -m rag.ingest
+      - if: matrix.dataset == 'training'
+        run: python -u -m rag.ingest --train
       - uses: actions/upload-artifact@v4
         with:
-          name: extracted
+          name: ${{ matrix.dataset }}
           path: corpus/*.json
           retention-days: 1
-      - run: python -c "from pathlib import Path; assert len(list(Path('corpus').glob('*.json')))==5"
+      - if: matrix.dataset == 'evaluation'
+        run: python -c "from pathlib import Path; assert len(list(Path('corpus').glob('*.json')))==5"

@@ -4,23 +4,30 @@ from pathlib import Path
 import fitz,requests
 
 EVAL='NASDAQ_AAPL NYSE_JPM NYSE_WMT NASDAQ_TSLA NYSE_XOM'.split()
-TRAIN='NASDAQ_MSFT NASDAQ_AMZN NASDAQ_NVDA NYSE_KO NYSE_PG NYSE_JNJ NYSE_HD NYSE_CVX NYSE_MCD NYSE_CAT NYSE_DIS NASDAQ_COST NYSE_IBM NASDAQ_META NASDAQ_GOOGL NYSE_F NYSE_T NYSE_NKE NYSE_V NYSE_BAC'.split()
-
+TRAIN_URLS=json.loads(Path(__file__).with_name('training_sources.json').read_text())
+TRAIN=['TRAIN_'+t for t in TRAIN_URLS]
 def read(code,year=2024):
     ticker=code.split('_')[1]
-    url=f'https://www.annualreports.com/HostedData/AnnualReportArchive/{ticker[0].lower()}/{code}_{year}.pdf'
+    url=TRAIN_URLS.get(ticker)
     url=json.loads(Path(__file__).with_name('sources.json').read_text()).get(ticker,url)
     path=Path('corpus')/f'{ticker}-{year}.pdf'
     path.parent.mkdir(exist_ok=True)
     if not path.exists():
         time.sleep(1)
-        res=requests.get(url,timeout=18)
+        res=requests.get(url,timeout=50)
         res.raise_for_status()
         if not res.content.startswith(b'%PDF'):raise ValueError('Not a PDF')
         path.write_bytes(res.content)
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     with fitz.open(path) as doc:
         pages=[p.get_text(sort=True).strip() for p in doc]
+        if ticker=='WMT' and '648,125' not in pages[55]:
+            import subprocess
+            for i,page in enumerate(doc):
+                if i<4 or i>94:continue
+                pix=page.get_pixmap(dpi=190,colorspace=fitz.csGRAY)
+                pages[i]=subprocess.run(['tesseract','stdin','stdout','--psm','6'],
+                    input=pix.tobytes('png'),stdout=subprocess.PIPE,check=True).stdout.decode()
     print(ticker,len(pages),digest, ' '.join(' '.join(pages[:4]).split())[:110],flush=True)
     return dict(ticker=ticker,year=year,url=url,sha256=digest,pages=pages)
 
@@ -44,7 +51,7 @@ def chunks(doc):
 
 if __name__=='__main__':
     import sys
-    for code in EVAL+(TRAIN if '--train' in sys.argv else []):
+    for code in (TRAIN if '--train' in sys.argv else EVAL):
         try:
             doc=read(code)
             Path('corpus',doc['ticker']+'.json').write_text(json.dumps(doc))
