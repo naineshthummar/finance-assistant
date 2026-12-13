@@ -33,7 +33,7 @@ The [Docker verification workflow](../.github/workflows/docker.yml) builds the s
 
 ## Manual installation and model sizes
 
-[Download finance-evidence-v2.zip from Hugging Face](https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/main/finance-evidence-v2.zip) · **2.01 MB** (2,011,842 bytes). Click **Download** in the Drive preview. No retraining or access to the author's account is required.
+[Download finance-evidence-v2.zip from Hugging Face](https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/455b021c7b2fbfe541df8d71c60f182ab7a7d782/finance-evidence-v2.zip) · **2.01 MB** (2,011,842 bytes). No retraining or access to the author's account is required.
 
 The ZIP contains the trained LoRA adapter, its configuration and a model card. It depends on the original Qwen model. The local server fetches the following weights on the first relevant search and caches them for later use.
 

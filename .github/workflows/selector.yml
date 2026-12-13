@@ -14,4 +14,13 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build --build-arg WITH_AI=1 -t finance-eval .
-      - run: docker run --rm -v "$PWD/benchmarks:/app/benchmarks:ro" finance-eval python -m benchmarks.selector --hybrid
+      - name: Compare hybrid retrieval and live v2 on identical candidates
+        run: |
+          docker run --rm -v "$PWD/benchmarks:/app/benchmarks:ro" -e OMP_NUM_THREADS=2 finance-eval python -c '
+          import os, runpy, sys
+          from pathlib import Path
+          from start_ai import prepare
+          os.environ["ADAPTER"] = str(prepare(Path.home() / "cache"))
+          sys.argv = ["selector", "--hybrid", "--live"]
+          runpy.run_module("benchmarks.selector",run_name="__main__")'
+

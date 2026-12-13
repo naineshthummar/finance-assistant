@@ -6,7 +6,7 @@ from pathlib import Path
 import urllib.request
 from zipfile import ZipFile
 
-URL = "https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/main/finance-evidence-v2.zip"
+URL = "https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/455b021c7b2fbfe541df8d71c60f182ab7a7d782/finance-evidence-v2.zip"
 DIGEST = "bd6a15ca162ac289756eef79ec1622aab32bffe22c0c64ea52bebf2e657a51d4"
 
 

@@ -22,12 +22,12 @@ For an optional local Qwen cross-check, install the AI dependencies and set ANNU
 
 ### Optional Docker setup for the original v3 adapter
 
-If you have the original training archive, keep it outside the repository. On macOS with Docker running, use the following commands from the repository root.
+Download [finance-v3.zip](https://huggingface.co/Naineeshthummar/finance-assistant-adapters/resolve/455b021c7b2fbfe541df8d71c60f182ab7a7d782/finance-v3.zip) from Hugging Face and leave it zipped. On macOS with Docker running, use the following commands from the repository root.
 
     export FINANCE_V3_ZIP="$HOME/Downloads/finance-v3.zip"
     docker compose -f compose.yaml -f compose.v3.yaml up --build
 
-The override mounts the ZIP read-only and verifies its SHA-256 before extracting the adapter. The first calculator request downloads the Qwen 1.5B base model if uncached. The standard Docker command works without this private ZIP. The static demo does not load either adapter.
+The override mounts the ZIP read-only and verifies its SHA-256 before extracting the adapter. The first calculator request downloads the Qwen 1.5B base model if uncached. The standard Docker command works without this optional ZIP. The static demo does not load either adapter.
 
 ## Model results and development replay
 

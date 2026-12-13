@@ -16,6 +16,8 @@ Search for TSLA, select **Net margin** and compare it with Apple. Check each per
 | Calculate ratios from annual records | [SEC calculator and v3 table experiment](docs/annual.md) |
 | Refresh annual figures from SEC Company Facts | [Data sources and import](docs/data.md) |
 
+[Download both adapters on Hugging Face](https://huggingface.co/Naineeshthummar/finance-assistant-adapters/tree/main). Use v2 for PDF passage selection and v3 for annual table questions. Each needs its own base model.
+
 ## What the tests show
 
 Qwen 1.5B alone matched 282 of 500 generated table answers exactly (56.4%). We changed the calculator after inspecting test errors, so the [combined replay](docs/annual.md) is a development check.
