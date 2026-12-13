@@ -1,0 +1,15 @@
+services:
+  pilot:
+    build:
+      context: .
+      dockerfile: Dockerfile.v4
+    ports:
+      - "127.0.0.1:7861:7860"
+    volumes:
+      - pilot-index:/app/index
+      - pilot-cache:/home/researcher/.cache
+    environment:
+      V4_ADAPTER: ${V4_ADAPTER:-}
+volumes:
+  pilot-index:
+  pilot-cache:

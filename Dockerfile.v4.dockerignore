@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!financial.py
+!rag/
+!rag/*.py
+!rag/*.json
+!rag/requirements.txt
+!pilot/
+!pilot/sources.sha256.json
+!static/
+!static/index.html

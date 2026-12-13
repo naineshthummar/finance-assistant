@@ -1,0 +1,21 @@
+name: Filing QA checks
+on:
+  push:
+    paths: ['rag/**', 'pilot/**', 'train/**', 'tests/**', 'static/**', '.github/workflows/pilot-tests.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt reportlab httpx
+      - run: python -m unittest
+      - run: node tests/dashboard.test.cjs
+      - run: docker compose -f compose.pilot.yaml config --quiet

@@ -1,8 +1,10 @@
 # Finance Assistant
 
-Finance Assistant is a research and education project. **This is not investment advice.**
+Ask questions about annual reports, inspect the supporting pages and compare a base Qwen model with a QLoRA adapter. **This is not investment advice.**
 
-## v4 filing QA pilot
+[Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
+
+## FY2024 filings
 
 The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10-K. The reports have different period ends.
 

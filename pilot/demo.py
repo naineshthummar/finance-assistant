@@ -1,0 +1,43 @@
+"""Publish short snippets, scores, model answers and source links."""
+import json,re
+from pathlib import Path
+from .verify import cases
+
+NAMES={'rag_base':'Retrieved · base','rag_lora':'Retrieved · LoRA','zero':'Supplied · zero-shot',
+       'few':'Supplied · few-shot','lora':'Supplied · LoRA'}
+
+def snippet(row,question):
+    words={s.lower() for s in re.findall(r'[a-zA-Z]{5,}',question)}
+    tokens=row['text'].split()
+    start=max(range(0,len(tokens),6),key=lambda j:len(words & set(re.findall('[a-z]+',' '.join(tokens[j:j+24]).lower()))))
+    return ('… ' if start else '')+' '.join(tokens[start:start+24])+(' …' if start+24<len(tokens) else '')
+
+def build():
+    root=Path('results')
+    data=json.loads((root/'retrieved.json').read_text())
+    assert len(data)==50
+    scores={}
+    for mode,name in [('bm25','BM25'),('hybrid','Hybrid'),('rerank','Hybrid + reranker')]:
+        ranks=[]
+        for r in data:
+            if r['pages']=='0':continue
+            pages=r['pages'].split(',')
+            ranks.append(next((i for i,x in enumerate(r[mode],1) if str(x['page']) in pages),0))
+        scores[name]=dict(hits=sum(map(bool,ranks)),mrr=sum(1/x for x in ranks if x)/len(ranks))
+    reports={title:json.loads((root/(file+'.json')).read_text()) for file,title in NAMES.items() if (root/(file+'.json')).exists()}
+    public=[]
+    for i,(r,original) in enumerate(zip(data,cases(),strict=True)):
+        assert r['question']==original['question']
+        models={}
+        for name,run in reports.items():
+            saved=run['outputs'][i]
+            assert saved['question']==r['question']
+            models[name]=saved['answer']
+        ref=r['answer'].replace(';',', ')+(' · p. '+r['pages'] if r['pages']!='0' else '')
+        rows=[dict(x,text=snippet(x,r['question']),section='') for x in r['rerank']]
+        public.append(dict(ticker=r['ticker'],question=r['question'],models=models,reference=ref,rows=rows))
+    payload=dict(cases=public,scores=scores,answers={k:v['metrics'] for k,v in reports.items()})
+    Path('pilot/demo.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')))
+    print(scores,payload['answers'])
+
+if __name__=='__main__':build()
