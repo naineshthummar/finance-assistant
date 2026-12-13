@@ -1,12 +1,12 @@
 """Build a local CPU index from evaluation filings only."""
 import json
 from pathlib import Path
-from .ingest import EVAL,chunks
 
 EMBED='BAAI/bge-small-en-v1.5'
 RERANK='BAAI/bge-reranker-base'
 
 def build():
+    from .ingest import EVAL,chunks
     import faiss
     from sentence_transformers import SentenceTransformer
     dest=Path('index')
