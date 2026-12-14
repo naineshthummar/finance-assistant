@@ -4,7 +4,7 @@ Explore 50 precomputed filing questions and inspect the ranked PDF pages. For cu
 
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
 
-[Open Filing Lab](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the pilot demo](media/pilot.mp4)
+[Download the V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4) · [Open Filing Lab](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the pilot demo](media/pilot.mp4)
 
 ![Filing Lab with ranked evidence](media/pilot.png)
 
@@ -25,7 +25,7 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 - Filing search with page citations and a retrieval inspector
 - Base and fine-tuned model comparison scripts (results pending)
 - Benchmark results table with baselines and limitations.
-- Reproducible training scripts, loss curves and adapter export code
+- Reproducible training scripts, loss curves and published PEFT adapter
 - Docker setup, tests, architecture diagram and demo video
 
 ## Pilot results
@@ -41,6 +41,16 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 The reranker found six more reference pages than BM25 overall. It still missed 19. These figures measure retrieval only. The 10 unsupported questions are excluded from page scoring. The pilot has only five issuers, and other pages may also contain valid evidence. Walmart relies on OCR.
 
 The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) and [loss plot](train/loss.png) from the Kaggle output measure token loss on a narrow synthetic task. Answer accuracy and a benefit from fine-tuning remain unverified.
+
+## Ask your own question
+
+With Docker running, start the local service from the repository root.
+
+```bash
+V4_ADAPTER=Naineeshthummar/finance-assistant-v4 docker compose -f compose.pilot.yaml up --build
+```
+
+Open [localhost:7861](http://127.0.0.1:7861) after indexing. The first request downloads the base model separately. The public Space replays saved examples. [Reproduce the benchmark](pilot/README.md).
 
 ## Current dashboard
 

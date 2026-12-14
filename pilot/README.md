@@ -2,7 +2,7 @@
 
 Use Python 3.12 from the repository root. Install Tesseract with English language data for the Walmart report. The evaluation requires internet access for model weights and PDF downloads. Install PyTorch appropriate for your machine first.
 
-    pip install -r rag/requirements.txt
+    pip install -r rag/requirements.txt peft==0.18.0 accelerate==1.10.1
     OMP_THREAD_LIMIT=1 python -m rag.ingest
     python -m pilot.verify
     python -m pilot.search
@@ -11,17 +11,20 @@ The index contains only the five evaluation filings. AAPL, TSLA and XOM use 10-K
 
 ## Answer generation
 
-Follow the [training instructions](../train/README.md) to create the training examples and adapter, or supply an existing PEFT adapter. The few-shot baseline needs train.json. Run the two commands on the same hardware.
+Use the [published V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4) for a replay. Prepare the few-shot examples separately from the evaluation corpus. Run both generators on the same hardware.
+
+    python -m rag.ingest --train
+    python -m train.data
 
     python -m pilot.evaluate
-    python -m pilot.evaluate --adapter v4-adapter
+    python -m pilot.evaluate --adapter Naineeshthummar/finance-assistant-v4
     python -m pilot.demo
 
 Alternatively run `python -m pilot.paired` for both passes on one GPU. For a separate GPU host, run `python -m pilot.prepare` on the retrieval host and transfer results/contexts.json to the same location on the GPU host along with train.json and the adapter. This package includes labels for scoring. Generation receives only the question and evidence. Regenerate the browser data on the retrieval host with results/retrieved.json and the five answer reports present.
 
 ## Local live questions
 
-    docker compose -f compose.pilot.yaml up --build
+    V4_ADAPTER=Naineeshthummar/finance-assistant-v4 docker compose -f compose.pilot.yaml up --build
 
 Open http://127.0.0.1:7861 after indexing. The first request loads the generator. Supply a compatible public PEFT ID with V4_ADAPTER to enable the optional fine-tuned model. Keep the CPU server local. The public Space is a precomputed replay and its dashboard works separately. Rebuild the pilot-index volume if the corpus or embedding model changes.
 
