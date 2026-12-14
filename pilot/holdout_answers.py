@@ -61,6 +61,8 @@ def score(rows, predictions):
         results[model] = out
         print(model,{k:sum(r[k] for r in out) for k in ('content_correct','app_correct','cited','refused')})
     print('Content pairs',compare(results['v4'],results['base']))
+    for metric in ('app_correct', 'cited'):
+        print('Post-hoc', metric, compare(results['v4'], results['base'], metric))
     return results
 
 

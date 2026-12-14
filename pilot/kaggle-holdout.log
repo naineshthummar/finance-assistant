@@ -1,0 +1,17 @@
+# Finance Assistant V4 | Kaggle interactive holdout inference
+# Source: https://www.kaggle.com/code/naineesh/finance-assistant-v4-filing-qa?scriptVersionId=382941547
+# Final cell output excerpt. Version 2 preserves the interactive run via Quick Save.
+# Setup messages and dependency warnings omitted. Line breaks restored from the rendered output.
+# Command: python -u -m pilot.holdout_answers --generate
+# Commit: 4487e715e005c62b533282609d5d14a6033db127
+# SHA-256 of decoded predictions: 122521ea613f8cb6e9a0490792536a33d64d29183ea507392f98926030df49af
+# Post-hoc tests are separate from this original output.
+GPU Tesla T4
+base 25
+v4 25
+base {'content_correct': 11, 'app_correct': 1, 'cited': 1, 'refused': 24}
+v4 {'content_correct': 15, 'app_correct': 10, 'cited': 7, 'refused': 10}
+Content pairs {'wins': 5, 'losses': 1, 'p': 0.21875}
+PAIR25 0 eJyFVV2v4jYQfd9fMUK7alfyRYnjfPWN0kWivcuiwtW24vJgEl+wNnGQ7VChqv+943AhIdHeFQ/Ek+MZe845k3/fAYx23IjRL7DBZ1xtJsvl4yeY/U09yggcxzTewvogYFqVR67OzzX1/NTAS21rLWCvK2Og5HovlYGMK9gJkIjMrMhhdwYOJ66lsGeoXuAFw5U2BLiBXJqsNgZRUsGSawtzAnMrSvAnDmsP0sCs0rj2Hv6AWuVCY1DAQfBcqj00J8n+lOYbzC55x00oh4nBslqYurCk2fJ6djxbIcVJ4AGw5l4ooXlB7u8wIpc+zBerp9lsPp1/WqyvsU03uL1F/YgRz/O2b8PeOxAlic+ukdXTrz/7nh+EHkYD6n98qzZLSeR7b5fwaUiiKLxV
+PAIR25 400 9BlJaQClLApZqWvYkXkWXD9UJ6Ef3BNkB672wjVlLUzBfzJgBO5Re3LtEnCVA89LqaSxmlt5EpBVxhr4B7lE2qXKtEAlOere45WuVQlUGuIPY9SQvAnECOF2NNxYvisEHHV1kjmKoVJw5HgWFlxEgBLDWgryKqtLoez4druADa62mExXYCyeFQWKdReVtgeYlEJLV3l6aDjew8pBuM7HsFmvHicdtSc/YNFxFkRxGJIgZklwowwDHqXX1ZejUA9HacH1S+2v4cgnKUtaQaQe8RntX6IpEcY0IjRJWKuKgJGQxtfVrJDHb841jpjloVJiKboMK142XHzlBSrbIqU8R76tNK4Buxr/BKoeSZBI4tMKBNJ5Ns5/yNPz6HUfWkcpkdnn0XiEybeuwujE
+PAIR25 800 2nkR+EHswWYyWT522siC7VtiThn+BpuCqFVyxNBRA0R8z0NCIvpxAApbJ2ISioaDze/Lzx1Eep/nzoN9rO+3kqDMi7yADtJ1CqZo0kEKSm+A2W/zaf99knQdjAYeqJK1FXzmLN0HhOENEH8Ybm/ZcKbpv07b1z8yzGBv0LYSTQGbv750bxbF3zVOH+p3BmgYopf6gKRtYnVvLyiFPVRo+X5K2nYFaXF6ugcEHd4858TN18/rblej7fdM2YeyqNNiFg8y+du+cZ9Vz7ULYcHwQhg3Md33K68zi3MBbNWMWufmy/tcYAOab2B1maGKNx/j14HZNTrX2o32ZnL2D4VncpZ+99//Qi8YQQ==

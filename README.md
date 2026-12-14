@@ -49,7 +49,13 @@ Both models saw the same five reconstructed passages per question. All 125 page 
 | Zero-shot Qwen | 11/25 | 1/25 | 1/25 | 24/25 |
 | V4 | 15/25 | 10/25 | 7/25 | 10/25 |
 
-V4 alone was correct on five questions and base Qwen alone on one. The content difference was not statistically significant (two-sided exact McNemar p = 0.219). This small exploratory comparison uses familiar companies. The 50-question development set includes refusals and different unit conventions, so its percentages are not directly comparable.
+**Post-hoc holdout analysis.** V4 returned a correct answer that passed the checker on **10/25 questions versus 1/25** for zero-shot Qwen (40% vs 4%, p = 0.004). Requiring a matching labeled page gave **7/25 versus 1/25** (28% vs 4%, p = 0.031). These results describe the complete application, including citation and grounding checks.
+
+The paired wins and losses for V4 were 9–0 and 6–0, respectively. These two exploratory tests were added after reviewing the outputs. All p-values are two-sided exact McNemar tests without adjustment for multiple comparisons. The 25 questions share five reports.
+
+[Public Kaggle output excerpt](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/kaggle-holdout.log) · [Kaggle Version 2, final notebook cell (requires access)](https://www.kaggle.com/code/naineesh/finance-assistant-v4-filing-qa?scriptVersionId=382941547)
+
+For content alone, V4 was uniquely correct on five questions and base Qwen alone on one. The content difference was not statistically significant (two-sided exact McNemar p = 0.219). This small exploratory comparison uses familiar companies. The 50-question development set includes refusals and different unit conventions, so its percentages are not directly comparable.
 
 The frozen scorer missed some valid content. It stripped the base answer `[164,000]` as a citation. For Tesla’s change in selling, general and administrative costs, it required a single dollar amount. It rejected both the base answer containing $350 million and 7% and V4’s 7% answer. These scores are unchanged.
 
