@@ -25,3 +25,25 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(cases()),50)
         self.assertEqual(score(cases()[0],'391,035 [AAPL FY2024, p.32]'),(True,True))
         self.assertEqual(score(cases()[0],'391,035 [AAPL FY2024, p.18]'),(True,False))
+
+    def test_separate_content_from_format(self):
+        from pilot.metrics import audit
+        case=cases()[0]
+        self.assertTrue(audit(case,'391,035',[])['content_correct'])
+        self.assertTrue(audit(case,'391,035',[])['invalid_format'])
+        negative=next(c for c in cases() if c['kind']=='abstain')
+        rejected=audit(negative,'unsupported',[])
+        self.assertFalse(rejected['content_correct'])
+        self.assertFalse(rejected['compliant'])
+        self.assertTrue(audit(negative,'INSUFFICIENT',[])['compliant'])
+
+    def test_tool_content(self):
+        from pilot.metrics import content
+        self.assertEqual(content('RATIO(25,100) [wrong]'),'25')
+        self.assertEqual(content('SUB(123, 80)'),'43')
+        self.assertEqual(content('RATIO(25,0)'),'')
+
+    def test_diversity(self):
+        from rag.retrieve import distinct_pages,hint
+        self.assertEqual(list(distinct_pages([0,1],[self.row,self.row])),[0])
+        self.assertIn('income',hint('reported income statement'))

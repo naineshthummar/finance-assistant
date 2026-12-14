@@ -8,7 +8,7 @@ flowchart TD
     C --> E["BGE small and FAISS"]
     D --> F["Reciprocal rank fusion"]
     E --> F
-    F --> G["Rerank 20 passages and keep five"]
+    F --> G["Rerank 40 and select five distinct pages"]
     G --> H["Qwen 1.5B with or without LoRA"]
     I["Seven training issuers"] --> J["2,500 cited examples"]
     J --> K["QLoRA training"]

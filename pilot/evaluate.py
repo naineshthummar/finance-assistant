@@ -4,6 +4,7 @@ from pathlib import Path
 from decimal import Decimal
 from rag.generate import messages,checked,label
 from .verify import cases
+from .metrics import audit
 
 
 def reference(case,doc):
@@ -39,7 +40,9 @@ def summary(dataset):
     true_neg=sum(r['kind']=='abstain' and r['answer']=='INSUFFICIENT' for r in dataset)
     abstained=sum(r['answer']=='INSUFFICIENT' for r in dataset)
     ok=sum(r['correct'] for r in dataset)
-    return dict(correct=ok,n=n,cited_correct=sum(r['correct'] and bool(r['page_hit']) for r in dataset),
+    return dict(content_correct=sum(r['content_correct'] for r in dataset),
+                invalid_format=sum(r['invalid_format'] for r in dataset),
+                compliant=sum(r['compliant'] for r in dataset),correct=ok,n=n,cited_correct=sum(r['correct'] and bool(r['page_hit']) for r in dataset),
                 abstention_precision=true_neg/abstained if abstained else None,
                 abstention_recall=true_neg/sum(r['kind']=='abstain' for r in dataset))
 
@@ -56,21 +59,18 @@ def run(model,tok,outdir='results',adapter=False):
     few=[next(r for r in examples if r['output'].startswith(prefix)) for prefix in ('1','SUB','RATIO','INSUFFICIENT')]
     tok.padding_side='left'
     model.eval()
-    for name in (['lora','rag_lora'] if adapter else ['zero','few','rag_base']):
+    for name in (['lora','rag_lora'] if adapter else ['zero','few','rag_base','rag_few']):
         output=[]
         for i in range(0,len(data),2):
             rows=data[i:i+2]
             contexts=[r['rerank'] if name.startswith('rag') else r['supplied'] if compact else reference(r,docs[r['ticker']]) for r in rows]
-            prompts=[tok.apply_chat_template(messages(r['question'],ctx,few if name=='few' else []),
+            prompts=[tok.apply_chat_template(messages(r['question'],ctx,few if name in ('few','rag_few') else []),
                         tokenize=False,add_generation_prompt=True) for r,ctx in zip(rows,contexts)]
             batch=tok(prompts,padding=True,return_tensors='pt',add_special_tokens=False).to(model.device)
             with torch.inference_mode():
                 out=model.generate(**batch,max_new_tokens=65,do_sample=False,pad_token_id=tok.pad_token_id)
             for case,ctx,raw in zip(rows,contexts,tok.batch_decode(out[:,batch.input_ids.shape[1]:],skip_special_tokens=True)):
-                answer=checked(raw.strip(),ctx)
-                correct,hit=score(case,answer)
-                output.append(dict(question=case['question'],kind=case['kind'],ticker=case['ticker'],
-                    raw=raw,answer=answer,correct=correct,page_hit=hit,context=[label(r) for r in ctx]))
+                output.append(audit(case,raw,ctx))
         report=summary(output)
         print('PILOT_RESULT',name,report,flush=True)
         (root/(name+'.json')).write_text(json.dumps(dict(metrics=report,outputs=output),indent=2))

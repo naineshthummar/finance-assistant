@@ -1,9 +1,10 @@
 """Publish short snippets, scores, model answers and source links."""
 import json,re
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from .verify import cases
 
-NAMES={'rag_base':'Retrieved · base','rag_lora':'Retrieved · LoRA','zero':'Supplied · zero-shot',
+NAMES={'rag_base':'Retrieved · zero-shot','rag_few':'Retrieved · few-shot','rag_lora':'Retrieved · LoRA','zero':'Supplied · zero-shot',
        'few':'Supplied · few-shot','lora':'Supplied · LoRA'}
 
 def snippet(row,question):
@@ -24,6 +25,8 @@ def build():
             pages=r['pages'].split(',')
             ranks.append(next((i for i,x in enumerate(r[mode],1) if str(x['page']) in pages),0))
         scores[name]=dict(hits=sum(map(bool,ranks)),mrr=sum(1/x for x in ranks if x)/len(ranks))
+    for item in scores.values():
+        item['display_mrr']=str(Decimal(str(item['mrr'])).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP))
     reports={title:json.loads((root/(file+'.json')).read_text()) for file,title in NAMES.items() if (root/(file+'.json')).exists()}
     public=[]
     for i,(r,original) in enumerate(zip(data,cases(),strict=True)):

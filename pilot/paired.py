@@ -15,7 +15,7 @@ if __name__=='__main__':
     model=PeftModel.from_pretrained(model,'v4-adapter')
     run(model,tok,adapter=True)
     Path('outputs').mkdir(exist_ok=True)
-    for name in ['zero','few','lora','rag_base','rag_lora']:
+    for name in ['zero','few','lora','rag_base','rag_few','rag_lora']:
         shutil.copy('results/'+name+'.json','outputs/')
     shutil.copy('v4-adapter/loss.csv','outputs/')
     shutil.copy('v4-adapter/loss.png','outputs/')

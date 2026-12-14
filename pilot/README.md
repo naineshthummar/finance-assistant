@@ -20,7 +20,7 @@ Use the [published V4 adapter](https://huggingface.co/Naineeshthummar/finance-as
     python -m pilot.evaluate --adapter Naineeshthummar/finance-assistant-v4
     python -m pilot.demo
 
-Alternatively run `python -m pilot.paired` for both passes on one GPU. For a separate GPU host, run `python -m pilot.prepare` on the retrieval host and transfer results/contexts.json to the same location on the GPU host along with train.json and the adapter. This package includes labels for scoring. Generation receives only the question and evidence. Regenerate the browser data on the retrieval host with results/retrieved.json and the five answer reports present.
+Alternatively run `python -m pilot.paired` for both passes on one GPU. For a separate GPU host, run `python -m pilot.prepare` on the retrieval host and transfer results/contexts.json to the same location on the GPU host along with train.json and the adapter. This package includes labels for scoring. Generation receives only the question and evidence. Regenerate the browser data on the retrieval host with results/retrieved.json and the six answer reports present.
 
 ## Local live questions
 

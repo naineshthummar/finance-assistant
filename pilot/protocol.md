@@ -1,7 +1,20 @@
-# FY2024 pilot scoring protocol
+# Revised FY2024 development pilot
 
-Freeze the exact questions and evidence pages before training. Use one-based physical PDF pages, including covers. An author reviewed extraction samples and labeled these cases. No second reviewer has adjudicated them. No test issuers are used for adapter training or validation.
+The [original pilot](original/protocol.md) remains available at [the original commit](https://github.com/naineshthummar/finance-assistant/tree/bf2d65c4ba209db07be745fb309b7689b3560267). Its reranker MRR@5 was 0.3725, displayed as 0.373 with decimal half-up rounding. Earlier browser rounding displayed 0.372.
 
-Score page hit@5 and reciprocal rank of the first listed page on the 40 answerable cases. A different page may support the same claim. Compare BM25, BM25 plus BGE, and fusion plus cross-encoder. Filter only on user-selected issuer and fiscal year.
+The [revision](https://github.com/naineshthummar/finance-assistant/commit/942a8a959af1663a07f945f15a318d4b4ce545c1) retains 40 reviewed questions and replaces ten implausible negatives with FY2024 requests for undisclosed product, regional or customer-group breakdowns. Negative labels refer only to these filing editions. Extraction, especially OCR, can miss disclosures. No independent reviewer adjudicated these labels. Prior inspection informed the retrieval rules. This is a development set, not a fresh generalization test.
 
-For supplied evidence, give the same answer-bearing passage and distractors to the base zero-shot, base few-shot and LoRA model. For the ten unsupported prompts use distractors only. For end-to-end runs use the same top five results for both models. Strip citations, require the exact requested value within 0.01 in requested units or every labeled text phrase, and exact INSUFFICIENT for unsupported questions. Report correct page plus correct answer separately. An exact abstention on a supported case is a miss. Human review of entailment is separate from matching a page. Report limitations and raw counts. Do not select settings on these questions.
+## Retrieval
+
+Report a hit if any of the first five distinct PDF pages matches a listed page. MRR@5 averages the first reciprocal rank, with zero for misses. Exclude the ten unsupported prompts. Use issuer and fiscal year filters and generic section hints. BM25 and dense search each return up to 60 passages. Reciprocal rank fusion combines them. For the final pipeline, include up to eight likely primary statement passages in a pool of 40. Cross-encode the pool, reserve the first position for the best likely statement when one is available, then diversify by page. This evaluates the combination, not the cross-encoder in isolation.
+
+## Generation
+
+Use unchanged V4 and Qwen2.5-1.5B-Instruct, greedy decoding, 65 new tokens, identical evidence per condition. The base few-shot variants receive the same four training demonstrations. Supplied contexts include a reference passage and a distractor where available, or two retrieved distractors on negatives. Retrieved contexts use the top five. None of the evaluation companies participate in training.
+
+* Content-only accuracy (50) strips bracketed citations, evaluates parseable SUB and RATIO calls independently of grounding, and requires one number within 0.01 in requested units or every labeled text phrase. Unsupported cases require the raw explicit INSUFFICIENT response. This mechanical score can penalize free-form wording.
+* Invalid format (50) counts missing or out-of-context trailing citations and malformed or wrong task-specific calls. Exact INSUFFICIENT is valid syntax even when incorrect.
+* Protocol compliance (50) requires valid format plus application acceptance, including numeric or operand presence in cited excerpts. An explicit abstention counts as compliant. This is not a measure of truth or entailment.
+* Application accuracy (50) scores the checked answer, including automatic refusals. Citation matches (40) require a correct answer and only labeled pages. Abstention precision and recall use final application refusals. Review individual raw outputs before drawing conclusions.
+
+No additional training was performed. Any future training should use natural filing questions from separate companies and a fresh evaluation set.
