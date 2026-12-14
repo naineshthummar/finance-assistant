@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -S -m pilot.rescore
       - run: pip install -r requirements.txt reportlab httpx
       - run: python -m unittest
       - run: node tests/dashboard.test.cjs

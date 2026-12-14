@@ -32,10 +32,15 @@ Open http://127.0.0.1:7861 after indexing. The first request loads the generator
 
 Reference contexts select the answer-bearing span by construction. They measure answering when the evidence is available. End-to-end runs use only ranked evidence. An abstention may reflect missing evidence, an invalid tool call or a missing citation. Page checks do not guarantee faithful reasoning. The deterministic tool checks operand presence but cannot prove that the correct accounting rows were chosen. This is not investment advice.
 
-## Score saved outputs without running the generator
+## Score saved outputs offline
 
-After producing results/retrieved.json from the same PDF editions and retrieval code, run the following commands. The first builds the supplied evidence locally. The second applies the metrics to the six raw prediction lists in frozen question order. Rebuilding the index on different hardware can change tied results, so check the retrieved context digest with `python -m pilot.digest` against `pilot/evidence.sha256` before comparing scores.
+From a clean checkout with Python 3.12, run these commands from the repository root. No package install, network, GPU, PDF or API key is required.
 
-    python -m pilot.prepare
+    python -m pilot.digest
     python -m pilot.rescore
-    python -m pilot.demo
+
+The compressed [50 context records](contexts.json.gz) include supplied and retrieved evidence in prompt order. The command checks the evidence digest and question order, writes six JSON reports under results/replay and prints both paired tests. Use `--contexts results/contexts.json` to check independently rebuilt evidence. Hardware differences may affect rankings.
+
+## Audit the separate retrieval holdout
+
+Use `python -c "from pilot.holdout import grade,questions; import json; print(grade(questions(),json.load(open('pilot/holdout-results.json'))))"` to check the published rankings without models. To replicate the search separately, first ingest the evaluation corpus and then run `python -m pilot.holdout` in a separate checkout. It writes the resulting page rankings to pilot/holdout-results.json.

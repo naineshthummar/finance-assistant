@@ -30,18 +30,26 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 
 ## Revised FY2024 development pilot
 
-With the same retrieved evidence, V4 improved **protocol compliance from 18% to 60%** and **content-only accuracy from 46% to 58%** relative to zero-shot Qwen. The two models each explicitly declined nine of ten unsupported questions. On the 40 answerable questions alone, content scores were 14/40 for zero-shot, 16/40 for few-shot and 20/40 for V4. Only 14 V4 responses were correct with a matching page.
+On the 50 development questions with retrieved evidence, V4 scored significantly higher on content than few-shot Qwen (58% vs 32%, paired p = 0.00235). The difference from zero-shot Qwen (58% vs 46%, p = 0.07031) was not statistically significant at the 5% level. Protocol compliance rose from 18% with zero-shot Qwen to 60% with V4.
+
+Both comparisons use two-sided exact McNemar tests on content-only scores. V4 won 15 questions and lost two against few-shot, and won seven and lost one against zero-shot. These exploratory tests treat questions as independent despite sharing five issuers.
+
+Few-shot answered 16 of 40 answerable questions correctly on content, versus 14 for zero-shot. It explicitly declined **none** of the ten unsupported questions, versus nine for zero-shot. That accounts for the lower overall score. The synthetic examples may not match natural filing excerpts, but the cause was not tested.
+
+**Citation limitation.** V4 got 20/40 answerable questions right on content alone. Only 14/40 had a correct application answer and a matching labeled page. Citation selection is the priority for any future training.
 
 All six runs used the original V4 adapter or its unmodified base model in one T4 session with greedy FP16 decoding. No retraining was performed.
 
-| Evidence | Generator | Content only | Invalid format | Protocol compliance | App accuracy | Correct + page / 40 |
-|---|---|---:|---:|---:|---:|---:|
-| Supplied | Base zero-shot | 46% | 74% | 26% | 24% | 1 |
-| Supplied | Base few-shot | 48% | 30% | 56% | 42% | 16 |
-| Supplied | V4 | 74% | 12% | 76% | 64% | 17 |
-| Retrieved | Base zero-shot | 46% | 82% | 18% | 20% | 0 |
-| Retrieved | Base few-shot | 32% | 44% | 34% | 34% | 4 |
-| Retrieved | V4 | 58% | 18% | 60% | 56% | 14 |
+| Evidence | Generator | Content only | Invalid format | Failed grounding | Compliant | App accuracy | Correct + page / 40 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Supplied | Base zero-shot | 46% | 74% | 0% | 26% | 24% | 1 |
+| Supplied | Base few-shot | 48% | 30% | 14% | 56% | 42% | 16 |
+| Supplied | V4 | 74% | 12% | 12% | 76% | 64% | 17 |
+| Retrieved | Base zero-shot | 46% | 82% | 0% | 18% | 20% | 0 |
+| Retrieved | Base few-shot | 32% | 44% | 22% | 34% | 34% | 4 |
+| Retrieved | V4 | 58% | 18% | 22% | 60% | 56% | 14 |
+
+**Invalid format + failed grounding + compliant = 100%.** Failed grounding means the response passed the format check but the app rejected it, for example because a number or calculator operand was missing from the cited passages. That happened on 11 of 50 responses for both retrieved few-shot and V4. The other columns measure separate outcomes.
 
 Each run covers 50 questions, including ten requests for undisclosed FY2024 breakdowns. Content scoring ignores citations and evaluates parseable calculator calls. The format check tests citations and task-specific tool syntax. Compliance also checks numeric grounding and accepts explicit refusals. The app can turn invalid answers into refusals. The last column requires the correct answer and a labeled page on the 40 answerable cases.
 
@@ -54,6 +62,10 @@ Supplied evidence includes a reference passage for answerable questions. Retriev
 | Hybrid + statement hints + reranker | 38/40 (95%) | 0.892 | 35/40 |
 
 Retrieval uses section hints and repeated table headers. The final stage reranks 40 candidates and returns five distinct pages. It reserves a position for a likely primary statement when available. The pipeline passed the 30/40 page target with 38/40 hits. The more demanding string check found every annotated anchor in one returned passage on a labeled page for 35/40 questions. This extra diagnostic cannot prove that the correct table column was extracted. The [original pilot](https://github.com/naineshthummar/finance-assistant/tree/bf2d65c4ba209db07be745fb309b7689b3560267) used easier negatives and a different search pipeline.
+
+### Reproduce the scores offline
+
+Run `python -m pilot.rescore` from a clean clone using Python 3.12. It checks the [50 frozen contexts](pilot/contexts.json.gz), rescores all 300 saved outputs and prints both paired tests. No model downloads are required.
 
 [Raw outputs](pilot/predictions.json) · [Scoring rules](pilot/protocol.md) · [Training loss](train/loss.png) · [Adapter license](https://huggingface.co/Naineeshthummar/finance-assistant-v4/blob/main/LICENSE)
 
@@ -76,3 +88,7 @@ Explore annual revenue, net income and margins across US SEC filings. Compare co
 Search for TSLA, select **Net margin** and compare it with Apple. Check each period end before interpreting the difference. The dashboard uses a [snapshot](docs/data.md) of 3,857 issuers and 4,538 ticker records. It runs in the browser without Qwen.
 
 [![Dashboard showing Tesla revenue and company comparisons](media/comparison.jpg)](docs/dashboard.md)
+
+## License
+
+The [project code](LICENSE) and [V4 adapter weights](https://huggingface.co/Naineeshthummar/finance-assistant-v4/blob/main/LICENSE) use Apache-2.0. Third-party filings, excerpts, datasets and dependencies retain their respective terms.

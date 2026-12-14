@@ -12,4 +12,6 @@ def fingerprint(rows):
 
 
 if __name__ == '__main__':
-    print(fingerprint(json.loads(Path('results/contexts.json').read_text())))
+    import gzip
+    with gzip.open('pilot/contexts.json.gz', 'rt', encoding='utf-8') as f:
+        print(fingerprint(json.load(f)))

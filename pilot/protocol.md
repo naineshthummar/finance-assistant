@@ -22,3 +22,13 @@ No additional training was performed. Any future training should use natural fil
 ## Additional diagnostic
 
 After the initial retrieval totals appeared, a separate diagnostic was added to check how often one of the returned passages on a labeled page contains every annotated evidence string. It uses case-insensitive substring matching and normalized spaces. These strings are partial anchors for some text questions. A match does not establish sufficiency or correct column alignment. The diagnostic has no effect on ranking or scoring.
+
+## Paired tests and format accounting
+
+Each raw response belongs to exactly one category. Invalid responses fail valid_format. A well-formed response that fails checked is a grounding failure unless it explicitly refused. All remaining responses are compliant. Content accuracy is independent of these three categories.
+
+Compare V4 to each retrieved base prompt using an exact two-sided McNemar test, doubling the smaller binomial tail on the discordant outcomes and capping at one. These two exploratory comparisons were added after seeing the results. Report unadjusted p-values and discordant counts. Five issuer clusters limit inference.
+
+## Separate question holdout
+
+The 25 new retrieval questions were written from the report text with five per company. The [freeze commit](https://github.com/naineshthummar/finance-assistant/commit/7c7a38d76fdc5f0c7306eb2ab0417396efa85c8b) locked question text, eligible physical PDF pages, evidence anchors and grading before the search ran. The retrieval code and five filings are unchanged from the revised development pilot. Only question text, ticker and year enter retrieval. Each question earns one hit if any listed page appears in the first five distinct results. Score all 25 once, with no exclusions or tuning. Alternate pages may also contain an answer. This checks question generalization on familiar reports, not issuer generalization or answer accuracy.

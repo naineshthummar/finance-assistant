@@ -40,7 +40,8 @@ def summary(dataset):
     true_neg=sum(r['kind']=='abstain' and r['answer']=='INSUFFICIENT' for r in dataset)
     abstained=sum(r['answer']=='INSUFFICIENT' for r in dataset)
     ok=sum(r['correct'] for r in dataset)
-    return dict(content_correct=sum(r['content_correct'] for r in dataset),
+    return dict(grounding_failed=sum(not r['invalid_format'] and not r['compliant'] for r in dataset),
+                content_correct=sum(r['content_correct'] for r in dataset),
                 invalid_format=sum(r['invalid_format'] for r in dataset),
                 compliant=sum(r['compliant'] for r in dataset),correct=ok,n=n,cited_correct=sum(r['correct'] and bool(r['page_hit']) for r in dataset),
                 abstention_precision=true_neg/abstained if abstained else None,
