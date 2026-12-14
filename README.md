@@ -28,6 +28,14 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 - Reproducible training scripts, loss curves and published PEFT adapter
 - Docker setup, tests, architecture diagram and demo video
 
+## Retrieval on 25 new questions
+
+**22/25 (88%)** had a labeled page in the top five. MRR@5 was 0.663. This is a question holdout on the same five FY2024 reports, with five questions per company. The [questions and labels](https://github.com/naineshthummar/finance-assistant/commit/7c7a38d76fdc5f0c7306eb2ab0417396efa85c8b) were frozen before the [single search run](https://github.com/naineshthummar/finance-assistant/actions/runs/49280408867). No retrieval settings changed.
+
+The earlier **38/40 (95%)** is a development result. The holdout measures page retrieval only. It does not evaluate answer generation or generalization to new companies. Each question moves the score by four percentage points.
+
+[Inspect the ranked pages](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/holdout-results.json) · [Check the scoring protocol](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/protocol.md)
+
 ## Revised FY2024 development pilot
 
 On the 50 development questions with retrieved evidence, V4 scored significantly higher on content than few-shot Qwen (58% vs 32%, paired p = 0.00235). The difference from zero-shot Qwen (58% vs 46%, p = 0.07031) was not statistically significant at the 5% level. Protocol compliance rose from 18% with zero-shot Qwen to 60% with V4.

@@ -41,7 +41,10 @@ def build():
         ref=r['answer'].replace(';',', ')+(' · p. '+r['pages'] if r['pages']!='0' else '')
         rows=[dict(x,text=snippet(x,r['question']),section='') for x in r['rerank']]
         public.append(dict(ticker=r['ticker'],question=r['question'],models=models,raw=raw,reference=ref,rows=rows))
-    payload=dict(cases=public,scores=scores,answers={k:v['metrics'] for k,v in reports.items()})
+    from .holdout import grade, questions
+    report=grade(questions(),json.loads(Path('pilot/holdout-results.json').read_text()))
+    report['display_mrr']=str(Decimal(str(report['mrr'])).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP))
+    payload=dict(holdout=report,cases=public,scores=scores,answers={k:v['metrics'] for k,v in reports.items()})
     Path('pilot/demo.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')))
     print(scores,payload['answers'])
 

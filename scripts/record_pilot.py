@@ -41,10 +41,12 @@ with sync_playwright() as pw:
  page.select_option('#ticker4',label='TSLA');page.select_option('#ask4',index=8);hold(42)
  page.click('#scores4')
  assert page.locator('#output4 table tr').count()==7
+ assert data['holdout']['display_mrr'] in page.locator('#output4').inner_text()
+ assert 'Failed grounding' in page.locator('#output4').inner_text()
  for score in data['scores'].values():
   assert score['display_mrr'] in page.locator('#output4').inner_text()
  hold(40)
- scroll(380);hold(65)
+ scroll(550);hold(65)
  scroll(page.locator('#overview4').evaluate('e=>e.getBoundingClientRect().top+scrollY')-24)
  hold(26);page.select_option('#metric',label='Net margin');hold(22)
  page.get_by_role('button',name='Select 2024',exact=True).click();hold(35)

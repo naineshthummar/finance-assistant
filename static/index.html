@@ -415,22 +415,28 @@ if(typeof window!=='undefined'){
   const r=dataset.cases[Number(pick.value)]
   outlet.replaceChildren()
   if(tab==='scores4'){
-   append4('h3','Retrieval · 40 answerable prompts')
+   const held=dataset.holdout
+   if(held){
+    append4('h3','Retrieval · 25 new questions on the same five reports')
+    append4('div',held.hits+'/25 ('+(4*held.hits)+'%) with a labeled page in the top five · MRR@5 '+held.display_mrr,'panel4')
+   }
+   append4('h3','Development retrieval · 40 answerable prompts')
    for(const [name,x] of Object.entries(dataset.scores)){
     append4('div',name+'   ·   '+x.hits+'/40 reference pages found in the top five   ·   MRR@5 '+x.display_mrr,'card4')
    }
-   append4('h3','Answering · 50 questions')
+   append4('h3','Development answers · 50 questions')
    const box=append4('div','')
    box.style.overflowX='auto'
    const table=append4('table','','',box)
    const head=append4('tr','','',table)
-   for(const label of ['Run','Content only','Invalid format','Compliant','App correct','Correct + page'])append4('th',label,'',head)
+   for(const label of ['Run','Content only','Invalid format','Failed grounding','Compliant','App correct','Correct + page'])append4('th',label,'',head)
    for(const [name,x] of Object.entries(dataset.answers)){
     const row=append4('tr','','',table)
-    for(const value of [name,...[x.content_correct,x.invalid_format,x.compliant,x.correct].map(n=>2*n+'%'),x.cited_correct+'/40'])append4('td',value,'',row)
+    for(const value of [name,...[x.content_correct,x.invalid_format,x.grounding_failed,x.compliant,x.correct].map(n=>2*n+'%'),x.cited_correct+'/40'])append4('td',value,'',row)
    }
-   append4('small','Content ignores citation formatting. Compliance includes explicit refusals. The app rejects invalid citations and unsupported calculator inputs.')
+   append4('small','Invalid format, failed grounding and compliant responses sum to 100%. Failed grounding means valid format but unsupported numbers or inputs. Content ignores citation formatting. Compliance includes explicit refusals. The app rejects invalid citations and unsupported calculator inputs.')
    append4('p','Development pilot with 10 questions per company. The 10 unsupported questions test abstention. Alternative valid pages may be missed. Matching a page does not prove a claim.')
+   append4('small','V4 scored higher on retrieved content than few-shot (paired p = 0.00235). The difference from zero-shot was not significant (p = 0.07031).')
    return
   }
   append4('h3',r.question)
@@ -476,7 +482,7 @@ if(typeof window!=='undefined'){
    outlet.replaceChildren();append4('h3',ticker+' · '+question);append4('p',data.answer,'panel4');evidence4(data.rows)
   }catch(e){outlet.textContent=e.message}finally{$('run4').disabled=false}
  }
- fetch('https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/pilot/demo.json?revision=2')
+ fetch('https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/pilot/demo.json?revision=3')
  .then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{dataset=data;populate4()})
  .catch(()=>{outlet.textContent='Pilot data unavailable. The dashboard below still works.'})
 }
