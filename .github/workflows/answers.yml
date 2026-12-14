@@ -54,7 +54,11 @@ jobs:
           HF_HUB_DOWNLOAD_TIMEOUT: '180'
           OMP_NUM_THREADS: '3'
         run: |
-          python -m pilot.evaluate
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            ADAPTER=Naineeshthummar/finance-assistant-v4
+          else
+            python -m pilot.evaluate
+          fi
           if [ -n "$ADAPTER" ]; then python -m pilot.evaluate --adapter "$ADAPTER"; fi
       - uses: actions/upload-artifact@v4
         if: always()
