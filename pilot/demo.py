@@ -18,7 +18,7 @@ def build():
     data=json.loads((root/'retrieved.json').read_text())
     assert len(data)==50
     scores={}
-    for mode,name in [('bm25','BM25'),('hybrid','Hybrid'),('rerank','Hybrid + reranker')]:
+    for mode,name in [('bm25','BM25'),('hybrid','Hybrid'),('rerank','Hybrid + statement hints + reranker')]:
         ranks=[]
         for r in data:
             if r['pages']=='0':continue
@@ -32,13 +32,15 @@ def build():
     for i,(r,original) in enumerate(zip(data,cases(),strict=True)):
         assert r['question']==original['question']
         models={}
+        raw={}
         for name,run in reports.items():
             saved=run['outputs'][i]
             assert saved['question']==r['question']
             models[name]=saved['answer']
+            raw[name]=saved['raw']
         ref=r['answer'].replace(';',', ')+(' · p. '+r['pages'] if r['pages']!='0' else '')
         rows=[dict(x,text=snippet(x,r['question']),section='') for x in r['rerank']]
-        public.append(dict(ticker=r['ticker'],question=r['question'],models=models,reference=ref,rows=rows))
+        public.append(dict(ticker=r['ticker'],question=r['question'],models=models,raw=raw,reference=ref,rows=rows))
     payload=dict(cases=public,scores=scores,answers={k:v['metrics'] for k,v in reports.items()})
     Path('pilot/demo.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')))
     print(scores,payload['answers'])

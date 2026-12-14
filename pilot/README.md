@@ -26,8 +26,16 @@ Alternatively run `python -m pilot.paired` for both passes on one GPU. For a sep
 
     V4_ADAPTER=Naineeshthummar/finance-assistant-v4 docker compose -f compose.pilot.yaml up --build
 
-Open http://127.0.0.1:7861 after indexing. The first request loads the generator. Supply a compatible public PEFT ID with V4_ADAPTER to enable the optional fine-tuned model. Keep the CPU server local. The public Space is a precomputed replay and its dashboard works separately. Rebuild the pilot-index volume if the corpus or embedding model changes.
+Open http://127.0.0.1:7861 after indexing. The first request loads the generator. Supply a compatible public PEFT ID with V4_ADAPTER to enable the optional fine-tuned model. Keep the CPU server local. The public Space is a precomputed replay and its dashboard works separately. The first revised start rebuilds older Docker indexes. Rebuild the pilot-index volume after any later corpus or embedding changes.
 
 ## Limits
 
 Reference contexts select the answer-bearing span by construction. They measure answering when the evidence is available. End-to-end runs use only ranked evidence. An abstention may reflect missing evidence, an invalid tool call or a missing citation. Page checks do not guarantee faithful reasoning. The deterministic tool checks operand presence but cannot prove that the correct accounting rows were chosen. This is not investment advice.
+
+## Score saved outputs without running the generator
+
+After producing results/retrieved.json from the same PDF editions and retrieval code, run the following commands. The first builds the supplied evidence locally. The second applies the metrics to the six raw prediction lists in frozen question order. Rebuilding the index on different hardware can change tied results, so check the retrieved context digest with `python -m pilot.digest` against `pilot/evidence.sha256` before comparing scores.
+
+    python -m pilot.prepare
+    python -m pilot.rescore
+    python -m pilot.demo

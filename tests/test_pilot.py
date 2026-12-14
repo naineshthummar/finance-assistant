@@ -47,3 +47,29 @@ class Pilot(unittest.TestCase):
         from rag.retrieve import distinct_pages,hint
         self.assertEqual(list(distinct_pages([0,1],[self.row,self.row])),[0])
         self.assertIn('income',hint('reported income statement'))
+
+    def test_numeric_grounding_is_separate(self):
+        from pilot.metrics import audit
+        c=dict(question='Amount?',kind='lookup',ticker='DEMO',pages='24',answer='121')
+        row=audit(c,'121'+self.ref,[self.row])
+        self.assertTrue(row['content_correct'])
+        self.assertFalse(row['invalid_format'])
+        self.assertFalse(row['compliant'])
+
+    def test_wrong_operation(self):
+        from pilot.metrics import valid_format
+        self.assertFalse(valid_format('SUB(120,1000)'+self.ref,[self.row],'calculation'))
+        self.assertTrue(valid_format('RATIO(120,1000)'+self.ref,[self.row],'calculation'))
+
+    def test_published_replay(self):
+        import json
+        from pathlib import Path
+        from pilot.demo import NAMES
+        demo=json.loads(Path('pilot/demo.json').read_text())
+        self.assertEqual(set(demo['answers']),set(NAMES.values()))
+        pred=json.loads(Path('pilot/predictions.json').read_text())
+        for i,(r,c) in enumerate(zip(demo['cases'],cases(),strict=True)):
+            self.assertEqual(r['question'],c['question'])
+            self.assertEqual(len(set(x['page'] for x in r['rows'])),5)
+            for key,title in NAMES.items():
+                self.assertEqual(r['raw'][title],pred[key][i])

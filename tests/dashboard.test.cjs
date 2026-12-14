@@ -4,6 +4,9 @@ const form=element();const document={createElement:element,getElementById:id=>el
 document.getElementById('q').value='What was revenue in 2025?'
 vm.runInNewContext(fs.readFileSync('static/index.html','utf8').split('<script>')[1].split('</script>')[0],{document,Option:class{constructor(name){this.name=name}}})
 assert(els.results.rows[0].includes('$416,161'))
+assert(els.period.textContent.includes('2024'))
+els.yearPick.value='2'
+els.yearPick.onchange()
 assert(els.stats.innerHTML.includes('6.4%'))
 els.company.value='Microsoft'
 els.company.onchange()

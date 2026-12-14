@@ -11,4 +11,4 @@ COPY static/index.html static/
 RUN useradd -m -u 1000 researcher && chown -R researcher /app
 USER researcher
 ENV OMP_THREAD_LIMIT=1 HF_HUB_DISABLE_XET=1
-CMD ["sh","-c","if [ ! -f index/records.json ]; then python -m rag.ingest && python -m rag.index || exit 1; fi; exec uvicorn rag.service:app --host 0.0.0.0 --port 7860"]
+CMD ["sh","-c","if [ ! -f index/revision-2 ] || [ ! -f index/records.json ]; then python -m rag.ingest && python -m rag.index && touch index/revision-2 || exit 1; fi; exec uvicorn rag.service:app --host 0.0.0.0 --port 7860"]

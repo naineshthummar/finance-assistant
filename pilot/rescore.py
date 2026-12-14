@@ -9,6 +9,9 @@ from .demo import NAMES
 def main():
     root = Path('results')
     data = json.loads((root / 'contexts.json').read_text())
+    from .digest import fingerprint
+    if fingerprint(data) != Path("pilot/evidence.sha256").read_text().strip():
+        raise ValueError("Evidence differs from published run. Regenerate predictions for this index.")
     predictions = json.loads(Path('pilot/predictions.json').read_text())
     if set(predictions) != set(NAMES):
         raise ValueError('Expected all six runs')

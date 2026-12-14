@@ -28,33 +28,34 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 - Reproducible training scripts, loss curves and published PEFT adapter
 - Docker setup, tests, architecture diagram and demo video
 
-## Pilot results
+## Revised FY2024 development pilot
 
-[Retrieval run](https://github.com/naineshthummar/finance-assistant/actions/runs/49108101442) · [Frozen cases](https://github.com/naineshthummar/finance-assistant/tree/ae457bc63d23178e9efc50b5ac47d033033ff59d/pilot)
+With the same retrieved evidence, V4 improved **protocol compliance from 18% to 60%** and **content-only accuracy from 46% to 58%** relative to zero-shot Qwen. The two models each explicitly declined nine of ten unsupported questions. On the 40 answerable questions alone, content scores were 14/40 for zero-shot, 16/40 for few-shot and 20/40 for V4. Only 14 V4 responses were correct with a matching page.
 
-| Method | Reference page in top five | MRR@5 |
-| --- | ---: | ---: |
-| BM25 | 15/40 (37.5%) | 0.270 |
-| BM25 + dense search | 14/40 (35.0%) | 0.257 |
-| Hybrid + cross-encoder | 21/40 (52.5%) | 0.373 |
+All six runs used the original V4 adapter or its unmodified base model in one T4 session with greedy FP16 decoding. No retraining was performed.
 
-The reranker found six more reference pages than BM25 overall. It still missed 19. These figures measure retrieval only. The 10 unsupported questions are excluded from page scoring. The pilot has only five issuers, and other pages may also contain valid evidence. Walmart relies on OCR.
-
-The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) and [loss plot](train/loss.png) from the Kaggle output measure token loss on a narrow synthetic task.
-
-### Answer evaluation
-
-| Evidence | Generator | Correct / 50 | Correct with matching page / 40 | Abstained / 50 | Abstention precision | Abstention recall |
+| Evidence | Generator | Content only | Invalid format | Protocol compliance | App accuracy | Correct + page / 40 |
 |---|---|---:|---:|---:|---:|---:|
-| Supplied | Base zero-shot | 11 | 1 | 49 | 20.4% | 100.0% |
-| Supplied | Base few-shot | 19 | 12 | 24 | 20.8% | 50.0% |
-| Supplied | V4 | 32 | 15 | 22 | 45.5% | 100.0% |
-| Retrieved | Base zero-shot | 11 | 1 | 49 | 20.4% | 100.0% |
-| Retrieved | V4 | 23 | 5 | 31 | 32.3% | 100.0% |
+| Supplied | Base zero-shot | 46% | 74% | 26% | 24% | 1 |
+| Supplied | Base few-shot | 48% | 30% | 56% | 42% | 16 |
+| Supplied | V4 | 74% | 12% | 76% | 64% | 17 |
+| Retrieved | Base zero-shot | 46% | 82% | 18% | 20% | 0 |
+| Retrieved | Base few-shot | 32% | 44% | 34% | 34% | 4 |
+| Retrieved | V4 | 58% | 18% | 60% | 56% | 14 |
 
-With identical retrieved passages, V4 scored 23/50 (46%) versus 11/50 (22%) for zero-shot Qwen. Ten V4 successes were correct abstentions. Of 40 answerable questions, V4 answered 13 correctly and only five also matched the labeled page. V4 abstained on 21 answerable questions. With supplied evidence V4 scored 32/50 (64%). This easier condition includes a reference passage for answerable questions.
+Each run covers 50 questions, including ten requests for undisclosed FY2024 breakdowns. Content scoring ignores citations and evaluates parseable calculator calls. The format check tests citations and task-specific tool syntax. Compliance also checks numeric grounding and accepts explicit refusals. The app can turn invalid answers into refusals. The last column requires the correct answer and a labeled page on the 40 answerable cases.
 
-All five runs used greedy FP16 generation on the same Kaggle T4 session, the same citation checks and calculator, and [these frozen questions](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/questions.psv). Invalid answers can be converted to abstentions. Correctness uses a numeric tolerance or required text phrases. A page match does not establish faithfulness. This small pilot has no retrieved few-shot baseline. [Raw predictions in question order](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/predictions.json).
+Supplied evidence includes a reference passage for answerable questions. Retrieved evidence uses the actual search results. The prompts are a development benchmark because prior errors informed retrieval changes. Page matching can miss valid alternatives and does not establish that an answer is supported.
+
+| Search | Page hit@5 | MRR@5 | Passage with all annotated strings |
+|---|---:|---:|---:|
+| BM25 | 37/40 (92.5%) | 0.677 | 33/40 |
+| Hybrid | 37/40 (92.5%) | 0.681 | 33/40 |
+| Hybrid + statement hints + reranker | 38/40 (95%) | 0.892 | 35/40 |
+
+Retrieval uses section hints and repeated table headers. The final stage reranks 40 candidates and returns five distinct pages. It reserves a position for a likely primary statement when available. The pipeline passed the 30/40 page target with 38/40 hits. The more demanding string check found every annotated anchor in one returned passage on a labeled page for 35/40 questions. This extra diagnostic cannot prove that the correct table column was extracted. The [original pilot](https://github.com/naineshthummar/finance-assistant/tree/bf2d65c4ba209db07be745fb309b7689b3560267) used easier negatives and a different search pipeline.
+
+[Raw outputs](pilot/predictions.json) · [Scoring rules](pilot/protocol.md) · [Training loss](train/loss.png) · [Adapter license](https://huggingface.co/Naineeshthummar/finance-assistant-v4/blob/main/LICENSE)
 
 ## Ask your own question
 
@@ -75,19 +76,3 @@ Explore annual revenue, net income and margins across US SEC filings. Compare co
 Search for TSLA, select **Net margin** and compare it with Apple. Check each period end before interpreting the difference. The dashboard uses a [snapshot](docs/data.md) of 3,857 issuers and 4,538 ticker records. It runs in the browser without Qwen.
 
 [![Dashboard showing Tesla revenue and company comparisons](media/comparison.jpg)](docs/dashboard.md)
-
-## Optional local tools
-
-| Goal | Start here |
-| --- | --- |
-| Search PDF reports and inspect page citations | [Docker server and v2 evidence selector](docs/server.md) |
-| Calculate ratios from annual records | [SEC calculator and v3 table experiment](docs/annual.md) |
-| Refresh annual figures from SEC Company Facts | [Data sources and import](docs/data.md) |
-
-[Download both adapters on Hugging Face](https://huggingface.co/Naineeshthummar/finance-assistant-adapters/tree/main). Use v2 for PDF passage selection and v3 for annual table questions. Each needs its own base model.
-
-## What the tests show
-
-Qwen 1.5B alone matched 282 of 500 generated table answers exactly (56.4%). We changed the calculator after inspecting test errors, so the [combined replay](docs/annual.md) is a development check.
-
-On the separate PDF selector fixture, a simple metric check tied the 0.5B model. [See the retrieval baselines and limitations](docs/evaluation.md).

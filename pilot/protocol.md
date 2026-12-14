@@ -18,3 +18,7 @@ Use unchanged V4 and Qwen2.5-1.5B-Instruct, greedy decoding, 65 new tokens, iden
 * Application accuracy (50) scores the checked answer, including automatic refusals. Citation matches (40) require a correct answer and only labeled pages. Abstention precision and recall use final application refusals. Review individual raw outputs before drawing conclusions.
 
 No additional training was performed. Any future training should use natural filing questions from separate companies and a fresh evaluation set.
+
+## Additional diagnostic
+
+After the initial retrieval totals appeared, a separate diagnostic was added to check how often one of the returned passages on a labeled page contains every annotated evidence string. It uses case-insensitive substring matching and normalized spaces. These strings are partial anchors for some text questions. A match does not establish sufficiency or correct column alignment. The diagnostic has no effect on ranking or scoring.
