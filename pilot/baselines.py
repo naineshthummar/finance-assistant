@@ -1,5 +1,6 @@
 """Additional frozen-context comparisons. Original predictions stay read-only."""
 import argparse
+import hashlib
 import gzip
 import json
 import re
@@ -39,7 +40,9 @@ def generate(name, path):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     from lmformatenforcer import RegexParser
-    from lmformatenforcer.integrations.transformers import build_transformers_prefix_allowed_tokens_fn
+    from lmformatenforcer.integrations.transformers import (
+        build_transformers_prefix_allowed_tokens_fn, build_token_enforcer_tokenizer_data,
+    )
 
     dev, hold = datasets()
     constrained = name == "constrained"
@@ -50,14 +53,23 @@ def generate(name, path):
     model = AutoModelForCausalLM.from_pretrained(
         model_id, device_map={"": 0}, torch_dtype=torch.float16, **options).eval()
     print(name, model.config._commit_hash, flush=True)
+    tokenizer_data = build_token_enforcer_tokenizer_data(tok) if constrained else None
+    sequence = dev + hold
+    digest = hashlib.sha256(json.dumps([name, model.config._commit_hash, sequence]).encode()).hexdigest()
+    marker = path.with_suffix(".sha256")
     results = []
-    for q, rows in dev + hold:
+    if path.exists():
+        if not marker.exists() or marker.read_text() != digest:
+            raise ValueError("Choose a fresh output directory for a different run")
+        results = json.loads(path.read_text())
+    marker.write_text(digest)
+    for q, rows in sequence[len(results):]:
         prompt = tok.apply_chat_template(messages(q, rows), tokenize=False, add_generation_prompt=True)
         batch = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
         kwargs = {}
         if constrained:
             kwargs["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
-                tok, RegexParser(grammar(rows)))
+                tokenizer_data, RegexParser(grammar(rows)))
         with torch.inference_mode():
             out = model.generate(**batch, max_new_tokens=65, do_sample=False,
                                  pad_token_id=tok.pad_token_id, **kwargs)
