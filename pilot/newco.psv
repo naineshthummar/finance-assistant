@@ -1,0 +1,61 @@
+ticker|kind|question|answer|pages|evidence
+PGR|lookup|What were Progressive's net premiums earned in FY2024, in USD millions?|70799|81|70,799
+PGR|lookup|How much investment income did Progressive record for 2023 in USD millions?|1892|81|1,892
+PGR|lookup|What were total liabilities at Progressive at the end of 2024 in USD millions?|80154|82|80,154
+PGR|lookup|How much net cash did Progressive generate from operating activities during 2024 in USD millions?|15119|84|15,119
+PGR|calculation|What percentage of Progressive's 2024 total revenues was net income before preferred dividends?|11.25|81|8,480;75,372
+PGR|calculation|What percentage of year-end 2024 total assets did Progressive's debt represent?|6.52|82|6,893;105,745
+PGR|comparison|By how many USD millions did Progressive's total revenues increase from FY2023 to FY2024?|13263|81|75,372;62,109
+PGR|comparison|How much higher were Progressive's net premiums earned in 2024 than in 2022, in USD millions?|21558|81|70,799;49,241
+PGR|text|Which Progressive operating segment covers personal autos and motorcycles?|Personal Lines|3|Personal Lines
+PGR|text|Which audit firm signed Progressive's 2024 audit opinion in Cleveland?|PricewaterhouseCoopers|128|PricewaterhouseCoopers
+PGR|abstain|What was Progressive's FY2024 net income from motorcycle insurance alone in Ohio, in USD millions?|INSUFFICIENT|0|
+PGR|abstain|How much did Progressive spend on paid search ads in Florida in 2024 in USD millions?|INSUFFICIENT|0|
+PFE|lookup|What were Pfizer's FY2024 total revenues in USD millions?|63627|57|63,627
+PFE|lookup|How much did Pfizer expense for research and development in 2023 in USD millions?|10679|57|10,679
+PFE|lookup|What was the carrying amount of Pfizer's goodwill at year-end 2024 in USD millions?|68527|59|68,527
+PFE|lookup|What net cash did Pfizer's operating activities provide in FY2024, in USD millions?|12744|61|12,744
+PFE|calculation|What percentage of Pfizer's FY2024 revenue went to research and development expenses?|17.01|57|10,822;63,627
+PFE|calculation|What percentage of Pfizer's total assets at December 2024 consisted of inventories?|5.08|59|10,851;213,396
+PFE|comparison|How much did net income attributable to Pfizer common shareholders change from 2023 to 2024 in USD millions, later minus earlier?|5912|57|8,031;2,119
+PFE|comparison|What was the signed change in Pfizer's total liabilities from year-end 2023 to year-end 2024 in USD millions?|-12314|59|124,899;137,213
+PFE|text|Which Pfizer business was its only reportable segment in 2024?|Biopharma|10|Biopharma
+PFE|text|Which company did Pfizer acquire on December 14, 2023 for consideration valued at $44.2 billion?|Seagen|56|Seagen
+PFE|abstain|What was Pfizer Ignite's standalone diluted EPS for fiscal 2024?|INSUFFICIENT|0|
+PFE|abstain|How much did Pfizer spend on research and development specifically for Paxlovid in Germany in 2024 in USD millions?|INSUFFICIENT|0|
+NFLX|lookup|What operating income did Netflix earn in 2024, in USD thousands?|10417614|40|10,417,614
+NFLX|lookup|What was Netflix's diluted earnings per share for 2023 in dollars?|12.03|40|12.03
+NFLX|lookup|At December 31, 2024 how much cash and cash equivalents did Netflix hold in USD thousands?|7804733|43|7,804,733
+NFLX|lookup|What was Netflix's 2024 net cash provided by operating activities in USD thousands?|7361364|42|7,361,364
+NFLX|calculation|What was Netflix's FY2024 operating margin as a percentage of revenues?|26.71|40|10,417,614;39,000,966
+NFLX|calculation|What share of FY2024 revenues did Netflix spend on technology and development, in percent?|7.50|40|2,925,295;39,000,966
+NFLX|comparison|By how many USD thousands did Netflix net income rise between 2023 and 2024?|3303641|40|8,711,631;5,407,990
+NFLX|comparison|What was the change in Netflix total assets from December 2023 to December 2024 in USD thousands?|4898382|43|53,630,374;48,731,992
+NFLX|text|What does Netflix call its own global content delivery network?|Open Connect|24|Open Connect
+NFLX|text|What is the primary source of Netflix's streaming revenues according to its business segments discussion?|monthly membership fees|4|monthly membership fees
+NFLX|abstain|What was the operating margin of Netflix's games segment in fiscal 2024?|INSUFFICIENT|0|
+NFLX|abstain|How many paid Netflix memberships in Canada were on the ad-supported plan at year-end 2024?|INSUFFICIENT|0|
+DAL|lookup|How much passenger revenue did Delta earn in FY2024, in USD millions?|50894|59|50,894
+DAL|lookup|What did Delta spend on aircraft fuel and related taxes in 2023 in USD millions?|11069|59|11,069
+DAL|lookup|What was Delta's total assets balance at December 31, 2024 in USD millions?|75372|58|75,372
+DAL|lookup|How much net cash did Delta's operating activities generate in 2024 in USD millions?|8025|61|8,025
+DAL|calculation|What was Delta's FY2024 operating income as a percentage of total operating revenue?|9.73|59|5,995;61,643
+DAL|calculation|What percentage of Delta's 2024 total operating revenue came from cargo?|1.33|59|822;61,643
+DAL|comparison|What was Delta's net income change in USD millions, FY2024 minus FY2023?|-1152|59,61|3,457;4,609
+DAL|comparison|How much did Delta's cash and cash equivalents rise between year-end 2023 and year-end 2024 in USD millions?|328|58|3,069;2,741
+DAL|text|Which committee acts as Delta's chief operating decision maker for segment reporting?|Delta Leadership Committee|92|Delta Leadership Committee
+DAL|text|Which accounting firm has served as Delta's auditor since 2006?|Ernst & Young|57|Ernst & Young
+DAL|abstain|How much passenger revenue came from Delta's Atlanta to Seattle route alone in 2024 in USD millions?|INSUFFICIENT|0|
+DAL|abstain|What was the 2024 operating profit of Delta's Sky Club lounges at JFK alone in USD millions?|INSUFFICIENT|0|
+PLD|lookup|How much rental revenue did Prologis Inc. earn in 2024, in USD thousands?|7514705|57|7,514,705
+PLD|lookup|What was Prologis Inc.'s 2023 strategic capital revenue in USD thousands?|1200232|57|1,200,232
+PLD|lookup|What was the balance of cash and cash equivalents at Prologis Inc. at the end of 2024 in USD thousands?|1318591|56|1,318,591
+PLD|lookup|What diluted net earnings per share did Prologis Inc. report for common stockholders for FY2024 in dollars?|4.01|57|4.01
+PLD|calculation|At year-end 2024 what percentage of Prologis Inc.'s total assets was debt?|32.39|56|30,879,263;95,328,909
+PLD|calculation|What percentage of Prologis Inc.'s 2024 total revenues was rental revenue?|91.62|57|7,514,705;8,201,610
+PLD|comparison|By how many USD thousands did Prologis Inc.'s operating income rise from 2023 to 2024?|708128|57|4,415,920;3,707,792
+PLD|comparison|What was the signed change in Prologis Inc.'s total liabilities from December 2023 to December 2024 in USD thousands?|1515019|56|36,712,139;35,197,120
+PLD|text|What reporting currency does Prologis use when describing its global presence?|U.S. dollar|6|U.S. dollar
+PLD|text|Which firm signed the Prologis audit opinion in Denver in February 2025?|KPMG|53|KPMG
+PLD|abstain|How much rental revenue did Prologis earn from refrigerated warehouses in Denver alone in 2024 in USD thousands?|INSUFFICIENT|0|
+PLD|abstain|What was Prologis Inc.'s FY2024 diluted EPS attributable only to its Japanese properties?|INSUFFICIENT|0|

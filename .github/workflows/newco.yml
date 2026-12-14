@@ -1,36 +1,44 @@
-name: New issuer source verification
+name: Frozen new issuer benchmark
 on:
   push:
     branches: [v4-filings]
     paths: ['.github/workflows/newco.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
-  sources:
+  benchmark:
     runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '300'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
-          pip install pymupdf==1.25.5 requests
-          python - <<'PY'
-          import fitz,requests,json,hashlib,time,pathlib
-          out=pathlib.Path('source-pages')
-          out.mkdir()
-          for t,url in json.load(open('rag/newco.json')).items():
-              time.sleep(2)
-              try:
-                  r=requests.get(url,timeout=90)
-                  r.raise_for_status()
-                  doc=fitz.open(stream=r.content,filetype='pdf')
-                  pages=[p.get_text(sort=True).strip() for p in doc]
-                  (out/f'{t}.json').write_text(json.dumps(dict(ticker=t,year=2024,url=url,sha256=hashlib.sha256(r.content).hexdigest(),pages=pages)))
-              except Exception as e:
-                  (out/f'{t}.txt').write_text(str(e))
-          PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
         with:
           name: source-pages
-          path: source-pages
-          retention-days: 2
+          path: corpus
+          github-token: ${{ github.token }}
+          run-id: 49409976714
+      - run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r rag/requirements.txt peft==0.18.0
+      - run: python -u -m pilot.newco retrieve
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-contexts
+          path: pilot/newco-results/contexts.json.gz
+      - run: python -u -m pilot.newco generate
+      - run: python -S -m pilot.newco replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newco-evaluation
+          path: pilot/newco-results
