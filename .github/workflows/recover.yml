@@ -1,0 +1,33 @@
+name: Reconstruct frozen holdout passages
+on:
+  push:
+    branches: [v4-filings]
+    paths: ['.github/workflows/recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: evaluation
+          path: corpus
+          github-token: ${{ github.token }}
+          run-id: 49265174707
+      - run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r rag/requirements.txt
+          OMP_NUM_THREADS=3 HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=150 python -u -m pilot.recover
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence
+          path: holdout-contexts.json
