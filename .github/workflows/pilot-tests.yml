@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -S -m pilot.rescore
+      - run: python -S -m pilot.holdout_answers
       - run: pip install -r requirements.txt reportlab httpx
       - run: python -m unittest
       - run: node tests/dashboard.test.cjs

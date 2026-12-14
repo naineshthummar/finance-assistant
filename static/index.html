@@ -419,6 +419,26 @@ if(typeof window!=='undefined'){
    if(held){
     append4('h3','Retrieval · 25 new questions on the same five reports')
     append4('div',held.hits+'/25 ('+(4*held.hits)+'%) with a labeled page in the top five · MRR@5 '+held.display_mrr,'panel4')
+    append4('small','Twelve questions accept multiple reference pages, making a hit somewhat easier. All 25 questions have answers.')
+    if(held.generation){
+     for(const [name,v] of Object.entries(held.generation)){
+      append4('div',(name==='base'?'Zero-shot Qwen':'V4')+' · '+v.content_correct+'/25 content correct · '+v.app_correct+'/25 app correct · '+v.cited+'/25 correct with page · '+v.refused+' refusals','card4')
+     }
+     const more=append4('details','','panel4')
+     append4('summary','Compare the five '+symbol.value+' holdout answers','',more)
+     for(const item of held.items.filter(x=>x.ticker===symbol.value)){
+      append4('h3',item.question,'',more)
+      append4('small','Accepted PDF pages · '+item.pages,'',more)
+      const pair=append4('div','','pair',more)
+      for(const [name,v] of Object.entries(item.runs)){
+       const card=append4('div','','card4',pair)
+       append4('b',name==='base'?'Zero-shot Qwen':'V4','',card)
+       append4('p','App · '+v.answer,'',card)
+       append4('p','Raw · '+v.raw,'',card)
+       append4('small',v.cited?'Correct with a matching page':v.content_correct?'Correct content only':'Content mismatch','',card)
+      }
+     }
+    }
    }
    append4('h3','Development retrieval · 40 answerable prompts')
    for(const [name,x] of Object.entries(dataset.scores)){
@@ -482,7 +502,7 @@ if(typeof window!=='undefined'){
    outlet.replaceChildren();append4('h3',ticker+' · '+question);append4('p',data.answer,'panel4');evidence4(data.rows)
   }catch(e){outlet.textContent=e.message}finally{$('run4').disabled=false}
  }
- fetch('https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/pilot/demo.json?revision=3')
+ fetch('https://raw.githubusercontent.com/naineshthummar/finance-assistant/main/pilot/demo.json?revision=4')
  .then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{dataset=data;populate4()})
  .catch(()=>{outlet.textContent='Pilot data unavailable. The dashboard below still works.'})
 }

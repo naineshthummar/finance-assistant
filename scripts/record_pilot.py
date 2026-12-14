@@ -18,6 +18,9 @@ with sync_playwright() as pw:
   assert symbol in page.locator('#output4 a').first.inner_text()
   page.click('#scores4')
   assert '40 answerable' in page.locator('#output4').inner_text()
+  page.locator('#output4 details summary').click()
+  assert page.locator('#output4 details .pair').count()==5
+  page.locator('#output4 details summary').click()
   page.click('#models4')
   assert 'Reviewed reference' in page.locator('#output4').inner_text()
   page.click('#review4')
@@ -46,7 +49,7 @@ with sync_playwright() as pw:
  for score in data['scores'].values():
   assert score['display_mrr'] in page.locator('#output4').inner_text()
  hold(40)
- scroll(550);hold(65)
+ scroll(745);hold(65)
  scroll(page.locator('#overview4').evaluate('e=>e.getBoundingClientRect().top+scrollY')-24)
  hold(26);page.select_option('#metric',label='Net margin');hold(22)
  page.get_by_role('button',name='Select 2024',exact=True).click();hold(35)

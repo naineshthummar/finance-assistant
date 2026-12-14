@@ -1,10 +1,14 @@
 # Finance Assistant
 
-Explore 50 precomputed filing questions and inspect the ranked PDF pages. For custom questions, run the local service. **This is not investment advice.**
+Finance Assistant retrieves 10-K evidence, calculates ratios and checks page citations with a fine-tuned Qwen adapter.  
+V4 scored **+26 percentage points** over few-shot Qwen on development content accuracy (58% vs 32%, paired p = 0.002). Retrieval reached **88% page hit@5** on 25 new questions.  
+[Open the interactive demo](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the walkthrough](media/pilot.mp4)
+
+**This is not investment advice.**
 
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
 
-[Download the V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4) · [Open Filing Lab](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the pilot demo](media/pilot.mp4)
+[Download the V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4)
 
 ![Filing Lab with ranked evidence](media/pilot.png)
 
@@ -30,11 +34,28 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 
 ## Retrieval on 25 new questions
 
-**22/25 (88%)** had a labeled page in the top five. MRR@5 was 0.663. This is a question holdout on the same five FY2024 reports, with five questions per company. The [questions and labels](https://github.com/naineshthummar/finance-assistant/commit/7c7a38d76fdc5f0c7306eb2ab0417396efa85c8b) were frozen before the [single search run](https://github.com/naineshthummar/finance-assistant/actions/runs/49280408867). No retrieval settings changed.
+**22/25 (88%)** had a labeled page in the top five. MRR@5 was 0.663. This is a question holdout on the same five FY2024 reports, with five questions per company. The [questions and labels](https://github.com/naineshthummar/finance-assistant/commit/7c7a38d76fdc5f0c7306eb2ab0417396efa85c8b) were frozen before the [single search run](https://github.com/naineshthummar/finance-assistant/actions/runs/49280408867). No retrieval settings changed. Twelve of the 25 questions accept more than one labeled page, which makes a hit somewhat easier.
 
-The earlier **38/40 (95%)** is a development result. The holdout measures page retrieval only. It does not evaluate answer generation or generalization to new companies. Each question moves the score by four percentage points.
+The earlier **38/40 (95%)** is a development result. This tests new questions about familiar reports. It does not establish generalization to new companies. Each question moves the score by four percentage points.
 
 [Inspect the ranked pages](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/holdout-results.json) · [Check the scoring protocol](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/protocol.md)
+
+### Answer generation on the same 25 questions
+
+Both models saw the same five reconstructed passages per question. All 125 page positions matched the saved retrieval rankings. The earlier run did not retain the exact within-page excerpts. All 25 questions are answerable, so every refusal is a miss.
+
+| Model | Content only | App correct | Correct + labeled page | App refusals |
+|---|---:|---:|---:|---:|
+| Zero-shot Qwen | 11/25 | 1/25 | 1/25 | 24/25 |
+| V4 | 15/25 | 10/25 | 7/25 | 10/25 |
+
+V4 alone was correct on five questions and base Qwen alone on one. The content difference was not statistically significant (two-sided exact McNemar p = 0.219). This small exploratory comparison uses familiar companies. The 50-question development set includes refusals and different unit conventions, so its percentages are not directly comparable.
+
+The frozen scorer missed some valid content. It stripped the base answer `[164,000]` as a citation. For Tesla’s change in selling, general and administrative costs, it required a single dollar amount. It rejected both the base answer containing $350 million and 7% and V4’s 7% answer. These scores are unchanged.
+
+[Answer key and protocol](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/answer-protocol.md) · [Raw predictions](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/holdout-predictions.json) · [Frozen passages](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/holdout-contexts.json.gz)
+
+Run `python -S -m pilot.holdout_answers` for offline scoring. The answer key and code were [frozen before inference](https://github.com/naineshthummar/finance-assistant/commit/4487e715e005c62b533282609d5d14a6033db127). No model was retrained.
 
 ## Revised FY2024 development pilot
 
@@ -44,7 +65,7 @@ Both comparisons use two-sided exact McNemar tests on content-only scores. V4 wo
 
 Few-shot answered 16 of 40 answerable questions correctly on content, versus 14 for zero-shot. It explicitly declined **none** of the ten unsupported questions, versus nine for zero-shot. That accounts for the lower overall score. The synthetic examples may not match natural filing excerpts, but the cause was not tested.
 
-**Citation limitation.** V4 got 20/40 answerable questions right on content alone. Only 14/40 had a correct application answer and a matching labeled page. Citation selection is the priority for any future training.
+**Citation limitation.** V4 got 20/40 answerable questions right on content alone. Only 14/40 had a correct application answer and a matching labeled page. [Review all 11 grounding rejections](pilot/grounding-audit.md). Nine drafts were wrong or unsupported. One correct value was missing from its cited excerpt. One correct billions-to-millions conversion was rejected. Neither correct value cited a labeled page, so the frozen 14/40 does not change.
 
 All six runs used the original V4 adapter or its unmodified base model in one T4 session with greedy FP16 decoding. No retraining was performed.
 

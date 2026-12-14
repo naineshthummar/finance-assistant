@@ -44,6 +44,15 @@ def build():
     from .holdout import grade, questions
     report=grade(questions(),json.loads(Path('pilot/holdout-results.json').read_text()))
     report['display_mrr']=str(Decimal(str(report['mrr'])).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP))
+    from .holdout_answers import inputs, score
+    paired=score(inputs(),json.loads(Path('pilot/holdout-predictions.json').read_text()))
+    report['generation']={name:{k:sum(r[k] for r in results)
+                          for k in ('content_correct','app_correct','cited','refused')}
+                          for name,results in paired.items()}
+    report['items']=[dict(ticker=q['ticker'],question=q['question'],pages=q['pages'],
+                     runs={name:{k:results[i][k] for k in ('raw','answer','content_correct','cited')}
+                           for name,results in paired.items()})
+                     for i,q in enumerate(questions())]
     payload=dict(holdout=report,cases=public,scores=scores,answers={k:v['metrics'] for k,v in reports.items()})
     Path('pilot/demo.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')))
     print(scores,payload['answers'])
