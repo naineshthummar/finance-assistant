@@ -1,0 +1,27 @@
+name: Record filing dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [v4-filings]
+    paths: ['static/index.html','pilot/demo.json','scripts/record_pilot.py','.github/workflows/preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install playwright
+          playwright install chromium
+          python scripts/record_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recording
+          path: |
+            pilot.png
+            pilot.mp4

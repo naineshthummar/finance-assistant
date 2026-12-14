@@ -7,7 +7,33 @@ summary{cursor:pointer;font-weight:600;color:#096852;margin-top:15px}details inp
 @media(max-width:850px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi strong{font-size:clamp(16px,4.6vw,23px)}}@media print{.kpi{display:block}.scroll{max-height:none}}
 </style>
 <header><div><span><i>▥</i> &nbsp;Finance Assistant</span><small>Research workspace</small></div></header>
-<main><div class="flex"><div><h1>Company overview</h1><p id="period"></p></div><select aria-label="Company" id="company"></select></div>
+<main><style>
+#v4{margin:24px auto}#v4 .eyeline{font-size:12px;letter-spacing:1.6px;color:#096852;font-weight:700}
+#v4 h1{font-size:clamp(25px,4vw,36px);margin:10px 0 6px;letter-spacing:-1px}
+#v4 .barline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}
+#v4 select,#v4 input{min-width:0}#v4 #ask4,#v4 #custom4{flex:1;min-width:180px}
+#v4 .panel4{padding:18px;border:1px solid #dfe6e2;border-radius:12px;margin:12px 0;background:#f6faf8}
+#v4 .card4{border-top:1px solid #e3ebe8;padding:14px 0;line-height:1.55;overflow-wrap:anywhere}
+#v4 .card4 p{font-size:14px;white-space:pre-line;margin:5px 0}
+#v4 a,nav a{color:#08634c;font-weight:600}#v4 small{line-height:1.6}
+#v4 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+#v4 h3{margin:4px 0 12px;font-size:17px}
+#v4 button[aria-pressed=false]{background:#e5efeb;color:#17463c}
+#v4 button:disabled{opacity:.55}
+#v4 a:focus-visible,#v4 select:focus-visible{outline:3px solid #097}
+</style>
+<section id="v4">
+<div class="flex"><span class="eyeline">FILING LAB &nbsp; / &nbsp; FY2024</span><a href="#overview4">Financial dashboard ↓</a></div>
+<h1>What did the company report?</h1>
+<small>Explore five annual reports. Check each answer against the linked PDF. This is not investment advice.</small>
+<div class="barline"><select id="ticker4" aria-label="Filing company"><option>AAPL</option><option>JPM</option><option>WMT</option><option>TSLA</option><option>XOM</option></select>
+<select id="ask4" aria-label="Pilot question"></select></div>
+<div class="barline"><button id="review4" aria-pressed="true">Retrieved evidence</button><button id="models4" aria-pressed="false">Compare models</button><button id="scores4" aria-pressed="false">Benchmark</button></div>
+<div id="live4" hidden><div class="barline"><input id="custom4" maxlength="350" aria-label="Custom filing question" placeholder="Ask a question about this filing"><select id="which4" aria-label="Generator"><option value="base">Base</option><option value="lora">LoRA</option></select><button id="run4">Ask locally</button></div></div>
+<div id="output4" aria-live="polite">Loading the precomputed pilot…</div>
+<small>Page numbers count PDF covers. Ranking scores help order passages and do not measure answer confidence. Verify OCR against the original.</small>
+</section>
+<div class="flex" id="overview4"><div><h1>Company overview</h1><p id="period"></p></div><select aria-label="Company" id="company"></select></div>
 <section style="margin-top:16px">
 <div class="flex"><input id="ticker" style="flex:1;min-width:180px" aria-label="Ticker or issuer" placeholder="Search SEC companies by ticker or name"><button id="lookup">Find company</button></div>
 <small id="notice" role="status">Search matching US GAAP annual filings. Add companies to compare their latest available periods.</small><div class="flex" id="matches"></div>
@@ -368,4 +394,74 @@ $('file').onchange=async()=>{
 $('company').onchange=()=>{$('q').value='Revenue in '+book.get($('company').value).at(-1).year;draw()}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();search(true)}
 draw()
+if(typeof window!=='undefined'){
+ const outlet=$('output4'),pick=$('ask4'),symbol=$('ticker4')
+ let dataset,tab='review4'
+ function append4(tag,text,cls='',parent=outlet){
+  const n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n
+ }
+ function evidence4(rows){
+  rows.forEach((v,i)=>{
+   const card=append4('div','','card4')
+   const a=append4('a',(i+1)+' · '+v.ticker+' FY2024 · PDF p.'+v.page+' ↗','',card)
+   if(/^https:\/\//.test(v.url)){a.href=v.url;a.target='_blank';a.rel='noopener'}
+   append4('p',v.text,'',card)
+   append4('small',['bm25','cosine','rrf','cross'].map((k,j)=>['BM25','Dense','Fusion','Reranker'][j]+' '+(v[k]?.toFixed(3)??'—')).join('   ·   '),'',card)
+  })
+ }
+ function show4(){
+  if(!dataset)return
+  const r=dataset.cases[Number(pick.value)]
+  outlet.replaceChildren()
+  if(tab==='scores4'){
+   append4('h3','Retrieval · 40 answerable prompts')
+   for(const [name,x] of Object.entries(dataset.scores)){
+    append4('div',name+'   ·   '+x.hits+'/40 reference pages found in the top five   ·   MRR@5 '+x.mrr.toFixed(3),'card4')
+   }
+   for(const [name,x] of Object.entries(dataset.answers))append4('div',name+'   ·   '+x.correct+'/50 correct   ·   '+x.cited_correct+'/40 correct with a matching page','card4')
+   append4('p','Small pilot with 10 questions per company. The 10 unsupported questions test abstention. Alternative valid pages may be missed. Matching a page does not prove a claim.')
+   return
+  }
+  append4('h3',r.question)
+  if(tab==='models4'){
+   append4('small','Saved runs only. Both end-to-end models receive identical retrieved passages.')
+   const pair=append4('div','','pair')
+   for(const [name,answer] of Object.entries(r.models)){
+    const card=append4('div','','panel4',pair)
+    append4('b',name,'',card);append4('p',answer,'',card)
+   }
+   if(!Object.keys(r.models).length)append4('p','No completed generation runs are available for this question.')
+   append4('p','Reviewed reference · '+r.reference,'panel4')
+  }else{
+   append4('small','Precomputed retrieval · 20 candidates reranked · five results shown')
+   evidence4(r.rows)
+  }
+ }
+ function populate4(){
+  if(!dataset)return
+  pick.replaceChildren()
+  dataset.cases.forEach((r,i)=>{if(r.ticker===symbol.value)pick.add(new Option(r.question,i))})
+  show4()
+ }
+ for(const id of ['review4','models4','scores4'])$(id).onclick=()=>{
+  $(tab).setAttribute('aria-pressed','false');tab=id;$(id).setAttribute('aria-pressed','true');show4()
+ }
+ symbol.onchange=populate4;pick.onchange=show4
+ const local=['localhost','127.0.0.1'].includes(location.hostname)&&location.protocol.startsWith('http')
+ if(local)fetch('/health').then(r=>r.json()).then(x=>{if(x.ready){$('live4').hidden=false;$('which4').options[1].disabled=!x.adapter_configured}}).catch(()=>{})
+ $('run4').onclick=async()=>{
+  const question=$('custom4').value.trim(),ticker=symbol.value
+  if(!question)return
+  $('run4').disabled=true;outlet.textContent='Retrieving evidence and generating an answer…'
+  try{
+   const res=await fetch('/v4/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticker,question,mode:$('which4').value})})
+   const data=await res.json()
+   if(!res.ok)throw Error(data.detail||'Request failed')
+   outlet.replaceChildren();append4('h3',ticker+' · '+question);append4('p',data.answer,'panel4');evidence4(data.rows)
+  }catch(e){outlet.textContent=e.message}finally{$('run4').disabled=false}
+ }
+ fetch('https://raw.githubusercontent.com/naineshthummar/finance-assistant/v4-filings/pilot/demo.json')
+ .then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{dataset=data;populate4()})
+ .catch(()=>{outlet.textContent='Pilot data unavailable. The dashboard below still works.'})
+}
 </script></html>

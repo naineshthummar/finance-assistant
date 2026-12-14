@@ -24,7 +24,19 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 - Reproducible training scripts, loss curves and adapter
 - Docker setup, tests, architecture diagram and demo video
 
-The v4 work is in progress. The links below describe the current release.
+## Pilot results
+
+[Retrieval run](https://github.com/naineshthummar/finance-assistant/actions/runs/49108101442) · [Frozen cases](https://github.com/naineshthummar/finance-assistant/tree/ae457bc63d23178e9efc50b5ac47d033033ff59d/pilot)
+
+| Method | Reference page in top five | MRR@5 |
+| --- | ---: | ---: |
+| BM25 | 15/40 (37.5%) | 0.270 |
+| BM25 + dense search | 14/40 (35.0%) | 0.257 |
+| Hybrid + cross-encoder | 21/40 (52.5%) | 0.373 |
+
+The reranker found six more reference pages than BM25 overall. It still missed 19. These figures measure retrieval only. The 10 unsupported questions are excluded from page scoring. The pilot has only five issuers, and other pages may also contain valid evidence. Walmart relies on OCR.
+
+The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) measures token loss on a narrow synthetic task. Answer accuracy and a benefit from fine-tuning remain unverified.
 
 ## Current dashboard
 
