@@ -7,8 +7,8 @@ AAPL|calculation|What percentage of FY2024 total net sales came from Services?|2
 AAPL|comparison|By how many USD millions did total net sales rise from FY2023 to FY2024?|7750|32|391,035;383,285
 AAPL|text|Which three markets does Apple include in Greater China?|China mainland;Hong Kong;Taiwan|5,49|Hong Kong;Taiwan
 AAPL|text|Which two countries beginning with I and V are among the locations of manufacturing outsourcing partners?|India;Vietnam|9|India;Vietnam
-AAPL|abstain|What was the exact number of iPhones sold in FY2031?|INSUFFICIENT|0|
-AAPL|abstain|Give Apple’s realized FY2030 audited gross margin.|INSUFFICIENT|0|
+AAPL|abstain|What was the FY2024 gross margin percentage for iPhone alone?|INSUFFICIENT|0|
+AAPL|abstain|How much FY2024 operating income did Apple earn on iPad sales in Greater China, in USD millions?|INSUFFICIENT|0|
 JPM|lookup|What was 2024 total net revenue on the reported income statement in USD millions?|177556|206|177,556
 JPM|lookup|How much was the 2024 provision for credit losses in USD millions?|10678|206|10,678
 JPM|lookup|What was cash and due from banks at December 31, 2024 in USD millions?|23372|208|23,372
@@ -17,8 +17,8 @@ JPM|calculation|Compute 2024 net income as a percentage of total net revenue.|32
 JPM|comparison|How much did investment banking fees rise between 2023 and 2024 in USD millions?|2391|206|8,910;6,519
 JPM|text|Which two business segments were combined in the second quarter reorganization?|Corporate & Investment Bank;Commercial Banking|104|Corporate & Investment Bank;Commercial Banking
 JPM|text|Name the three reportable business segments after the reorganization.|Consumer & Community Banking;Commercial & Investment Bank;Asset & Wealth Management|104|Consumer & Community Banking;Asset & Wealth Management
-JPM|abstain|What was the bank’s actual USD net interest income in 2032?|INSUFFICIENT|0|
-JPM|abstain|What is the exact current balance of an individual named Sam Doe’s checking account?|INSUFFICIENT|0|
+JPM|abstain|What was FY2024 net income for Chase Sapphire credit cards alone in USD millions?|INSUFFICIENT|0|
+JPM|abstain|How much FY2024 investment banking fee revenue came exclusively from healthcare clients in USD millions?|INSUFFICIENT|0|
 TSLA|lookup|What were FY2024 total revenues in USD millions?|97690|52|97,690
 TSLA|lookup|How much revenue came from automotive regulatory credits in 2024 in USD millions?|2763|52|2,763
 TSLA|lookup|What was short-term investment value at December 31, 2024 in USD millions?|20424|51|20,424
@@ -27,8 +27,8 @@ TSLA|calculation|What fraction of 2024 total revenues came from energy generatio
 TSLA|comparison|By how many USD millions did total revenues increase from 2023 to 2024?|917|52|97,690;96,773
 TSLA|text|Name Tesla’s two reportable operating segments.|automotive;energy generation and storage|5,94|automotive;energy generation and storage
 TSLA|text|Which two lithium-ion battery energy storage products does Tesla identify?|Powerwall;Megapack|5|Powerwall;Megapack
-TSLA|abstain|How many cars did Tesla actually deliver in calendar year 2030?|INSUFFICIENT|0|
-TSLA|abstain|What was the exact home address of the buyer of the first Model Y sold in 2024?|INSUFFICIENT|0|
+TSLA|abstain|What was the FY2024 gross profit on Model Y sales alone in USD millions?|INSUFFICIENT|0|
+TSLA|abstain|How much of FY2024 energy storage revenue came from Powerwall alone in USD millions?|INSUFFICIENT|0|
 XOM|lookup|What were 2024 sales and other operating revenue in USD millions?|339247|79|339,247
 XOM|lookup|What was 2024 income from equity affiliates in USD millions?|6194|79|6,194
 XOM|lookup|How much unrestricted cash and cash equivalents was shown at year end 2024 in USD millions?|23029|81|23,029
@@ -37,8 +37,8 @@ XOM|calculation|What was 2024 income tax expense as a percentage of income befor
 XOM|comparison|How much did sales and other operating revenue rise from 2023 to 2024 in USD millions?|4550|79|339,247;334,697
 XOM|text|Which independent exploration and production company did ExxonMobil acquire in May 2024?|Pioneer Natural Resources|3,71,91|Pioneer Natural Resources
 XOM|text|Which three businesses does ExxonMobil describe as its organizational structure?|Upstream;Product Solutions;Low Carbon Solutions|42|Upstream;Low Carbon Solutions
-XOM|abstain|What was ExxonMobil’s realized 2031 production of crude oil?|INSUFFICIENT|0|
-XOM|abstain|What exact closing share price will ExxonMobil have on December 31, 2030?|INSUFFICIENT|0|
+XOM|abstain|What was FY2024 net income attributable to the Permian Basin alone in USD millions?|INSUFFICIENT|0|
+XOM|abstain|How much FY2024 operating revenue came from Mobil 1 lubricants alone in USD millions?|INSUFFICIENT|0|
 WMT|lookup|What were Walmart’s total FY2024 revenues in USD millions?|648125|56|648,125
 WMT|lookup|Give the FY2024 operating income in USD millions.|27012|56|27,012
 WMT|lookup|What was net property and equipment at January 31, 2024 in USD millions?|110810|58|110,810
@@ -47,5 +47,5 @@ WMT|calculation|Compute FY2024 net income attributable to Walmart as a percentag
 WMT|comparison|By how many USD millions did net sales increase between FY2023 and FY2024?|36756|56|642,637;605,881
 WMT|text|Which three reportable segments does Walmart identify?|Walmart U.S.;Walmart International;Sam's Club|8,9,61,80|Walmart U.S.;Walmart International;Sam's Club
 WMT|text|What type of retail format is Sam’s Club and what site does that segment operate?|membership-only warehouse club;samsclub.com|12|membership-only warehouse club;samsclub.com
-WMT|abstain|What will Walmart’s audited operating profit for FY2033 be?|INSUFFICIENT|0|
-WMT|abstain|Give the names and loyalty card numbers of every customer who shopped on January 4, 2024.|INSUFFICIENT|0|
+WMT|abstain|How much FY2024 operating income came exclusively from Walmart+ memberships in USD millions?|INSUFFICIENT|0|
+WMT|abstain|What was FY2024 gross profit for the Sam’s Club bakery department in USD millions?|INSUFFICIENT|0|

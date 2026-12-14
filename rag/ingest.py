@@ -34,20 +34,36 @@ def read(code,year=2024):
     return dict(ticker=ticker,year=year,url=url,sha256=digest,pages=pages)
 
 def chunks(doc):
+    """Keep title and time columns with every slice of a statement."""
     section='Front matter'
     for page,text in enumerate(doc['pages'],1):
+        lines=[' '.join(s.split()) for s in text.splitlines() if s.strip()]
         block=[]
+        header=[]
+        table=False
+
         def emit():
             return dict(ticker=doc['ticker'],year=doc['year'],page=page,section=section,
-                        text='\n'.join(block),url=doc['url']+f'#page={page}')
-        for line in text.splitlines():
-            line=' '.join(line.split())
-            if not line:continue
-            heading=re.match(r'(?i)^item\s+\d+[a-z]?\s*[.:]',line) or re.match(r'(?i)^consolidated (statements|balance sheets)',line)
-            if heading or sum(map(len,block))+len(line)>1050:
+                        text='\n'.join(header+block),url=doc['url']+f'#page={page}')
+
+        for i,line in enumerate(lines):
+            statement=re.match(r'(?i)^(?:[\w ., &]{0,40})?consolidated (?:statements? of (?:income|operations|earnings|cash flows)|balance sheets?)\b',line)
+            heading=statement or re.match(r'(?i)^item\s+\d+[a-z]?\s*[.:]',line)
+            years=len(re.findall(r'\b20\d\d\b',line))>=2 and len(line)<100
+            if heading or (years and len(block)>5):
                 if block:yield emit()
-                block=[] if heading else block[-2:]
-            if heading:section=line[:110]
+                if heading:section=line[:110]
+                header=[]
+                block=[]
+                table=bool(statement or years)
+            if statement or (years and len(header)<4 and sum(map(len,block))<280):
+                table=True
+                header=header+block+[line]
+                block=[]
+                continue
+            if block and sum(map(len,block))+len(line)>950:
+                yield emit()
+                block=block[-1:] if table else block[-2:]
             block.append(line)
         if block:yield emit()
 

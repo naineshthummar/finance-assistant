@@ -9,7 +9,7 @@ permissions:
 jobs:
   corpus:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +32,7 @@ jobs:
         with:
           name: ${{ matrix.dataset }}
           path: corpus/*.json
-          retention-days: 1
+          retention-days: 7
       - if: matrix.dataset == 'evaluation'
         run: python -c "from pathlib import Path; assert len(list(Path('corpus').glob('*.json')))==5"
       - if: matrix.dataset == 'evaluation'
@@ -45,4 +45,4 @@ jobs:
         with:
           name: retrieval
           path: results
-          retention-days: 1
+          retention-days: 7
