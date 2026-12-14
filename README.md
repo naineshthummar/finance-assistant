@@ -23,7 +23,7 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 ## Deliverables
 
 - Filing search with page citations and a retrieval inspector
-- Base and fine-tuned model comparison scripts (results pending)
+- Base and fine-tuned model comparison on 50 frozen questions
 - Benchmark results table with baselines and limitations.
 - Reproducible training scripts, loss curves and published PEFT adapter
 - Docker setup, tests, architecture diagram and demo video
@@ -40,7 +40,21 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 
 The reranker found six more reference pages than BM25 overall. It still missed 19. These figures measure retrieval only. The 10 unsupported questions are excluded from page scoring. The pilot has only five issuers, and other pages may also contain valid evidence. Walmart relies on OCR.
 
-The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) and [loss plot](train/loss.png) from the Kaggle output measure token loss on a narrow synthetic task. Answer accuracy and a benefit from fine-tuning remain unverified.
+The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) and [loss plot](train/loss.png) from the Kaggle output measure token loss on a narrow synthetic task.
+
+### Answer evaluation
+
+| Evidence | Generator | Correct / 50 | Correct with matching page / 40 | Abstained / 50 | Abstention precision | Abstention recall |
+|---|---|---:|---:|---:|---:|---:|
+| Supplied | Base zero-shot | 11 | 1 | 49 | 20.4% | 100.0% |
+| Supplied | Base few-shot | 19 | 12 | 24 | 20.8% | 50.0% |
+| Supplied | V4 | 32 | 15 | 22 | 45.5% | 100.0% |
+| Retrieved | Base zero-shot | 11 | 1 | 49 | 20.4% | 100.0% |
+| Retrieved | V4 | 23 | 5 | 31 | 32.3% | 100.0% |
+
+With identical retrieved passages, V4 scored 23/50 (46%) versus 11/50 (22%) for zero-shot Qwen. Ten V4 successes were correct abstentions. Of 40 answerable questions, V4 answered 13 correctly and only five also matched the labeled page. V4 abstained on 21 answerable questions. With supplied evidence V4 scored 32/50 (64%). This easier condition includes a reference passage for answerable questions.
+
+All five runs used greedy FP16 generation on the same Kaggle T4 session, the same citation checks and calculator, and [these frozen questions](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/questions.psv). Invalid answers can be converted to abstentions. Correctness uses a numeric tolerance or required text phrases. A page match does not establish faithfulness. This small pilot has no retrieved few-shot baseline. [Raw predictions in question order](https://github.com/naineshthummar/finance-assistant/blob/main/pilot/predictions.json).
 
 ## Ask your own question
 
