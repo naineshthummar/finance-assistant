@@ -6,6 +6,8 @@ V4 scored **+26 percentage points** over few-shot Qwen on development content ac
 
 **This is not investment advice.**
 
+**[Four-model comparison](pilot/baselines/table.md)** · On 25 held-out questions, constrained 1.5B produced 12 correct checked answers versus 10 for V4 (paired p = 0.625). With matching pages, the counts were 9 versus 7 (p = 0.50). This small sample establishes neither superiority nor equivalence. [Methods and replay](pilot/baselines/README.md)
+
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
 
 [Download the V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4)

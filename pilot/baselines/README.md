@@ -17,8 +17,16 @@ python -S -m pilot.baselines report
 To regenerate separately on a CUDA host with PyTorch installed, run each model in a separate process.
 
 ~~~sh
-pip install transformers==4.57.6 lm-format-enforcer==0.11.3 accelerate bitsandbytes
+pip install transformers==4.57.6 lm-format-enforcer==0.11.3 accelerate bitsandbytes==0.49.2
 python -m pilot.baselines constrained --root results/comparison
 python -m pilot.baselines 7b --root results/comparison
 python -S -m pilot.baselines report --root results/comparison
 ~~~
+
+The constrained run completed the grammar on 70/75 questions. One citation and four calculator calls were incomplete at the generation cap. All five outputs remain in the evaluation. A syntactically complete answer can still select the wrong row, unit or page.
+
+[Results and paired tests](table.md)
+
+The constrained base led on checked holdout answers and matching pages, while V4 led on raw content. Neither model established a reliable advantage over the other. The grammar provides a useful training-free baseline. Inference cost was not compared.
+
+Kaggle T4 revisions for the new runs were Qwen2.5-1.5B-Instruct at 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 and Qwen2.5-7B-Instruct at a09a35458c702b33eeacc393d103063234e8bc28.
