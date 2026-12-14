@@ -13,15 +13,13 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          pip install pymupdf requests
+          pip install pymupdf==1.25.5 requests
           python - <<'PY'
           import fitz,requests,json,hashlib,time,pathlib
           out=pathlib.Path('source-pages')
           out.mkdir()
-          for code in 'NYSE_PGR NYSE_O NYSE_PFE NYSE_DE NASDAQ_NFLX'.split():
-              t=code.split('_')[1]
+          for t,url in json.load(open('rag/newco.json')).items():
               time.sleep(2)
-              url=f'https://www.annualreports.com/HostedData/AnnualReportArchive/{t[0].lower()}/{code}_2024.pdf'
               try:
                   r=requests.get(url,timeout=60)
                   r.raise_for_status()
