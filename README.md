@@ -1,8 +1,12 @@
 # Finance Assistant
 
-Ask questions about annual reports, inspect the supporting pages and compare a base Qwen model with a QLoRA adapter. **This is not investment advice.**
+Explore 50 precomputed filing questions and inspect the ranked PDF pages. For custom questions, run the local service. **This is not investment advice.**
 
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
+
+[Open Filing Lab](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the pilot demo](media/pilot.mp4)
+
+![Filing Lab with ranked evidence](media/pilot.png)
 
 ## FY2024 filings
 
@@ -19,9 +23,9 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 ## Deliverables
 
 - Filing search with page citations and a retrieval inspector
-- Base and fine-tuned model comparison
+- Base and fine-tuned model comparison scripts (results pending)
 - Benchmark results table with baselines and limitations.
-- Reproducible training scripts, loss curves and adapter
+- Reproducible training scripts, loss curves and adapter export code
 - Docker setup, tests, architecture diagram and demo video
 
 ## Pilot results
@@ -36,7 +40,7 @@ The pilot uses five FY2024 filings. Fiscal years follow each company’s Form 10
 
 The reranker found six more reference pages than BM25 overall. It still missed 19. These figures measure retrieval only. The 10 unsupported questions are excluded from page scoring. The pilot has only five issuers, and other pages may also contain valid evidence. Walmart relies on OCR.
 
-The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) measures token loss on a narrow synthetic task. Answer accuracy and a benefit from fine-tuning remain unverified.
+The QLoRA run completed 313 steps on 2,500 examples. The [training log](train/kaggle-loss.csv) and [loss plot](train/loss.png) from the Kaggle output measure token loss on a narrow synthetic task. Answer accuracy and a benefit from fine-tuning remain unverified.
 
 ## Current dashboard
 
