@@ -1,5 +1,8 @@
 name: Reproduce pilot answers
 on:
+  push:
+    branches: [v4-filings]
+    paths: [".github/workflows/answers.yml"]
   workflow_dispatch:
     inputs:
       retrieval_run:
@@ -27,19 +30,19 @@ jobs:
           name: retrieval
           path: results
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.retrieval_run }}
+          run-id: ${{ inputs.retrieval_run || '49108101442' }}
       - uses: actions/download-artifact@v4
         with:
           name: evaluation
           path: corpus
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.retrieval_run }}
+          run-id: ${{ inputs.retrieval_run || '49108101442' }}
       - uses: actions/download-artifact@v4
         with:
           name: training
           path: corpus
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.retrieval_run }}
+          run-id: ${{ inputs.retrieval_run || '49108101442' }}
       - run: |
           pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install transformers==4.57.6 peft==0.18.0 accelerate==1.10.1 pymupdf==1.25.5
