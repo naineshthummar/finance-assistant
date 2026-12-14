@@ -21,7 +21,7 @@ jobs:
           for t,url in json.load(open('rag/newco.json')).items():
               time.sleep(2)
               try:
-                  r=requests.get(url,timeout=60)
+                  r=requests.get(url,timeout=90)
                   r.raise_for_status()
                   doc=fitz.open(stream=r.content,filetype='pdf')
                   pages=[p.get_text(sort=True).strip() for p in doc]
