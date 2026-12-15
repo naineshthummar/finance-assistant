@@ -6,6 +6,8 @@
   "dropout": 0.05,
   "lr": 0.0002,
   "batch": 8,
+  "microbatch": 2,
+  "checkpointing": true,
   "validate_every": 70,
   "training_file": "v5-train",
   "validation_file": "v5-validation",

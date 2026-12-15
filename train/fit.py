@@ -14,7 +14,7 @@ def train(config="train/config.json"):
     tok=AutoTokenizer.from_pretrained(c['base'])
     quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_compute_dtype=torch.float16)
     base=AutoModelForCausalLM.from_pretrained(c['base'],device_map={'':0},quantization_config=quant)
-    model=get_peft_model(prepare_model_for_kbit_training(base,use_gradient_checkpointing=False),
+    model=get_peft_model(prepare_model_for_kbit_training(base,use_gradient_checkpointing=c.get("checkpointing", False)),
         LoraConfig(task_type='CAUSAL_LM',r=c['rank'],lora_alpha=c['alpha'],lora_dropout=c['dropout'],
                    target_modules=['q_proj','v_proj']))
     model.print_trainable_parameters()
@@ -50,14 +50,17 @@ def train(config="train/config.json"):
     total=weight=seen=0
     model.train()
     for i,batch in enumerate(data,1):
-        loss,n=batch_loss(batch)
-        loss.backward()
+        micro = c.get("microbatch", c["batch"])
+        count = sum(sum(z != -100 for z in labels) for _, labels in batch)
+        for start in range(0, len(batch), micro):
+            loss, n = batch_loss(batch[start:start+micro])
+            (loss * (n / count)).backward()
+            total += loss.item() * n
+            weight += n
         torch.nn.utils.clip_grad_norm_(params,1.0)
         opt.step()
         opt.zero_grad(set_to_none=True)
         seen+=len(batch)
-        total+=loss.item()*n
-        weight+=n
         if i==1 or i%20==0:print('step',i,'examples',seen,'loss',round(total/weight,4),flush=True)
         if i%c['validate_every']==0 or i==len(data):
             model.eval()
