@@ -78,10 +78,18 @@ def validate(text, row):
         re.search("change|difference|minus|increase|decrease", q, re.I)))
 
 
+def usable(row):
+    metric = row["metric"]
+    return not (metric[0].islower() or metric.startswith("-") or metric == "PERIOD" or
+                re.search(r"basic|dilut|per common|number of|weighted.average|outstanding shares", metric, re.I))
+
+
 def materialize(samples, proposals, name):
     out = []
     accepted = 0
     for row, text in zip(samples, proposals, strict=True):
+        if not usable(row):
+            continue
         use = validate(text, row)
         q = text.strip().strip('"') if use else row["question"]
         accepted += int(use)

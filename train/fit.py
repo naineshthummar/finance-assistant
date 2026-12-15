@@ -7,9 +7,9 @@ from peft import get_peft_model,prepare_model_for_kbit_training,LoraConfig
 from transformers import AutoModelForCausalLM,AutoTokenizer,BitsAndBytesConfig
 from rag.generate import SYSTEM
 
-def train():
+def train(config="train/config.json"):
     if not torch.cuda.is_available():raise RuntimeError('A CUDA runtime is required')
-    c=json.loads(Path('train/config.json').read_text())
+    c=json.loads(Path(config).read_text())
     torch.manual_seed(c['seed'])
     tok=AutoTokenizer.from_pretrained(c['base'])
     quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_compute_dtype=torch.float16)
@@ -28,8 +28,8 @@ def train():
         assert len(rows)==n
         encoded=sorted(map(encode,rows),key=lambda p:len(p[0]))
         return [encoded[i:i+c['batch']] for i in range(0,n,c['batch'])]
-    data=batches('train',2500)
-    validation=batches('validation',250)
+    data=batches(c.get('training_file','train'),c.get('examples',2500))
+    validation=batches(c.get('validation_file','validation'),250)
     random.Random(c['seed']).shuffle(data)
     params=[p for p in model.parameters() if p.requires_grad]
     opt=torch.optim.AdamW(params,lr=c['lr'])
@@ -44,7 +44,7 @@ def train():
         loss=torch.nn.functional.cross_entropy(logits[:,:-1].float().reshape(-1,logits.size(-1)),y[:,start+1:].reshape(-1))
         if not torch.isfinite(loss):raise RuntimeError('Nonfinite loss')
         return loss,sum(sum(z!=-100 for z in l) for l in labels)
-    dest=Path('v4-adapter')
+    dest=Path(c.get('output','v4-adapter'))
     dest.mkdir(exist_ok=True)
     records=[]
     total=weight=seen=0
@@ -80,9 +80,13 @@ def train():
             plt.savefig(dest/'loss.png',dpi=180)
             plt.close()
             model.save_pretrained(dest,safe_serialization=True)
-            shutil.make_archive('finance-v4','zip',dest)
+            shutil.make_archive(c.get('archive','finance-v4'),'zip',dest)
             model.train()
     print('Training complete',flush=True)
     return model,tok
 
-if __name__=='__main__':train()
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="train/config.json")
+    train(parser.parse_args().config)

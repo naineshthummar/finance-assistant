@@ -1,0 +1,15 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 407,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "batch": 8,
+  "validate_every": 70,
+  "training_file": "v5-train",
+  "validation_file": "v5-validation",
+  "examples": 2180,
+  "output": "v5-adapter",
+  "archive": "finance-v5"
+}
