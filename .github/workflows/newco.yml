@@ -1,11 +1,8 @@
 name: Frozen new issuer benchmark
 on:
-  push:
-    branches: [v4-filings]
-    paths: ['.github/workflows/newco.yml']
+  workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   benchmark:
     runs-on: ubuntu-latest
@@ -21,15 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
-        with:
-          name: source-pages
-          path: corpus
-          github-token: ${{ github.token }}
-          run-id: 49409976714
       - run: |
           pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r rag/requirements.txt peft==0.18.0
+      - run: mkdir -p results && mv pilot/newco-results results/published
+      - run: python -m pilot.newco_download
       - run: python -u -m pilot.newco retrieve
       - uses: actions/upload-artifact@v4
         with:
