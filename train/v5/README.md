@@ -47,3 +47,5 @@ Run `python -S -m train.v5.report` for offline replay. To regenerate the plot us
 The initial batch of eight exceeded GPU memory before the first update. The completed run used two examples per microbatch, gradient checkpointing and token-weighted accumulation for an effective batch of eight. At step 273 validation loss was 0.00996. Low loss on synthetic row examples did not translate to a consistent gain with retrieved evidence.
 
 Adapter SHA-256 is `d9e42dfd928e72e85590c4cfde12b192ee999d14a0682d82813d809423eda044`. The ZIP SHA-256 is `8f471b41c768d83b89d5db4d871cc8cae425db96b9f349e2f46c52dec0d835f8`.
+
+Verify the original Kaggle ZIP locally with `python -S -m train.v5.publish finance-v5.zip`. Verification is offline. The optional `--publish` flag requires huggingface_hub and authenticated owner access. It creates a new public repository only if the V5 name is unused. It never writes to the V4 repository.
