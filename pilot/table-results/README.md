@@ -15,3 +15,12 @@ This is a follow-up on known questions. The controller and evidence source both 
 - The local API accepts a POST to `/v4/statements` with a ticker and question. This endpoint returns the plan, candidate rows and computed answer. It abstains on invalid plans. The comparison's cached fallback is only for the benchmark.
 
 [Original inference job](https://github.com/naineshthummar/finance-assistant/actions/runs/49543770982)
+
+## First run
+
+| Question set | V4 checked | With selector | V4 correct with page | With selector |
+|---|---:|---:|---:|---:|
+| Original holdout | 10/25 | 11/25 | 7/25 | 8/25 |
+| Additional companies | 33/60 | 33/60 | 16/50 | 16/50 |
+
+The small selector returned NONE 62 times and executed only 18 of 85 plans. The new-company result did not improve. See [all raw plans](plans.json).

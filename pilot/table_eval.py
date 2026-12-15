@@ -44,13 +44,13 @@ def generate():
         print(len(plans), flush=True)
 
 
-def replay():
+def replay(filename="plans.json"):
     new = cases()
     hold = questions()
     keys = list(csv.DictReader((P / "holdout-key.psv").read_text().splitlines(), delimiter="|"))
     raw = json.loads((OUT / "answers.json").read_text()) + json.loads((P / "holdout-predictions.json").read_text())["v4"]
     contexts = json.load(gzip.open(OUT / "contexts.json.gz")) + [x["evidence"] for x in inputs()]
-    plans = json.loads((ROOT / "plans.json").read_text())
+    plans = json.loads((ROOT / filename).read_text())
     results = []
     for i, ((q, rows), plan, draft, ctx, r) in enumerate(zip(tasks(), plans, raw, contexts, new + hold, strict=True)):
         base = checked(draft, ctx)
@@ -72,4 +72,4 @@ def replay():
 
 
 if __name__ == "__main__":
-    {"prepare": prepare, "generate": generate, "replay": replay}[sys.argv[1]]()
+    {"prepare": prepare, "generate": generate, "replay": replay, "large": lambda: replay("large.json")}[sys.argv[1]]()
