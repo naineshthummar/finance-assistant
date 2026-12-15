@@ -1,6 +1,7 @@
 """Exploratory second selector. Keep plans separate from the first experiment."""
 import json
-from .table_eval import tasks, ROOT, RULES
+from .table_eval import tasks, ROOT
+from rag.tables import RULES
 
 
 def main():
