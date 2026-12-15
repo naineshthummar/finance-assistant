@@ -9,3 +9,6 @@
 !pilot/sources.sha256.json
 !static/
 !static/index.html
+
+!pilot/table-results/
+!pilot/table-results/rows.json.gz

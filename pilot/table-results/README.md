@@ -1,0 +1,17 @@
+# Structured statement experiment
+
+The parser reads annual income statements, balance sheets and cash-flow statements from ten FY2024 PDFs. The snapshot contains 2,167 cells. Each row has an issuer, statement, section, metric, unit, fiscal period and one-based PDF page. Extraction skips ambiguous lines and can miss OCR errors, multi-line items and footnotes.
+
+The untuned Qwen2.5-1.5B-Instruct selector sees up to 18 candidate row labels and available years, without amounts or reference answers. It selects a row and year for a lookup or two cells for a ratio or difference. Python resolves those cells, checks compatible units, converts scales, uses Decimal arithmetic and attaches the source pages. Invalid plans and refusals fall back to the original V4 response in this comparison. Selecting a valid but irrelevant cell can still produce a wrong answer.
+
+This is a follow-up on known questions. The controller and evidence source both changed, so the results do not isolate a training effect. The reference-page criteria and original V4 outputs are unchanged.
+
+## Run locally
+
+- Replay the archived decisions with `python -S -m pilot.table_eval replay`. For each set the output is sample count followed by baseline checked, baseline with page, hybrid checked, hybrid with page and executed plans.
+- To generate new plans, install PyTorch and transformers 4.57.6 and run `python -m pilot.table_eval generate` in a separate checkout. This replaces the local plans file.
+- To reconstruct the snapshot, populate corpus/ with the five original filings and newdocs/ with the five new issuer JSON documents, then run `python -m pilot.table_eval prepare`.
+- For SQL analysis install duckdb and run `python -m rag.tables` once. The filing_cells table in filings.duckdb contains one record per annual amount.
+- The local API accepts a POST to `/v4/statements` with a ticker and question. This endpoint returns the plan, candidate rows and computed answer. It abstains on invalid plans. The comparison's cached fallback is only for the benchmark.
+
+[Original inference job](https://github.com/naineshthummar/finance-assistant/actions/runs/49543770982)

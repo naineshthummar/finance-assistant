@@ -4,7 +4,7 @@ import re
 from financial import Record
 from .generate import label
 
-TITLE = re.compile(r"consolidated (balance sheets?|statements? of (?:operations|earnings|income|cash flows|comprehensive income))", re.I)
+TITLE = re.compile(r"consolidated (balance sheets?|financial position|results of operations|statements? of (?:operations|earnings|income|cash flows?|comprehensive income))", re.I)
 AMOUNT = r"(?:-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)|[—–-])"
 SCALES = {"million": 10**6, "thousand": 1000, "billion": 10**9, "share": 1, "dollar": 1}
 
@@ -19,15 +19,17 @@ def extract(doc: dict) -> list[dict]:
         if not title or not unit or "analysis" in head[:145].lower():
             continue
         name = title[1].lower()
-        kind = "balance" if "balance" in name else "cash" if "cash" in name else "income"
+        if name == "results of operations" and not re.search(r"statement [0-9]", head[:title.start()], re.I):
+            continue
+        kind = "balance" if "balance" in name or "position" in name else "cash" if "cash" in name else "income"
         if kind in sheets:
             continue
         header = next(((i, re.findall(r"\b20\d\d\b", line)) for i, line in enumerate(lines[:11])
-                       if re.search(r"\b20\d\d\s+20\d\d\b", line)), None)
+                       if len(re.findall(r"\b20\d\d\b", line)) >= 2), None)
         if not header:
             continue
         index, years = header
-        if list(map(int, years)) != [doc["year"]-j for j in range(len(years))]:
+        if sorted(map(int, years), reverse=True) != [doc["year"]-j for j in range(len(years))]:
             continue
         pattern = re.compile(r"(.+?)" + (r"\s+(?:\$\s*)?(" + AMOUNT + ")") * len(years))
         rows = []
@@ -112,3 +114,49 @@ def execute(plan: str, rows: list[dict], q: str) -> str:
         value = cells[0] if m[1] == "GET" else cells[0] - cells[1]
         result = format(value / SCALES[requested[1] if requested else rows[int(m[2])-1]["unit"]], "f")
     return result + " " + " ".join(dict.fromkeys(refs))
+
+
+RULES = """Choose cells in the supplied company's financial statements. Return one line only.
+GET row year for one amount. SUB row later_year row earlier_year for a change.
+RATIO numerator_row year denominator_row year for percentages or margins.
+Use row numbers, not values. For example GET 2 2024 or SUB 3 2024 3 2023 or RATIO 5 2024 7 2024.
+Use 2024 unless otherwise requested. Reject missing segments, locations or other unsupported specifics with NONE."""
+
+
+def select(q: str, rows: list[dict], model, tok) -> str:
+    import torch
+    device = model.device
+    lines = [f"{i} {r['statement']} {r['section'][:35]} / {r['item']} ({r['unit']}) years {','.join(r['values'])}"
+             for i, r in enumerate(rows, 1)]
+    plan = "NONE"
+    if lines:
+        chat = [dict(role="system", content=RULES),
+                dict(role="user", content="\n".join(lines + [q]))]
+        prompt = tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
+        batch = tok(prompt, add_special_tokens=False, return_tensors="pt").to(device)
+        with torch.inference_mode():
+            out = model.generate(**batch, do_sample=False, max_new_tokens=25, pad_token_id=tok.pad_token_id)
+        plan = tok.decode(out[0, batch.input_ids.shape[1]:], skip_special_tokens=True).strip()
+    return plan
+
+
+def export_db(tables: dict, path: str) -> None:
+    """Optional DuckDB export of the exact cells used by the selector."""
+    import duckdb
+    with duckdb.connect(path) as db:
+        db.execute("""CREATE TABLE filing_cells(
+            ticker VARCHAR, statement_type VARCHAR, section VARCHAR, line_item VARCHAR,
+            fiscal_year INTEGER, amount DECIMAL(32,8), unit VARCHAR, pdf_page INTEGER,
+            filing_year INTEGER, row_id INTEGER, PRIMARY KEY(ticker,row_id,fiscal_year))""")
+        db.executemany("INSERT INTO filing_cells VALUES (?,?,?,?,?,?,?,?,?,?)", [
+            (ticker, row["statement"], row["section"], row["item"], int(year),
+             Decimal(amount), row["unit"], row["page"], row["year"], number)
+            for ticker, rows in tables.items() for number, row in enumerate(rows, 1)
+            for year, amount in row["values"].items()])
+
+
+if __name__ == "__main__":
+    import gzip
+    import json
+    with gzip.open("pilot/table-results/rows.json.gz", "rt") as source:
+        export_db(json.load(source), "filings.duckdb")

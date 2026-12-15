@@ -58,3 +58,31 @@ async def ask(body:Query):
         out=model.generate(ids,attention_mask=torch.ones_like(ids),do_sample=False,max_new_tokens=65)
     draft=tok.decode(out[0,ids.shape[1]:],skip_special_tokens=True)
     return dict(answer=checked(draft,rows),rows=rows)
+
+
+@lru_cache(maxsize=1)
+def statement_rows() -> dict:
+    import gzip
+    import json
+    with gzip.open("pilot/table-results/rows.json.gz", "rt") as source:
+        return json.load(source)
+
+
+class StatementQuery(BaseModel):
+    ticker: str = Field(pattern=r"^[A-Z]{1,6}$")
+    question: str = Field(min_length=2, max_length=350)
+
+
+@app.post("/v4/statements")
+async def statements(body: StatementQuery):
+    """Return a structured answer or explicitly refuse unsupported cell selections."""
+    from contextlib import nullcontext
+    from .tables import candidates, execute, select
+    if body.ticker not in statement_rows():
+        raise HTTPException(404, "No structured statements for this ticker")
+    rows = candidates(body.question, statement_rows()[body.ticker])
+    model, tok = model_pair()
+    ctx = model.disable_adapter() if hasattr(model, "disable_adapter") else nullcontext()
+    with ctx:
+        plan = select(body.question, rows, model, tok)
+    return dict(plan=plan, answer=execute(plan, rows, body.question), rows=rows)

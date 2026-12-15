@@ -6,6 +6,7 @@ COPY requirements.txt /app/server-requirements.txt
 RUN pip install --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r server-requirements.txt -r rag/requirements.txt peft==0.18.0
 COPY rag rag
 COPY pilot/sources.sha256.json pilot/
+COPY pilot/table-results/rows.json.gz pilot/table-results/
 COPY financial.py .
 COPY static/index.html static/
 RUN useradd -m -u 1000 researcher && chown -R researcher /app

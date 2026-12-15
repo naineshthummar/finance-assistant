@@ -9,16 +9,9 @@ from .newco import cases, P, OUT
 from .holdout_answers import BASE, inputs, correct, questions
 from .evaluate import score
 from rag.generate import checked, label
-from rag.tables import candidates, extract, execute
+from rag.tables import candidates, extract, execute, select
 
 ROOT = P / "table-results"
-RULES = """Choose cells in the supplied company's financial statements. Return one line only.
-GET row year for one amount. SUB row later_year row earlier_year for a change.
-RATIO numerator_row year denominator_row year for percentages or margins.
-Use row numbers, not values. For example GET 2 2024 or SUB 3 2024 3 2023 or RATIO 5 2024 7 2024.
-Use 2024 unless otherwise requested. Reject missing segments, locations or other unsupported specifics with NONE."""
-
-
 def prepare():
     tables = {}
     for folder in ("newdocs", "corpus"):
@@ -45,17 +38,7 @@ def generate():
         BASE, dtype=torch.float16 if device == "cuda" else torch.float32).to(device).eval()
     plans = []
     for q, rows in tasks():
-        lines = [f"{i} {r['statement']} {r['section'][:35]} / {r['item']} ({r['unit']}) years {','.join(r['values'])}"
-                 for i, r in enumerate(rows, 1)]
-        plan = "NONE"
-        if lines:
-            chat = [dict(role="system", content=RULES),
-                    dict(role="user", content="\n".join(lines + [q]))]
-            prompt = tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
-            batch = tok(prompt, add_special_tokens=False, return_tensors="pt").to(device)
-            with torch.inference_mode():
-                out = model.generate(**batch, do_sample=False, max_new_tokens=25, pad_token_id=tok.pad_token_id)
-            plan = tok.decode(out[0, batch.input_ids.shape[1]:], skip_special_tokens=True).strip()
+        plan = select(q, rows, model, tok)
         plans.append(plan)
         (ROOT / "plans.json").write_text(json.dumps(plans, indent=2))
         print(len(plans), flush=True)
