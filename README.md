@@ -6,6 +6,8 @@ V4 scored **+26 percentage points** over few-shot Qwen on development content ac
 
 **This is not investment advice.**
 
+**[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
+
 [Five additional companies](pilot/newco-protocol.md) · V4 retrieved a labeled page for 44/50 answerable questions. It returned 33/60 correct checked responses, including nine refusals. Only 16/50 answers were correct with a labeled page.
 
 **[Four-model comparison](pilot/baselines/table.md)** · On 25 held-out questions, constrained 1.5B produced 12 correct checked answers versus 10 for V4 (paired p = 0.625). With matching pages, the counts were 9 versus 7 (p = 0.50). This small sample establishes neither superiority nor equivalence. [Methods and replay](pilot/baselines/README.md)

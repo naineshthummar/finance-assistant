@@ -24,3 +24,16 @@ This is a follow-up on known questions. The controller and evidence source both 
 | Additional companies | 33/60 | 33/60 | 16/50 | 16/50 |
 
 The small selector returned NONE 62 times and executed only 18 of 85 plans. The new-company result did not improve. See [all raw plans](plans.json).
+
+## Exploratory 7B run
+
+An untuned 4-bit Qwen2.5-7B-Instruct saw the candidate values and clearer lookup instructions. The same executor and V4 fallback evaluated its [85 decisions](large.json). The model size, prompt and amount visibility changed together. The improvement cannot be attributed to model size alone.
+
+| Set | Checked | Correct with page | Executed plans |
+|---|---:|---:|---:|
+| Original holdout | 13/25 | 11/25 | 14/25 |
+| Additional companies | 45/60 | 34/50 | 40/60 |
+
+On the additional companies, checked lookups rose from 14 to 19 out of 20, ratios from 2 to 6 out of 10 and differences from 2 to 7 out of 10. Text stayed at 6/10. Correct refusals fell from 9/10 to 7/10, so this remains an experiment. The live endpoint uses the smaller model.
+
+Replay with `python -S -m pilot.table_eval large`. Regenerate on a CUDA host with the training dependencies using `python -m pilot.table_large`. These follow-up results on previously examined companies need independent replication.
