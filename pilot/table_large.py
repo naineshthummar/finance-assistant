@@ -10,7 +10,7 @@ def main():
     from train.v5.teacher import TEACHER, REVISION
     tok = AutoTokenizer.from_pretrained(TEACHER, revision=REVISION, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(
-        TEACHER, revision=REVISION, device_map={"": 0}, dtype=torch.float16,
+        TEACHER, revision=REVISION, device_map={"": 0 if torch.cuda.is_available() else "cpu"}, dtype=torch.float16,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                               bnb_4bit_compute_dtype=torch.float16)).eval()
     prompts = []

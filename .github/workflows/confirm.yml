@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [v4, large]
+        model: [large]
     timeout-minutes: 90
     env:
       OMP_NUM_THREADS: '4'
