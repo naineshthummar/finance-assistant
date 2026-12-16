@@ -16,6 +16,7 @@ def run(split: str) -> None:
         page = browser.new_page()
         response = page.goto(URL, wait_until="domcontentloaded")
         assert response and response.ok
+        assert page.locator("#saved7 option").count() == 25
         print("SOURCE", hashlib.sha256(response.body()).hexdigest())
         for mode in ("default", "qwen"):
             for i, row in enumerate(cases):

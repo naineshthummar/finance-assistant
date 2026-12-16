@@ -1,0 +1,30 @@
+<style>
+#saved7{background:#092f32;color:#e3f6f1;border-radius:20px;margin-top:18px;padding:clamp(16px,3vw,34px);font-size:15px;line-height:1.55}
+#saved7 .top7,#saved7 .math,#saved7 .operand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#saved7 .top7 b{letter-spacing:1.4px;font-size:12px;color:#95efd1}
+#saved7 h2{color:white;line-height:1.25;font-size:clamp(20px,3vw,30px);margin:18px 0 6px}
+#saved7 select{display:block;width:100%;max-width:100%;min-width:0;margin-top:18px;border-radius:9px;padding:12px;background:#f1fbf7;color:#103d39;text-overflow:ellipsis}
+#saved7 .operand{border-bottom:1px solid #39605f;padding:10px 0}
+#saved7 .operand span{flex:1;min-width:150px}
+#saved7 .math{padding:10px 0;font-variant-numeric:tabular-nums}
+#saved7 strong{font-size:clamp(20px,3vw,30px);color:#aff4d6}
+#saved7 small,#saved7 code{color:#c1d9d6}
+#saved7 a,#saved7 .hit{color:#98f4d0}
+#saved7 .miss{color:#ffc599}
+#saved7 article{background:transparent;color:#e3f6f1;border:0;padding:0;white-space:normal}#saved7 article a{margin:0}
+#saved7 [hidden]{display:none}
+</style>
+<section id="saved7">
+<div class="top7"><b>PRECOMPUTED · QWEN 7B + TABLES</b><a href="#desk">Ask a live question ↓</a></div>
+<div><strong>22 / 25</strong> correct answers with a matching PDF page · V4 scored 3 / 25</div>
+<small>Selected numeric questions from five filings with extractable rows. Includes V4 fallback. <a href="https://github.com/naineshthummar/finance-assistant/tree/main/pilot/confirmation" target="_blank" rel="noopener">Study details ↗</a></small>
+<select aria-label="Precomputed example">OPTIONS7</select>
+<div aria-live="polite">CARDS7</div>
+</section>
+<script>
+(()=>{
+const root=document.querySelector('#saved7'),pick=root.querySelector('select')
+pick.value='3'
+pick.onchange=()=>root.querySelectorAll('article').forEach((a,i)=>a.hidden=i!==Number(pick.value))
+})()
+</script>

@@ -9,6 +9,17 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda exc: print("ERROR", str(exc)[:120]))
     page.on("console",lambda msg:print(msg.text[:240],flush=True) if msg.text.startswith("Selected row") or msg.type in ("warning","error") else None)
     page.goto(os.environ.get("TEST_URL",Path("index-live.html").resolve().as_uri()),wait_until="domcontentloaded")
+    picker = page.locator("#saved7 select")
+    assert picker.locator("option").count() == 25
+    card = page.locator("#saved7 article:visible")
+    assert "204 USD million" in card.inner_text()
+    assert card.locator("a").count() == 2
+    picker.select_option("24")
+    assert "68.05%" in card.inner_text()
+    picker.select_option("14")
+    assert "Miss" in card.inner_text()
+    picker.select_option("4")
+    assert "fallback" in card.inner_text()
     for ticker, expected in [("AAPL","391,035"),("NFLX","10,417,614"),("DAL","1.33%")]:
         page.locator(f'[data-company="{ticker}"]').click(timeout=4000)
         page.wait_for_function("v=>document.getElementById('answer5').textContent.includes(v)",arg=expected,timeout=5000)

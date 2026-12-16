@@ -9,9 +9,9 @@ const clean=s=>words(s).split(' ').filter(x=>!['the','of','in','on','was','for',
 const includes=(q,t)=>(' '+q+' ').includes(' '+t+' ')
 const money=(r,y)=>Math.round(Number(r.values[y])*100)*scales[r.unit]
 function rank(q,rows){
- const terms=clean(q)
+ const terms=terms7(q)
  return rows.map(r=>{
-   const name=words(r.item),keys=clean(name)
+   const name=words(r.item),keys=terms7(name)
    let points=keys.filter(k=>terms.includes(k)).length*3
    if(includes(q,name))points+=25
    if(/\b(revenue|sales|revenues|margin)\b/.test(q)&&/^(total (net |operating )?(sales|revenues?)|revenues?)$/.test(name))points+=12
@@ -44,7 +44,7 @@ function calculate(plan,rows,years,q,pct){
  if(op==='RATIO'&&(i===j||y!==z))return null
  if(op!=='SUB'&&years.length>1)return null
  const list=op==='GET'?[[i,y]]:[[i,y],[j,z]]
- if(list.some(([k,t])=>!rows[k]||!(t in rows[k].values)||!clean(rows[k].item).some(w=>clean(q+' '+(pct?'income sales revenue revenues':'')).includes(w))&&!/^(total )?(net )?sales$/.test(words(rows[k].item))))return null
+ if(list.some(([k,t])=>!rows[k]||!(t in rows[k].values)||!terms7(rows[k].item).some(w=>terms7(q+' '+(pct?'income sales revenue revenues':'')).includes(w))&&!/^(total )?(net )?sales$/.test(words(rows[k].item))))return null
  const cells=list.map(([k,t])=>({...rows[k],year:t,value:rows[k].values[t]}))
  const scale=q.match(/\b(million|billion|thousand)s?\b/)?.[1]
  if(cells.some(c=>(c.unit==='share')!==(cells[0].unit==='share'))||(scale&&cells[0].unit==='share'))return null
@@ -88,25 +88,65 @@ async function modelPlan(q,rows,years,pct){
  const [op,i,y,j,z]=raw.trim().split(/\s+/)
  return ['GET','SUB','RATIO'].includes(op)?[op,Number(i)-1,y,Number(j)-1,z]:null
 }
+const stop7=new Set(('a an the of by as to for in on from at netted was is were are do did how much many what which and between its it s inc company corporation fiscal during year end ended ending december dec 31 march june september report reported record recorded earn earned spend spent pay paid generate generated provide provided have hold held show give me tell balance amount dollar dollars usd thousand thousands million millions billion billions value carrying consolidated before after than higher lower change difference increase rise decrease grew growth fell minus signed previous prior percentage percent ratio represent represents came went toward').split(' '))
+function terms7(text){
+ return words(text).replace(/\br d\b/g,'research development').replace(/\beps\b/g,'earnings per share')
+ .replace(/\b(sales|revenues)\b/g,'revenue').replace(/\bexpenses\b/g,'expense').replace(/\bprofit\b/g,'income')
+ .split(' ').filter(x=>x&&!stop7.has(x)&&!/^\d+$/.test(x))
+}
+function match7(q,rows,ticker,years,pct){
+ const company=new Set(terms7(issuer.selectedOptions[0].textContent+' '+ticker))
+ const request=terms7(q).filter(x=>!company.has(x))
+ if(!request.length)return null
+ const change=/\b(change|difference|increase|rise|decrease|grew|growth|fell|minus|higher|lower)\b/.test(q)
+ const names=rows.map(r=>terms7(r.item))
+ const choices=names.map((keys,k)=>{
+  const shares=rows[k].unit==='share'
+  if(shares!==/per share|\beps\b/.test(q))return null
+  const need=request.filter(x=>!['total','net','earnings','per','share'].includes(x))
+  if(!need.length||!need.every(x=>keys.includes(x)))return null
+  if(request.includes('net')&&!keys.includes('net')&&!request.includes('revenue'))return null
+  const missing=keys.filter(x=>!request.includes(x)&&!['net','total'].includes(x))
+  if(missing.length&&!includes(q,words(rows[k].item))&&
+     !(need.length===1&&need[0]==='revenue'&&/^total (operating |net )?revenues?$/.test(words(rows[k].item))))return null
+  return {k,score:keys.filter(x=>request.includes(x)).length*5-missing.length+(rows[k].statement==='income'?1:0)}
+ }).filter(Boolean).sort((a,b)=>b.score-a.score)
+ if(pct){
+  if(years.length!==1||change)return null
+  if(q.includes('margin')||q.includes('came from'))return direct(q,rows,years,true)
+  const parts=q.match(/(?:percentage|percent) of (.+?) (?:was|were|did|came|went|consisted) (.+)/)
+  if(!parts)return null
+  const pick=t=>match7(t,rows,ticker,years,false)?.[1]
+  const j=pick(parts[1]),i=pick(parts[2])
+  return i!=null&&j!=null&&i!==j?['RATIO',i,years[0],j,years[0]]:null
+ }
+ if(!choices.length)return null
+ const i=choices[0].k
+ if(change&&years.length===2)return ['SUB',i,years[0],i,years[1]]
+ return !change&&years.length===1?['GET',i,years[0]]:null
+}
 async function browserAsk(ticker,question){
- const t=performance.now(),q=words(question),rows=rank(q,tableData[ticker])
+ const t=performance.now(),q=words(question).replace(/\br d\b/g,'research and development').replace(/\boperating profit\b/g,'operating income')
+ const search=q.replace(/\b(spend|spent)\b/g,'expense').replace(/\beps\b/g,'earnings per share')
+ const rows=rank(search,tableData[ticker])
  const years=[...new Set(q.match(/\b(?:19|20)\d{2}\b/g)||['2024'])].sort().reverse()
- const pct=/margin|percent|ratio/.test(q)||question.includes('%')
+ if(years.length===1&&/\b(previous|prior)\b/.test(q))years.push(String(Number(years[0])-1))
+ const pct=/margin|percent|\bratio\b/.test(q)||question.includes('%')
  let result=null,status='insufficient'
- const allowed=new Set(clean(issuer.selectedOptions[0].textContent+' '+ticker+' show tell me give please report reported amount value company its consolidated fiscal during million millions billion billions thousand thousands change difference increase rise decrease grew growth fell minus percentage percent ratio margin came revenue revenues sales '+rows.map(r=>r.item).join(' ')))
- const supported=clean(q).every(t=>years.includes(t)||allowed.has(t))
- if(supported&&rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
+ const vocab=new Set(terms7(issuer.selectedOptions[0].textContent+' '+ticker+' margin revenue net total '+rows.map(r=>r.item).join(' ')))
+ const supported=terms7(q).every(x=>vocab.has(x))
+ const excluded=/\b(segment|forecast|quarter|projected|route|region|alone|standalone|only|specifically|growth rate|per cent change|percent change|gross margin)\b/.test(q)
+ if(supported&&rows.length&&years.length<=2&&!excluded){
   try{
-   const exact=direct(q,rows,years,pct)
-   let plan=llama?await modelPlan(q,rows,years,pct):exact
-   if(llama&&exact){
-    if(!plan&&exact[0]==='GET'&&includes(q,words(rows[exact[1]].item))){
-     plan=exact
-     state.textContent='Qwen abstained. Showing an exact statement lookup.'
-    }else if(plan&&exact.some((v,i)=>v!==plan[i]))plan=null
+   let plan=match7(q,rows,ticker,years,pct)
+   let method='Statement lookup'
+   if(!plan&&llama&&!years.some(y=>!rows.some(r=>y in r.values))){
+    plan=await modelPlan(q,rows,years,pct)
+    method='Qwen row selection'
    }
-   result=calculate(plan,rows,years,q,pct)
+   result=calculate(plan,rows,years,search,pct)
    if(result)status='answered'
+   state.textContent=method+' · Check the selected period and row.'
   }catch(e){status=e.message==='timeout'?'timeout':'failed';const old=llama;llama=null;ai.disabled=false;ai.textContent='Enable Qwen · ~1.1 GB';old?.exit().catch(()=>{});state.textContent='Model unavailable. Local search is ready.'}
  }
  const ms=Math.round(performance.now()-t)
