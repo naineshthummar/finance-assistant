@@ -15,23 +15,29 @@ def prompt(q,rows):
     return '\n'.join(label(r)+' '+r['text'] for r in rows)+'\nQuestion: '+q
 
 def checked(raw,rows):
-    if raw.strip()=='INSUFFICIENT':return 'INSUFFICIENT'
+    if raw.strip()=='INSUFFICIENT':
+        return 'INSUFFICIENT'
     refs=re.findall(r'\[[^\]]+\]',raw)
     sources={label(r) for r in rows}
-    if not refs or not set(refs)<=sources:return 'INSUFFICIENT'
+    if not refs or not set(refs)<=sources:
+        return 'INSUFFICIENT'
     body=re.sub(r'\[[^\]]+\]','',raw).strip()
-    if not body:return 'INSUFFICIENT'
+    if not body:
+        return 'INSUFFICIENT'
     evidence=' '.join(r['text'] for r in rows if label(r) in refs)
     numbers={D(n) for n in re.findall(r'(?<![\w.])-?\d+(?:\.\d+)?',evidence.replace(',',''))}
     tool=re.fullmatch(r'(RATIO|SUB)\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)',body)
     if tool:
         op,a,b=tool.groups()
         a,b=D(a),D(b)
-        if a not in numbers or b not in numbers:return 'INSUFFICIENT'
+        if a not in numbers or b not in numbers:
+            return 'INSUFFICIENT'
         if op=='RATIO':
-            if b<=0:return 'INSUFFICIENT'
+            if b<=0:
+                return 'INSUFFICIENT'
             body=f"{Record('', '', b,a,1).margin():.2f}%"
-        else:body=str(a-b)
+        else:
+            body=str(a-b)
     elif re.search(r'RATIO|SUB',body) or any(D(n) not in numbers for n in re.findall(r'-?\d+(?:\.\d+)?',body.replace(',',''))):
         return 'INSUFFICIENT'
     return body+' '+' '.join(refs)

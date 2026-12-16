@@ -25,4 +25,5 @@ def build():
     (dest/'records.json').write_text(json.dumps(records))
     print(len(records),'indexed')
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

@@ -2,7 +2,10 @@
 if 'data' not in globals():
     from dataset import SYSTEM,build,read_data
     data=build(read_data())
-import torch, json, shutil, random, math
+import torch
+import json
+import shutil
+import random
 from pathlib import Path
 from transformers import AutoTokenizer,AutoModelForCausalLM,BitsAndBytesConfig
 from peft import get_peft_model,LoraConfig,prepare_model_for_kbit_training
@@ -36,10 +39,11 @@ if __name__=='__main__':
         x=pad(ids,tokenizer.pad_token_id)
         y=pad(labels,-100)
         # Only compute vocabulary logits for positions predicting the answer.
-        cut=min(next(k for k,z in enumerate(l) if z!=-100) for l in labels)-1
+        cut=min(next(k for k,z in enumerate(label_row) if z!=-100) for label_row in labels)-1
         logits=model(input_ids=x,attention_mask=x.ne(tokenizer.pad_token_id),use_cache=False,logits_to_keep=x.shape[1]-cut).logits
         loss=torch.nn.functional.cross_entropy(logits[:,:-1].float().reshape(-1,logits.size(-1)),y[:,cut+1:].reshape(-1))
-        if not torch.isfinite(loss):raise RuntimeError('Nonfinite loss')
+        if not torch.isfinite(loss):
+            raise RuntimeError('Nonfinite loss')
         (loss/2).backward()
         del logits
         if i%2==0:
@@ -52,5 +56,6 @@ if __name__=='__main__':
             model.save_pretrained('v3-adapter',safe_serialization=True)
             Path('v3-adapter/progress.json').write_text(json.dumps({'examples':i*8,'base':base}))
             shutil.make_archive('finance-v3','zip','v3-adapter')
-            if 'backup' in globals():backup('finance-v3.zip')
+            if 'backup' in globals():
+                globals()["backup"]('finance-v3.zip')
     print('Training complete')

@@ -1,5 +1,7 @@
 """Rebuild annual USD financials from a public SEC financial statement snapshot."""
-import csv, json, urllib.request
+import csv
+import json
+import urllib.request
 from pathlib import Path
 import duckdb
 
@@ -28,9 +30,11 @@ def build():
     by_id={}
     for (cik,end,acc),rec in records.items():
         rev=next((k for k in ('RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet') if k in rec),None)
-        if not rev or len(rec[rev])!=1 or len(rec.get('NetIncomeLoss',[]))!=1:continue
+        if not rev or len(rec[rev])!=1 or len(rec.get('NetIncomeLoss',[]))!=1:
+            continue
         r=next(iter(rec[rev]))
-        if r<=0:continue
+        if r<=0:
+            continue
         by_id.setdefault(cik,{}).setdefault(end,dict(end=end,r=[r,acc,rev],n=[next(iter(rec['NetIncomeLoss'])),acc,'NetIncomeLoss']))
     output=[]
     for c in issuers:
@@ -38,9 +42,12 @@ def build():
         if cik in by_id:
             output.append(dict(cik=cik,ticker=c["Ticker"],name=c["Name"],years=sorted(by_id[cik].values(),key=lambda x:x["end"])[-5:]))
     print(len(output),"ticker records",flush=True)
-    if len(output)<500:raise RuntimeError("Insufficient matched companies")
+    if len(output)<500:
+        raise RuntimeError("Insufficient matched companies")
     for item in output:
-        if item['ticker'] in ('AAPL','NVDA','TSLA','MSFT'):print(item)
+        if item['ticker'] in ('AAPL','NVDA','TSLA','MSFT'):
+            print(item)
     Path("companies.json").write_text(json.dumps(output,separators=(',',':'),allow_nan=False))
 
-if __name__=="__main__":build()
+if __name__=="__main__":
+    build()

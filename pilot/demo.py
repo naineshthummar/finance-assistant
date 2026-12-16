@@ -1,5 +1,6 @@
 """Publish short snippets, scores, model answers and source links."""
-import json,re
+import json
+import re
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from .verify import cases
@@ -21,7 +22,8 @@ def build():
     for mode,name in [('bm25','BM25'),('hybrid','Hybrid'),('rerank','Hybrid + statement hints + reranker')]:
         ranks=[]
         for r in data:
-            if r['pages']=='0':continue
+            if r['pages']=='0':
+                continue
             pages=r['pages'].split(',')
             ranks.append(next((i for i,x in enumerate(r[mode],1) if str(x['page']) in pages),0))
         scores[name]=dict(hits=sum(map(bool,ranks)),mrr=sum(1/x for x in ranks if x)/len(ranks))
@@ -57,4 +59,5 @@ def build():
     Path('pilot/demo.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')))
     print(scores,payload['answers'])
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    build()

@@ -49,7 +49,8 @@ def replay(filename="plans.json"):
     hold = questions()
     keys = list(csv.DictReader((P / "holdout-key.psv").read_text().splitlines(), delimiter="|"))
     raw = json.loads((OUT / "answers.json").read_text()) + json.loads((P / "holdout-predictions.json").read_text())["v4"]
-    contexts = json.load(gzip.open(OUT / "contexts.json.gz")) + [x["evidence"] for x in inputs()]
+    with gzip.open(OUT / "contexts.json.gz") as stream:
+        contexts = json.load(stream) + [x["evidence"] for x in inputs()]
     plans = json.loads((ROOT / filename).read_text())
     results = []
     for i, ((q, rows), plan, draft, ctx, r) in enumerate(zip(tasks(), plans, raw, contexts, new + hold, strict=True)):
@@ -58,7 +59,7 @@ def replay(filename="plans.json"):
         fallback = answer == "INSUFFICIENT"
         if fallback:
             answer = base
-        def grade(text):
+        def grade(text, i=i, r=r):
             if i < len(new):
                 ok, match = score(r, text)
                 return ok, bool(ok and match)

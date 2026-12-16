@@ -1,4 +1,9 @@
-import os, re, io, math
+from typing import Literal
+from financial import calculate, compare_margins, retrieve_records, table_prompt
+import os
+import re
+import io
+import math
 from collections import Counter
 from functools import lru_cache
 from threading import Lock
@@ -17,12 +22,15 @@ async def pdf(request: Request):
     data=bytearray()
     async for b in request.stream():
         data.extend(b)
-        if len(data)>8_000_000: raise HTTPException(413,"Limit each PDF to 8 MB.")
+        if len(data)>8_000_000:
+            raise HTTPException(413,"Limit each PDF to 8 MB.")
     try:
         reader=PdfReader(io.BytesIO(data))
-        if reader.is_encrypted or len(reader.pages)>200: raise ValueError()
+        if reader.is_encrypted or len(reader.pages)>200:
+            raise ValueError()
         pages=[p.extract_text() or "" for p in reader.pages]
-        if not any(p.strip() for p in pages) or sum(map(len,pages))>600000: raise ValueError()
+        if not any(p.strip() for p in pages) or sum(map(len,pages))>600000:
+            raise ValueError()
         return dict(pages=pages)
     except Exception:
         raise HTTPException(422,"Use an unlocked, text-based PDF up to 200 pages and 600,000 characters.")
@@ -137,7 +145,8 @@ class Question(BaseModel):
     pages:list[str]=Field(max_length=200)
 @app.post("/ask")
 def ask(body:Question):
-    if sum(map(len,body.pages))>600000: raise HTTPException(413)
+    if sum(map(len,body.pages))>600000:
+        raise HTTPException(413)
     hybrid = os.getenv("SEMANTIC") == "1"
     try:
         rows = retrieve(body.q, body.pages, hybrid)
@@ -160,8 +169,8 @@ def select_evidence(q, rows):
     return rows[int(answer)-1:int(answer)] if answer in ("1","2","3","4") else []
 
 
-from typing import Literal
-from financial import calculate, compare_margins, retrieve_records, table_prompt
+
+
 
 
 class AnnualQuestion(BaseModel):

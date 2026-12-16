@@ -20,7 +20,8 @@ def excerpt(row):
 
 def build(validation=False):
     rng = random.Random(913 if validation else 407)
-    pool = json.load(gzip.open(ROOT / "financial-rows.json.gz"))
+    with gzip.open(ROOT / "financial-rows.json.gz") as stream:
+        pool = json.load(stream)
     if set(pool) != set(NAMES):
         raise ValueError("Unexpected issuer")
     samples = []

@@ -1,5 +1,6 @@
 """Replay the same held-out passages for both generators on one CUDA GPU."""
-import json,shutil
+import json
+import shutil
 from pathlib import Path
 import torch
 from peft import PeftModel

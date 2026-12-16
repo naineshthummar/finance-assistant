@@ -1,4 +1,13 @@
-import re
+"""Notebook continuation. Run after the archived training cell."""
+import json
+from pathlib import Path
+
+import torch
+
+model = globals()["model"]
+tokenizer = globals()["tokenizer"]
+prompt_ids = globals()["prompt_ids"]
+data = globals()["data"]
 @torch.inference_mode()
 def measure(rows,label):
     model.eval()
@@ -13,7 +22,8 @@ def measure(rows,label):
     exact=sum(x['answer']==x['prediction'] for x in answers)
     print(label,exact,'exact answers of',len(rows))
     Path(label+'.json').write_text(json.dumps(answers,indent=2))
-    if 'backup' in globals():backup(label+'.json')
+    if 'backup' in globals():
+        globals()["backup"](label+'.json')
 with model.disable_adapter():
     measure(data['test'],'v3-base')
 measure(data['validation'],'v3-validation')

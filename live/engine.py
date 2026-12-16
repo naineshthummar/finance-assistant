@@ -7,7 +7,8 @@ import re
 from pathlib import Path
 from rag.tables import candidates, execute, tokens
 
-TABLES = json.load(gzip.open("pilot/table-results/rows.json.gz"))
+with gzip.open("pilot/table-results/rows.json.gz") as stream:
+    TABLES = json.load(stream)
 URLS = {k: v for path in ["rag/sources.json", "rag/newco.json"]
         for k, v in json.loads(Path(path).read_text()).items()}
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"

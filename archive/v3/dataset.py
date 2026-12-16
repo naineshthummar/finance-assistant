@@ -1,6 +1,7 @@
 """Generate filing-grounded tasks. Values in the snapshot are USD millions."""
 from collections import Counter
-import json, random
+import json
+import random
 from decimal import Decimal as D
 from pathlib import Path
 from urllib.request import urlopen
@@ -62,8 +63,10 @@ def example(kind,c,other,i,rng):
     elif kind=='risk':
         q='Check for a revenue decline or a net loss in the later year.'
         flags=[]
-        if r<old: flags.append('revenue declined')
-        if n<0: flags.append('net loss')
+        if r<old:
+            flags.append('revenue declined')
+        if n<0:
+            flags.append('net loss')
         ans=(' and '.join(flags).capitalize() if flags else 'Neither flag is present')+f' {both}.'
     elif kind=='compare':
         q=f'Compare {first[1]} and {who} net margins for the periods shown.'
@@ -87,14 +90,19 @@ def build(records):
     rng.shuffle(pool)
     result={}
     for split,companies,div in [('train',pool[400:],1),('validation',pool[:200],20),('test',pool[200:400],20)]:
-        rows=[]; seen=set()
+        rows=[]
+        seen=set()
         for kind,count in COUNTS.items():
             i=0
             for _ in range(count*10):
-                if i==count//div:break
+                if i==count//div:
+                    break
                 row=example(kind,*rng.sample(companies,2),i,rng)
-                if row['user'] in seen:continue
-                seen.add(row['user']);rows.append(row);i+=1
+                if row['user'] in seen:
+                    continue
+                seen.add(row['user'])
+                rows.append(row)
+                i+=1
             assert i==count//div
         rng.shuffle(rows)
         result[split]=rows

@@ -1,5 +1,8 @@
 """One supervised QLoRA pass on cited filing questions. Run python -m train.fit."""
-import json, random,csv,shutil
+import json
+import random
+import csv
+import shutil
 from pathlib import Path
 import matplotlib.pyplot as plt
 import torch
@@ -8,7 +11,8 @@ from transformers import AutoModelForCausalLM,AutoTokenizer,BitsAndBytesConfig
 from rag.generate import SYSTEM
 
 def train(config="train/config.json"):
-    if not torch.cuda.is_available():raise RuntimeError('A CUDA runtime is required')
+    if not torch.cuda.is_available():
+        raise RuntimeError('A CUDA runtime is required')
     c=json.loads(Path(config).read_text())
     torch.manual_seed(c['seed'])
     tok=AutoTokenizer.from_pretrained(c['base'])
@@ -39,11 +43,12 @@ def train(config="train/config.json"):
             return torch.nn.utils.rnn.pad_sequence([torch.tensor(v) for v in values],batch_first=True,padding_value=fill).cuda()
         x=pad(ids,tok.pad_token_id)
         y=pad(labels,-100)
-        start=min(next(j for j,z in enumerate(l) if z!=-100) for l in labels)-1
+        start=min(next(j for j,z in enumerate(label_row) if z!=-100) for label_row in labels)-1
         logits=model(input_ids=x,attention_mask=x.ne(tok.pad_token_id),use_cache=False,logits_to_keep=x.shape[1]-start).logits
         loss=torch.nn.functional.cross_entropy(logits[:,:-1].float().reshape(-1,logits.size(-1)),y[:,start+1:].reshape(-1))
-        if not torch.isfinite(loss):raise RuntimeError('Nonfinite loss')
-        return loss,sum(sum(z!=-100 for z in l) for l in labels)
+        if not torch.isfinite(loss):
+            raise RuntimeError('Nonfinite loss')
+        return loss,sum(sum(z!=-100 for z in label_row) for label_row in labels)
     dest=Path(c.get('output','v4-adapter'))
     dest.mkdir(exist_ok=True)
     records=[]
@@ -61,7 +66,8 @@ def train(config="train/config.json"):
         opt.step()
         opt.zero_grad(set_to_none=True)
         seen+=len(batch)
-        if i==1 or i%20==0:print('step',i,'examples',seen,'loss',round(total/weight,4),flush=True)
+        if i==1 or i%20==0:
+            print('step',i,'examples',seen,'loss',round(total/weight,4),flush=True)
         if i%c['validate_every']==0 or i==len(data):
             model.eval()
             with torch.no_grad():

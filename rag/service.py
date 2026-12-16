@@ -49,7 +49,8 @@ async def ask(body:Query):
         raise HTTPException(503,'Configure V4_ADAPTER for LoRA requests.')
     health()
     rows=search().retrieve(body.question,body.ticker,2024)
-    if not rows:return {'answer':'INSUFFICIENT','rows':[]}
+    if not rows:
+        return {'answer':'INSUFFICIENT','rows':[]}
     model,tok=model_pair()
     ids=tok.apply_chat_template(messages(body.question,rows),add_generation_prompt=True,
         return_tensors='pt',return_dict=False)

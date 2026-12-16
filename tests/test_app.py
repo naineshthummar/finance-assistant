@@ -1,7 +1,9 @@
-import unittest,io
+from unittest.mock import patch
+from app import app, retrieve
+import unittest
+import io
 from fastapi.testclient import TestClient
 from reportlab.pdfgen.canvas import Canvas
-from app import app
 client=TestClient(app)
 def fixture():
     b=io.BytesIO()
@@ -24,8 +26,8 @@ class Search(unittest.TestCase):
     def test_limit(self):
         self.assertEqual(client.post('/pdf',content=b'x'*8000001).status_code,413)
 
-from unittest.mock import patch
-from app import retrieve
+
+
 
 class Ranking(unittest.TestCase):
     def test_year(self):

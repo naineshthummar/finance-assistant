@@ -1,4 +1,6 @@
-import csv,hashlib,json
+import csv
+import hashlib
+import json
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
@@ -6,7 +8,8 @@ from pathlib import Path
 def cases():
     source=Path('pilot/questions.psv')
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest!=Path('pilot/frozen.sha256').read_text().strip():raise ValueError('Question set changed')
+    if digest!=Path('pilot/frozen.sha256').read_text().strip():
+        raise ValueError('Question set changed')
     return list(csv.DictReader(source.read_text().splitlines(),delimiter='|'))
 
 def verify():
@@ -22,11 +25,15 @@ def verify():
         for p in r['pages'].split(','):
             text=' '.join(doc['pages'][int(p)-1].lower().split())
             assert all(t.lower() in text for t in tokens), (r['question'],p)
-        if r['kind']=='text':continue
+        if r['kind']=='text':
+            continue
         values=[Decimal(v.replace(',','')) for v in tokens]
         answer=values[0]
-        if r['kind']=='calculation':answer=round(answer*100/values[1],2)
-        if r['kind']=='comparison':answer-=values[1]
+        if r['kind']=='calculation':
+            answer=round(answer*100/values[1],2)
+        if r['kind']=='comparison':
+            answer-=values[1]
         assert answer==Decimal(r['answer']),r['question']
     print('50 cases checked',Counter(r['kind'] for r in rows))
-if __name__=='__main__':verify()
+if __name__=='__main__':
+    verify()

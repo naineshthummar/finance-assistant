@@ -1,14 +1,17 @@
 """Generate a fixed, paired report from saved retrieval results."""
-import argparse,json,re
+import argparse
+import json
+import re
 from pathlib import Path
 from decimal import Decimal
-from rag.generate import messages,checked,label
+from rag.generate import messages
 from .verify import cases
 from .metrics import audit
 
 
 def reference(case,doc):
-    if case['kind']=='abstain':return case['rerank'][:2]
+    if case['kind']=='abstain':
+        return case['rerank'][:2]
     page=int(case['pages'].split(',')[0])
     text=' '.join(doc['pages'][page-1].split())
     indexes=[text.lower().index(v.lower()) for v in case['evidence'].split(';')]
@@ -22,8 +25,10 @@ def reference(case,doc):
 
 def score(row,answer):
     abstain=answer.strip()=='INSUFFICIENT'
-    if row['kind']=='abstain':return abstain,None
-    if abstain:return False,False
+    if row['kind']=='abstain':
+        return abstain,None
+    if abstain:
+        return False,False
     cited=re.findall(r'\['+re.escape(row['ticker'])+r' FY2024, p\.(\d+)\]',answer)
     valid=bool(cited) and set(cited)<=set(row['pages'].split(','))
     body=re.sub(r'\[[^\]]+\]','',answer).strip().lower()

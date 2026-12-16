@@ -15,7 +15,8 @@ def run():
     base = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float16, device_map={"": 0})
     model = PeftModel.from_pretrained(base, "v5-adapter").eval()
     tok = AutoTokenizer.from_pretrained(BASE, padding_side="left")
-    evidence = json.load(gzip.open(OUT / "contexts.json.gz"))
+    with gzip.open(OUT / "contexts.json.gz") as stream:
+        evidence = json.load(stream)
     pairs = [(r["question"], ctx) for r, ctx in zip(cases(), evidence, strict=True)]
     pairs.extend((r["question"], r["evidence"]) for r in inputs())
     output = []
@@ -31,7 +32,8 @@ def run():
 
 
 def report(output):
-    evidence = json.load(gzip.open(OUT / "contexts.json.gz"))
+    with gzip.open(OUT / "contexts.json.gz") as stream:
+        evidence = json.load(stream)
     results = [audit(r, answer, ctx) for r, answer, ctx in zip(cases(), output[:60], evidence, strict=True)]
     print("New companies raw, checked, matching page", sum(r["content_correct"] for r in results),
           sum(r["correct"] for r in results), sum(bool(r["correct"] and r["page_hit"]) for r in results))

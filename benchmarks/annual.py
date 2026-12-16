@@ -1,6 +1,8 @@
 """Audit structured routing separately from saved v3 model predictions."""
 from collections import Counter
-import json, re, sys
+import json
+import re
+import sys
 from decimal import Decimal
 from pathlib import Path
 from financial import route

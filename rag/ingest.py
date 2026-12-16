@@ -1,5 +1,8 @@
 """Extract page-preserving sections and overlapping line groups from annual reports."""
-import hashlib,json,re,time
+import hashlib
+import json
+import re
+import time
 from pathlib import Path
 import fitz
 
@@ -17,16 +20,19 @@ def read(code,year=2024):
         import requests
         res=requests.get(url,timeout=50)
         res.raise_for_status()
-        if not res.content.startswith(b'%PDF'):raise ValueError('Not a PDF')
+        if not res.content.startswith(b'%PDF'):
+            raise ValueError('Not a PDF')
         path.write_bytes(res.content)
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest!=json.loads(Path('pilot/sources.sha256.json').read_text())[ticker]:raise ValueError('Source PDF changed')
+    if digest!=json.loads(Path('pilot/sources.sha256.json').read_text())[ticker]:
+        raise ValueError('Source PDF changed')
     with fitz.open(path) as doc:
         pages=[p.get_text(sort=True).strip() for p in doc]
         if ticker=='WMT' and '648,125' not in pages[55]:
             import subprocess
             for i,page in enumerate(doc):
-                if i<4 or i>94:continue
+                if i<4 or i>94:
+                    continue
                 pix=page.get_pixmap(dpi=190,colorspace=fitz.csGRAY)
                 pages[i]=subprocess.run(['tesseract','stdin','stdout','--psm','6'],
                     input=pix.tobytes('png'),stdout=subprocess.PIPE,check=True).stdout.decode()
@@ -42,7 +48,7 @@ def chunks(doc):
         header=[]
         table=False
 
-        def emit():
+        def emit(page, section, header, block):
             return dict(ticker=doc['ticker'],year=doc['year'],page=page,section=section,
                         text='\n'.join(header+block),url=doc['url']+f'#page={page}')
 
@@ -51,8 +57,10 @@ def chunks(doc):
             heading=statement or re.match(r'(?i)^item\s+\d+[a-z]?\s*[.:]',line)
             years=len(re.findall(r'\b20\d\d\b',line))>=2 and len(line)<100
             if heading or (years and len(block)>5):
-                if block:yield emit()
-                if heading:section=line[:110]
+                if block:
+                    yield emit(page, section, header, block)
+                if heading:
+                    section=line[:110]
                 header=[]
                 block=[]
                 table=bool(statement or years)
@@ -62,10 +70,11 @@ def chunks(doc):
                 block=[]
                 continue
             if block and sum(map(len,block))+len(line)>950:
-                yield emit()
+                yield emit(page, section, header, block)
                 block=block[-1:] if table else block[-2:]
             block.append(line)
-        if block:yield emit()
+        if block:
+            yield emit(page, section, header, block)
 
 if __name__=='__main__':
     import sys
@@ -73,4 +82,5 @@ if __name__=='__main__':
         try:
             doc=read(code)
             Path('corpus',doc['ticker']+'.json').write_text(json.dumps(doc))
-        except Exception as e:print('FAILED',code,str(e)[:160],flush=True)
+        except Exception as e:
+            print('FAILED',code,str(e)[:160],flush=True)
