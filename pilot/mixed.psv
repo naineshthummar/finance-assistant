@@ -1,0 +1,21 @@
+ticker|kind|question|answer|pages|evidence
+PFE|lookup|What were Pfizer's short-term investments at year end 2024 in USD millions?|19434|59|19,434
+PFE|lookup|Approximately how many people did Pfizer employ worldwide at the end of 2024?|81000|20|81,000
+PFE|text|Which state is Pfizer incorporated in?|Delaware|1|Delaware
+PFE|abstain|How much of Pfizer's 2024 inventory was held at a single pharmacy in downtown Boston in USD millions?|INSUFFICIENT|0|
+DAL|lookup|What did Delta report as short-term investments in 2023 in USD millions?|1127|58|1,127
+DAL|lookup|How many full-time employee equivalents did Delta report at the end of 2024?|103000|12|103,000
+DAL|text|Which exchange lists Delta's common stock?|New York Stock Exchange|1|New York Stock Exchange
+DAL|abstain|What were Delta's actual accounts payable on December 31, 2030 in USD millions?|INSUFFICIENT|0|
+NFLX|lookup|How much were Netflix's total current assets at the end of 2023 in USD thousands?|9918133|43|9,918,133
+NFLX|lookup|Approximately how many full-time employees did Netflix have at year end 2024?|14000|5|14,000
+NFLX|text|Where is Netflix common stock listed according to the cover of the filing?|NASDAQ Global Select Market|1|NASDAQ Global Select Market
+NFLX|abstain|What was Netflix's net income from subscribers in Berlin alone in 2024 in USD thousands?|INSUFFICIENT|0|
+PLD|lookup|What were Prologis Inc.'s net investments in real estate properties in 2024 in USD thousands?|78488017|56|78,488,017
+PLD|lookup|Approximately how many community service hours had Prologis contributed towards its goal by December 31, 2024?|74300|13|74,300
+PLD|text|What state is Prologis Inc. incorporated in, excluding the operating partnership?|Maryland|1|Maryland
+PLD|abstain|How much actual rental revenue did Prologis Inc. report for FY2030 in USD thousands?|INSUFFICIENT|0|
+PGR|lookup|What were Progressive's total equity securities at the end of 2024 in USD millions?|4303|82|4,303
+PGR|lookup|About how many employees did Progressive have at year-end 2024?|66300|14|66,300
+PGR|text|In which state was Progressive incorporated?|Ohio|1|Ohio
+PGR|abstain|How much of Progressive's 2024 investment income came only from Ohio-based homeowners policyholders?|INSUFFICIENT|0|

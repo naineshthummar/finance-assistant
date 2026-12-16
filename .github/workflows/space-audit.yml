@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        split: [newco, holdout]
+        split: [mixed]
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:

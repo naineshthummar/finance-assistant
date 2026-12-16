@@ -24,7 +24,7 @@ def report(split: str, mode: str) -> tuple[int, int, int]:
         ticker, answer = answers[0].split(" · ")
         assert ticker == case["ticker"]
         refs = {re.findall(r"[0-9]+", link)[0] for link in links}
-        ok = score(case, answer)[0] if split == "newco" else correct(answer, keys[i])
+        ok = score(case, answer)[0] if split != "holdout" else correct(answer, keys[i])
         accepted += int(ok)
         cited += int(ok and bool(refs) and refs <= set(case["pages"].split(",")))
     return accepted, cited, refused
