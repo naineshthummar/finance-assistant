@@ -1,0 +1,26 @@
+ticker|kind|question|answer|pages|evidence
+DAL|lookup|What did Delta report for prepaid expenses and other at year-end 2024 in USD millions?|2123|58|2,123
+DAL|lookup|At year-end 2023 what were Delta's net identifiable intangibles in USD millions?|5983|58|5,983
+DAL|lookup|How much depreciation and amortization did Delta report for 2024 in USD millions?|2513|59|2,513
+DAL|comparison|What was the change in Delta's accounts payable in USD millions, 2024 minus 2023?|204|58|4,650;4,446
+DAL|calculation|What percentage of Delta's accounts payable was covered by cash and cash equivalents at year-end 2024?|66.00|58|3,069;4,650
+NFLX|lookup|How much did Netflix spend on general and administrative expenses in 2024 in USD thousands?|1702039|40|1,702,039
+NFLX|lookup|What was Netflix's 2023 income before income taxes in USD thousands?|6205405|40|6,205,405
+NFLX|lookup|How much did Netflix pay in income taxes in 2024 in USD thousands?|1641530|42|1,641,530
+NFLX|comparison|By how many USD thousands did Netflix's amortization of content assets rise from 2023 to 2024?|1104080|42|15,301,517;14,197,437
+NFLX|comparison|How much did Netflix's other current assets change in USD thousands, 2024 minus 2023?|736393|43|3,516,640;2,780,247
+PFE|lookup|What were Pfizer's 2023 product revenues in USD millions?|50914|57|50,914
+PFE|lookup|What was the net trade accounts receivable balance for Pfizer at the end of 2024 in USD millions?|11463|59|11,463
+PFE|lookup|How much long-term debt did Pfizer report at year-end 2023 in USD millions?|61538|59|61,538
+PFE|comparison|How much higher was Pfizer's accrued compensation and related items balance in 2024 than 2023 in USD millions?|1062|59|3,838;2,776
+PFE|calculation|What percentage of Pfizer's total current assets consisted of net trade accounts receivable at year-end 2024?|22.76|59|11,463;50,358
+PGR|lookup|What were Progressive's investment expenses in 2023 in USD millions?|26|81|26
+PGR|lookup|What was the 2024 closing balance of reinsurance recoverables at Progressive in USD millions?|4765|82|4,765
+PGR|lookup|How much did Progressive report as other assets at year-end 2023 in USD millions?|1348|82|1,348
+PGR|comparison|What was the increase in Progressive's total expenses from 2023 to 2024 in USD millions?|7454|81|64,659;57,205
+PGR|comparison|How much did Progressive's paid-in capital change in USD millions, 2024 minus 2023?|132|82|2,145;2,013
+PLD|lookup|What was the value of Prologis Inc.'s assets held for sale or contribution at year-end 2024 in USD thousands?|248511|56|248,511
+PLD|lookup|How much total stockholders' equity did Prologis Inc. report at the end of 2023 in USD thousands?|53181724|56|53,181,724
+PLD|lookup|What were Prologis Inc.'s earnings before income taxes for 2024 in USD thousands?|4114878|57|4,114,878
+PLD|comparison|On the cash flow statement, by how many USD thousands did Prologis Inc.'s consolidated net earnings rise from 2023 to 2024?|694790|60|3,947,935;3,253,145
+PLD|calculation|Express Prologis Inc.'s total liabilities as a percentage of Prologis Inc. stockholders' equity at the end of 2024.|68.05|56|36,712,139;53,951,138
