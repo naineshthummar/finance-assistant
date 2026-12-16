@@ -1,0 +1,8 @@
+*
+!live/
+!rag/
+!financial.py
+!static/index.html
+!companies.json
+!pilot/table-results/rows.json.gz
+!pilot/demo.json

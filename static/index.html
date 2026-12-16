@@ -490,7 +490,7 @@ if(typeof window!=='undefined'){
  }
  symbol.onchange=populate4;pick.onchange=show4
  const local=['localhost','127.0.0.1'].includes(location.hostname)&&location.protocol.startsWith('http')
- if(local)fetch('/health').then(r=>r.json()).then(x=>{if(x.ready){$('live4').hidden=false;$('which4').options[1].disabled=!x.adapter_configured}}).catch(()=>{})
+ if(local&&!document.getElementById("desk"))fetch('/health').then(r=>r.json()).then(x=>{if(x.ready){$('live4').hidden=false;$('which4').options[1].disabled=!x.adapter_configured}}).catch(()=>{})
  $('run4').onclick=async()=>{
   const question=$('custom4').value.trim(),ticker=symbol.value
   if(!question)return

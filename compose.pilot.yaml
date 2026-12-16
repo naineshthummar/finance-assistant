@@ -10,6 +10,13 @@ services:
       - pilot-cache:/home/researcher/.cache
     environment:
       V4_ADAPTER: ${V4_ADAPTER:-}
+  live:
+    build:
+      context: .
+      dockerfile: live/Dockerfile
+    profiles: ["live"]
+    ports:
+      - "127.0.0.1:7862:7860"
 volumes:
   pilot-index:
   pilot-cache:

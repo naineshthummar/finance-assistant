@@ -1,0 +1,79 @@
+<style>
+#desk{margin-top:24px;padding:clamp(16px,3vw,32px);border-top:4px solid #08795b}
+#desk a,#desk summary{color:#096852;font-weight:650}
+#desk h1{margin-top:15px;font-size:clamp(25px,4vw,36px)}
+#desk .tag{font-weight:700;font-size:12px;letter-spacing:1.6px;color:#096852}
+#desk .query{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+#desk input{flex:1;min-width:min(100%,260px)}
+#desk .examples{display:flex;flex-wrap:wrap;gap:8px}
+#desk .examples button{font-size:13px;font-weight:550;background:#edf5f2;color:#195a48;padding:7px 10px}
+#desk .examples button:hover{background:#d4ede5}
+#desk #answer5{margin-top:20px;border-top:1px solid #dde7e2;padding-top:16px;overflow-wrap:anywhere}
+#desk #answer5:empty{display:none}
+#desk strong{display:block;font-size:24px;letter-spacing:-.6px;margin-bottom:8px}
+#desk #submit5:disabled{opacity:.55}
+#desk #answer5 p{font-size:14px}
+#desk small{line-height:1.6}
+@media(max-width:640px){#desk select,#desk input,#desk #submit5{width:100%;flex:auto}}
+</style>
+<section id="desk">
+<div class="flex"><span class="tag">LIVE STATEMENTS · FY2024</span><a href="#v4">Saved comparisons ↓</a></div>
+<h1>Ask about a financial statement</h1>
+<small>Choose one of ten companies. Ask for a reported figure, a percentage or a change between years. Check the linked PDF before relying on an answer.</small>
+<div class="query">
+<select id="issuer5" aria-label="Company for live question">
+<option value="AAPL">Apple</option><option value="DAL">Delta Air Lines</option><option value="XOM">ExxonMobil</option><option value="JPM">JPMorgan Chase</option><option value="NFLX">Netflix</option><option value="PFE">Pfizer</option><option value="PGR">Progressive</option><option value="PLD">Prologis</option><option value="TSLA">Tesla</option><option value="WMT">Walmart</option>
+</select>
+<input id="q5" maxlength="300" aria-label="Live question" placeholder="What were total net sales in 2024?">
+<button id="submit5">Ask question</button>
+</div>
+<div class="examples"><button data-company="AAPL">Apple · Net sales</button><button data-company="NFLX">Netflix · Operating income</button><button data-company="DAL">Delta · Cargo share</button></div>
+<div id="answer5" role="status" aria-live="polite"></div>
+<p style="margin:15px 0 0"><small id="status5">Checking model availability…</small></p>
+</section>
+<script>
+(()=>{
+const id=n=>document.getElementById(n),box=id('answer5'),send=id('submit5'),input=id('q5'),issuer=id('issuer5'),state=id('status5')
+const example={AAPL:'What were total net sales in 2024?',NFLX:'What was operating income in 2024?',DAL:'What percentage of total operating revenue came from cargo in 2024?'}
+function add(parent,type,text){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+function page(parent,url,n){const a=add(parent,'a','PDF p. '+n+' ↗');a.href=url+'#page='+n;a.target='_blank';a.rel='noopener noreferrer'}
+function num(v){return Number(v).toLocaleString('en-US',{maximumFractionDigits:6})}
+async function check(){
+ try{const h=await (await fetch('/health')).json()
+ state.textContent=h.model_ready?'Qwen 1.5B · 4-bit CPU · Figures from annual reports · Not investment advice.':'Model warming up · You can browse matching statement rows now.'
+ if(!h.model_ready)setTimeout(check,9000)
+ }catch{state.textContent='Service unavailable. The saved comparisons below are still available.'}
+}
+check()
+const reasons={insufficient:'I couldn’t verify an answer from these statements.',busy:'The model is busy. Try again shortly.',warming:'The model is loading. Try again shortly.',timeout:'The model timed out.',failed:'The model stopped responding.'}
+async function ask(){
+ if(send.disabled)return
+ const question=input.value.trim(),ticker=issuer.value
+ if(question.length<3){input.focus();box.textContent='Enter a question or choose an example.';return}
+ send.disabled=issuer.disabled=input.disabled=true
+ box.textContent='Checking statement rows…'
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),21000)
+ try{
+ const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticker,question}),signal:controller.signal})
+ if(!r.ok)throw Error()
+ const d=await r.json(),a=d.result
+ box.replaceChildren()
+ if(a){
+ const value=a.answer.split(' ')[0].replace('%','')
+ add(box,'strong',ticker+' · '+num(value)+(a.unit==='%'?'%':' '+a.unit))
+ for(const c of a.cells){const p=add(box,'p',c.item+' · FY'+c.year+' · '+num(c.value)+' '+(c.unit==='share'?'USD per share':'USD '+c.unit)+' · ');page(p,d.url,c.page)}
+ }else add(box,'p',reasons[d.status]||reasons.insufficient)
+ if(d.rows.length){
+ const details=add(box,'details','');details.open=!a
+ add(details,'summary','Matching statement rows ('+d.rows.length+')')
+ for(const row of d.rows){const p=add(details,'p',row.item+' · '+(row.unit==='share'?'USD per share':'USD '+row.unit)+' · '+Object.entries(row.values).reverse().map(([y,v])=>y+' = '+num(v)).join('  /  ')+' · ');page(p,d.url,row.page)}
+ }
+ add(box,'small','Server time '+(d.ms/1000).toFixed(2)+' s · Always verify the period and units.')
+ }catch{box.textContent='Request unavailable. Try again or explore the saved comparisons below.'}
+ finally{clearTimeout(timer);send.disabled=issuer.disabled=input.disabled=false}
+}
+issuer.onchange=()=>{box.replaceChildren();input.value='';input.placeholder=example[issuer.value]||'What were total assets in 2024?'}
+send.onclick=ask;input.onkeydown=e=>{if(e.key==='Enter')ask()}
+document.querySelectorAll('#desk [data-company]').forEach(el=>el.onclick=()=>{if(send.disabled)return;issuer.value=el.dataset.company;input.value=example[issuer.value];ask()})
+})()
+</script>
