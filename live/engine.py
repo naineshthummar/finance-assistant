@@ -72,6 +72,12 @@ def resolve(plan, rows, question):
     if any(not (tokens(question + " income revenue sales" if pct else question) & tokens(r["item"]))
            for r in selected):
         return None
+    if pct:
+        # A shared word such as "operating" cannot ground a different numerator.
+        named = {r["item"].lower() for r in rows
+                 if re.search(r"\b" + re.escape(r["item"].lower()) + r"\b", question.lower())}
+        if not named.issubset({r["item"].lower() for r in selected}):
+            return None
     unit = selected[0]["unit"]
     scale = re.search(r"\b(thousand|million|billion)s?\b", question, re.I)
     if scale:

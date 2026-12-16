@@ -97,7 +97,14 @@ async function browserAsk(ticker,question){
  const supported=clean(q).every(t=>years.includes(t)||allowed.has(t))
  if(supported&&rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
   try{
-   const plan=llama?await modelPlan(q,rows,years,pct):direct(q,rows,years,pct)
+   const exact=direct(q,rows,years,pct)
+   let plan=llama?await modelPlan(q,rows,years,pct):exact
+   if(llama&&exact){
+    if(!plan&&exact[0]==='GET'&&includes(q,words(rows[exact[1]].item))){
+     plan=exact
+     state.textContent='Qwen abstained. Showing an exact statement lookup.'
+    }else if(plan&&exact.some((v,i)=>v!==plan[i]))plan=null
+   }
    result=calculate(plan,rows,years,q,pct)
    if(result)status='answered'
   }catch(e){status=e.message==='timeout'?'timeout':'failed';const old=llama;llama=null;ai.disabled=false;ai.textContent='Enable Qwen · ~1.1 GB';old?.exit().catch(()=>{});state.textContent='Model unavailable. Local search is ready.'}

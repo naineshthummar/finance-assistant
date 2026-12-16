@@ -17,6 +17,12 @@ class LiveTest(unittest.IsolatedAsyncioTestCase):
             self.assertIsNone(resolve(plan,rows,q))
         self.assertIn(b'id="desk"',home().body)
 
+    def test_ratio_requires_named_rows(self):
+        q = "What percentage of total operating revenue came from cargo in 2024?"
+        rows = retrieve("DAL", q)
+        self.assertIsNone(resolve("RATIO 2 2024 1 2024", rows, q))
+        self.assertTrue(resolve("RATIO 4 2024 1 2024", rows, q)["answer"].startswith("1.33%"))
+
     async def test_timeout(self):
         engine = Runner()
         engine.channel = MagicMock()
