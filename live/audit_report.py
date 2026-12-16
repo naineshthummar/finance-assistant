@@ -7,8 +7,8 @@ from pilot.evaluate import score
 from pilot.holdout_answers import correct
 
 
-def report(split: str, mode: str) -> tuple[int, int, int]:
-    data = json.loads(Path(f"live/audit/{split}.json").read_text())
+def report(split: str, mode: str, folder: str = "live/audit") -> tuple[int, int, int]:
+    data = json.loads(Path(f"{folder}/{split}.json").read_text())
     rows = [r for r in data["rows"] if r[0] == mode]
     cases = list(csv.DictReader(Path(f"pilot/{split}.psv").read_text().splitlines(), delimiter="|"))
     keys = list(csv.DictReader(Path("pilot/holdout-key.psv").read_text().splitlines(), delimiter="|"))
@@ -34,3 +34,6 @@ if __name__ == "__main__":
     for group in ("newco", "holdout"):
         for setting in ("default", "qwen"):
             print(group, setting, report(group, setting))
+    for group in ("newco", "holdout", "mixed"):
+        for setting in ("default", "qwen"):
+            print("Updated", group, setting, report(group, setting, "live/audit/v2"))

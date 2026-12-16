@@ -18,3 +18,5 @@ The live explorer handles a narrower vocabulary than the research pipeline. For 
 ## Replay
 
 Run `python -S -m live.audit_report`. Each saved row holds mode, zero-based position in the original split, displayed answer list, source-link labels and first status line. To collect new observations, install Playwright and Chromium and run `python -u -m live.audit_space newco` and `python -u -m live.audit_space holdout`. Each profile downloads about 1.1 GB. Check the SOURCE hash before comparing runs. The live page and upstream model can change.
+
+[Updated browser audit and mixed PDF set](v2/README.md). The scores above describe the original deployment.

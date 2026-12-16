@@ -6,25 +6,25 @@ A 7B row selector with V4 fallback raised correct answers with a matching page f
 
 **This is not investment advice.**
 
-**[Live statement explorer](live/README.md)** · Ask about ten FY2024 filings. The Space uses browser lookup and arithmetic by default. Optional Qwen 1.5B downloads about 1.1 GB to your device. The saved adapter comparisons are separate. Try “What were total assets in 2024?” with Apple selected.
+**[Explore the saved 7B answers](https://huggingface.co/spaces/Naineeshthummar/finance-assistant)** · Inspect all 25 precomputed questions, including misses, selected rows, arithmetic and PDF links. Below the replay, ask a live question about one of ten companies. Try “How much did Apple spend on research and development in 2024?”
 
 | Qwen 1.5B Q4_K_M · 20 warm requests | p50 | p95 | Peak host RAM |
 |---|---:|---:|---:|
 | [GitHub Actions CPU, two threads](live/cpu.json) | 4.58 s | 5.45 s | 1,919 MiB |
 | [Kaggle Tesla T4, one GPU](live/gpu.json) | 0.335 s | 0.586 s | 1,432 MiB |
 
-| [Live Space accuracy](live/audit/README.md) | Checked correct | Correct with a matching page |
-|---|---:|---:|
-| New companies · default | 11/60 | 1/50 |
-| New companies · Qwen 1.5B enabled | 10/60 | 0/50 |
-| Holdout · default | 0/25 | 0/25 |
-| Holdout · Qwen 1.5B enabled | 0/25 | 0/25 |
+| [Live Space audit](live/audit/v2/README.md) | Checked correct | Correct with matching page | Refusals | Timeouts |
+|---|---:|---:|---:|---:|
+| New companies · default | 36/60 | 26/50 | 34 | 0 |
+| New companies · Qwen enabled | 36/60 | 26/50 | 30 | 4 |
+| Original holdout · either mode | 7/25 | 7/25 | 18 | 0 |
+| Fresh mixed set · either mode | 10/20 | 5/15 | 15 | 0 |
 
-**The live explorer declined nearly every original question.** Ten correct refusals account for all of Qwen-enabled mode’s credit. The vocabulary filter runs before model selection. These results cover the public interface, including its filters and fallback. The research experiments below use a different pipeline.
+**Default lookup improved from 11/85 to 43/85 checked responses** on the [previously audited questions](live/audit/README.md). These are development results because the earlier audit informed the changes. The 43 successes include 33 answers with matching pages and 10 correct refusals. Optional Qwen 1.5B runs only on unresolved eligible questions. It added no correct answers and timed out four times. Both modes missed every narrative and cover-page question on the fresh mixed set.
 
 The latency figures are local Python inference measurements, including refusals. A separate T4 run peaked at 1,427 MiB of GPU memory. Browser performance varies by device. These timings predate the ratio guard described in the method. [Method and limitations](live/README.md#measurement) · [CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49758333709)
 
-**[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. There were 21 gains and 3 losses on the paired citation outcome (two-sided exact McNemar p = 0.00028). Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
+**[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. There were 21 gains and 3 losses on the paired citation outcome (two-sided exact McNemar p = 0.00028). With five companies, the [issuer-level sign-flip test](pilot/confirmation/README.md#sensitivity-to-shared-companies) gave p = 0.0625 for each study. Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
 
 [Five additional companies](pilot/newco-protocol.md) · V4 retrieved a labeled page for 44/50 answerable questions. It returned 33/60 correct checked responses, including nine refusals. Only 16/50 answers were correct with a labeled page.
 

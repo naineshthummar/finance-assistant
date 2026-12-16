@@ -1,0 +1,415 @@
+{
+ "sha256": "3dde45a867aa3cb7173d22706621787d9293c9b9350516adaf20affce287177b",
+ "rows": [
+  [
+   "default",
+   0,
+   [
+    "AAPL · 31,370 USD million"
+   ],
+   [
+    "PDF p. 32 ↗"
+   ],
+   "AAPL · 31,370 USD million"
+  ],
+  [
+   "default",
+   1,
+   [
+    "AAPL · 955 USD million"
+   ],
+   [
+    "PDF p. 34 ↗",
+    "PDF p. 34 ↗"
+   ],
+   "AAPL · 955 USD million"
+  ],
+  [
+   "default",
+   2,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   3,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   4,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   5,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   6,
+   [
+    "JPM · 20,029 USD million"
+   ],
+   [
+    "PDF p. 206 ↗",
+    "PDF p. 206 ↗"
+   ],
+   "JPM · 20,029 USD million"
+  ],
+  [
+   "default",
+   7,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   8,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   9,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   10,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   11,
+   [
+    "TSLA · 14,923 USD million"
+   ],
+   [
+    "PDF p. 55 ↗"
+   ],
+   "TSLA · 14,923 USD million"
+  ],
+  [
+   "default",
+   12,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   13,
+   [
+    "TSLA · 58,360 USD million"
+   ],
+   [
+    "PDF p. 51 ↗"
+   ],
+   "TSLA · 58,360 USD million"
+  ],
+  [
+   "default",
+   14,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   15,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   16,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   17,
+   [
+    "XOM · 55,022 USD million"
+   ],
+   [
+    "PDF p. 82 ↗"
+   ],
+   "XOM · 55,022 USD million"
+  ],
+  [
+   "default",
+   18,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   19,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   20,
+   [
+    "WMT · 490,142 USD million"
+   ],
+   [
+    "PDF p. 56 ↗"
+   ],
+   "WMT · 490,142 USD million"
+  ],
+  [
+   "default",
+   21,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   22,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   23,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   24,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   0,
+   [
+    "AAPL · 31,370 USD million"
+   ],
+   [
+    "PDF p. 32 ↗"
+   ],
+   "AAPL · 31,370 USD million"
+  ],
+  [
+   "qwen",
+   1,
+   [
+    "AAPL · 955 USD million"
+   ],
+   [
+    "PDF p. 34 ↗",
+    "PDF p. 34 ↗"
+   ],
+   "AAPL · 955 USD million"
+  ],
+  [
+   "qwen",
+   2,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   3,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   4,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   5,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   6,
+   [
+    "JPM · 20,029 USD million"
+   ],
+   [
+    "PDF p. 206 ↗",
+    "PDF p. 206 ↗"
+   ],
+   "JPM · 20,029 USD million"
+  ],
+  [
+   "qwen",
+   7,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   8,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   9,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   10,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   11,
+   [
+    "TSLA · 14,923 USD million"
+   ],
+   [
+    "PDF p. 55 ↗"
+   ],
+   "TSLA · 14,923 USD million"
+  ],
+  [
+   "qwen",
+   12,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   13,
+   [
+    "TSLA · 58,360 USD million"
+   ],
+   [
+    "PDF p. 51 ↗"
+   ],
+   "TSLA · 58,360 USD million"
+  ],
+  [
+   "qwen",
+   14,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   15,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   16,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   17,
+   [
+    "XOM · 55,022 USD million"
+   ],
+   [
+    "PDF p. 82 ↗"
+   ],
+   "XOM · 55,022 USD million"
+  ],
+  [
+   "qwen",
+   18,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   19,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   20,
+   [
+    "WMT · 490,142 USD million"
+   ],
+   [
+    "PDF p. 56 ↗"
+   ],
+   "WMT · 490,142 USD million"
+  ],
+  [
+   "qwen",
+   21,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   22,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   23,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   24,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ]
+ ]
+}

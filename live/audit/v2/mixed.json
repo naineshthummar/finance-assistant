@@ -1,0 +1,325 @@
+{
+ "sha256": "3dde45a867aa3cb7173d22706621787d9293c9b9350516adaf20affce287177b",
+ "rows": [
+  [
+   "default",
+   0,
+   [
+    "PFE · 19,434 USD million"
+   ],
+   [
+    "PDF p. 59 ↗"
+   ],
+   "PFE · 19,434 USD million"
+  ],
+  [
+   "default",
+   1,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   2,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   3,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   4,
+   [
+    "DAL · 1,127 USD million"
+   ],
+   [
+    "PDF p. 58 ↗"
+   ],
+   "DAL · 1,127 USD million"
+  ],
+  [
+   "default",
+   5,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   6,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   7,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   8,
+   [
+    "NFLX · 9,918,133 USD thousand"
+   ],
+   [
+    "PDF p. 43 ↗"
+   ],
+   "NFLX · 9,918,133 USD thousand"
+  ],
+  [
+   "default",
+   9,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   10,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   11,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   12,
+   [
+    "PLD · 78,488,017 USD thousand"
+   ],
+   [
+    "PDF p. 56 ↗"
+   ],
+   "PLD · 78,488,017 USD thousand"
+  ],
+  [
+   "default",
+   13,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   14,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   15,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   16,
+   [
+    "PGR · 4,303 USD million"
+   ],
+   [
+    "PDF p. 82 ↗"
+   ],
+   "PGR · 4,303 USD million"
+  ],
+  [
+   "default",
+   17,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   18,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "default",
+   19,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   0,
+   [
+    "PFE · 19,434 USD million"
+   ],
+   [
+    "PDF p. 59 ↗"
+   ],
+   "PFE · 19,434 USD million"
+  ],
+  [
+   "qwen",
+   1,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   2,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   3,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   4,
+   [
+    "DAL · 1,127 USD million"
+   ],
+   [
+    "PDF p. 58 ↗"
+   ],
+   "DAL · 1,127 USD million"
+  ],
+  [
+   "qwen",
+   5,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   6,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   7,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   8,
+   [
+    "NFLX · 9,918,133 USD thousand"
+   ],
+   [
+    "PDF p. 43 ↗"
+   ],
+   "NFLX · 9,918,133 USD thousand"
+  ],
+  [
+   "qwen",
+   9,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   10,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   11,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   12,
+   [
+    "PLD · 78,488,017 USD thousand"
+   ],
+   [
+    "PDF p. 56 ↗"
+   ],
+   "PLD · 78,488,017 USD thousand"
+  ],
+  [
+   "qwen",
+   13,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   14,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   15,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   16,
+   [
+    "PGR · 4,303 USD million"
+   ],
+   [
+    "PDF p. 82 ↗"
+   ],
+   "PGR · 4,303 USD million"
+  ],
+  [
+   "qwen",
+   17,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   18,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ],
+  [
+   "qwen",
+   19,
+   [],
+   [],
+   "I couldn’t verify an answer from these statements."
+  ]
+ ]
+}
