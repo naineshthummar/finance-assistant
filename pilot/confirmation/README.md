@@ -18,3 +18,14 @@ The improvement persisted on new numeric prompts. The selection of extractable c
 ## Reproduce
 
 Run `python -S -m pilot.confirmation.report` from the repository root. The script aligns [checked V4 outputs](v4.json) and [7B plans](large.json) by the order of the [frozen prompts](questions.psv), executes the plans, applies V4 fallback and reports both two-sided exact McNemar tests. [CI replay](https://github.com/naineshthummar/finance-assistant/actions/runs/49795208333/job/153412745668) also verifies the [separate browser scores](../../live/audit/README.md).
+
+## Sensitivity to shared companies
+
+The primary comparison treats each question as a pair. A second analysis pairs results within each issuer and resamples whole issuers. With five equal-sized groups there are 3,125 ordered bootstrap draws of size five. The intervals below use the 2.5th and 97.5th percentiles of all draws. The sign-flip p-value enumerates all 32 ways to swap the two systems within whole issuers, using the absolute difference.
+
+| Correct with page | Gain | Company bootstrap 95% interval | Two-sided company sign-flip p |
+|---|---:|---:|---:|
+| Original 50 | +36 points | +26 to +44 | 0.0625 |
+| Numeric 25 | +76 points | +64 to +88 | 0.0625 |
+
+Every issuer favored the table pipeline. Consequently the centered bootstrap produced no draws as extreme as the observed gain under the null. With just five groups that tail estimate is unreliable. The sign-flip test gives the smallest possible two-sided p-value here, 2/32. Neither comparison clears 0.05 at the issuer level. Both sets share the same five issuers. The intervals describe variation among these issuers and cannot establish generalization to new companies.

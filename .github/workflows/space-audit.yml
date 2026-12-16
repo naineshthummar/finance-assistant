@@ -1,9 +1,6 @@
 name: Deployed Space audit
 on:
   workflow_dispatch:
-  push:
-    branches: [v4-filings]
-    paths: ['.github/workflows/space-audit.yml']
 permissions:
   contents: read
 jobs:
@@ -11,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        split: [mixed]
+        split: [newco, holdout, mixed]
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:

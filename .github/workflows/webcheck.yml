@@ -2,7 +2,7 @@ name: Live browser smoke test
 on:
   push:
     branches: [v4-filings]
-    paths: ['live/browser.js','live/build.py','live/check_browser.py','.github/workflows/webcheck.yml']
+    paths: ['live/browser.js','live/build.py','live/showcase.py','live/showcase.html','live/check_browser.py','.github/workflows/webcheck.yml']
   workflow_dispatch:
 permissions:
   contents: read

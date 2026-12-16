@@ -5,6 +5,7 @@ from pilot.confirmation.run import ROOT, cases, tasks
 from pilot.evaluate import score
 from pilot import newco
 from pilot.paired_stats import compare
+from pilot.confirmation.grouped import grouped
 from rag.generate import checked
 from rag.tables import execute
 
@@ -25,6 +26,7 @@ def paired(rows, prompts, base, plans):
     for metric in ("correct", "cited"):
         print(metric, len(left), [sum(r[metric] for r in side) for side in (left, right)],
               compare(right, left, metric))
+        print("Issuer sensitivity", grouped(left, right, metric))
 
 
 def original():
