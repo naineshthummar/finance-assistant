@@ -6,6 +6,15 @@ V4 scored **+26 percentage points** over few-shot Qwen on development content ac
 
 **This is not investment advice.**
 
+**[Live statement explorer](live/README.md)** · Ask about ten FY2024 filings. The Space uses browser lookup and arithmetic by default. Optional Qwen 1.5B downloads about 1.1 GB to your device. The saved adapter comparisons are separate. Try “What were total assets in 2024?” with Apple selected.
+
+| Qwen 1.5B Q4_K_M · 20 warm requests | p50 | p95 | Peak host RAM |
+|---|---:|---:|---:|
+| [GitHub Actions CPU, two threads](live/cpu.json) | 4.58 s | 5.45 s | 1,919 MiB |
+| [Kaggle Tesla T4, one GPU](live/gpu.json) | 0.335 s | 0.586 s | 1,432 MiB |
+
+These are local Python inference measurements, including refusals. A separate T4 run peaked at 1,427 MiB of GPU memory. Browser performance varies by device. These timings predate the ratio guard described in the method. [Method and limitations](live/README.md#measurement) · [CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49758333709)
+
 **[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
 
 [Five additional companies](pilot/newco-protocol.md) · V4 retrieved a labeled page for 44/50 answerable questions. It returned 33/60 correct checked responses, including nine refusals. Only 16/50 answers were correct with a labeled page.
