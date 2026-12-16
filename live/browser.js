@@ -86,7 +86,9 @@ async function browserAsk(ticker,question){
  const years=[...new Set(q.match(/\b(?:19|20)\d{2}\b/g)||['2024'])].sort().reverse()
  const pct=/margin|percent|ratio/.test(q)||question.includes('%')
  let result=null,status='insufficient'
- if(rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
+ const allowed=new Set(clean('apple delta air lines exxonmobil jpmorgan chase netflix pfizer progressive prologis tesla walmart '+ticker+' show tell me give please report reported amount value company its consolidated fiscal during million millions billion billions thousand thousands change difference increase rise decrease grew growth fell minus percentage percent ratio margin came revenue revenues sales '+rows.map(r=>r.item).join(' ')))
+ const supported=clean(q).every(t=>years.includes(t)||allowed.has(t))
+ if(supported&&rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
   try{
    const plan=llama?await modelPlan(q,rows):direct(q,rows,years,pct)
    result=calculate(plan,rows,years,q,pct)

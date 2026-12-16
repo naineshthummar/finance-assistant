@@ -4,7 +4,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.environ.get("CHROME"))
+    browser = pw.chromium.launch_persistent_context("",executable_path=os.environ.get("CHROME"))
     page = browser.new_page()
     page.on("pageerror", lambda exc: print("ERROR", str(exc)[:120]))
     page.on("console",lambda msg:print(msg.text[:240],flush=True) if msg.type in ("warning","error") else None)
