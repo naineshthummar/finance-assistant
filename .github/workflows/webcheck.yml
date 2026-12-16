@@ -1,0 +1,23 @@
+name: Browser model verification
+on:
+  push:
+    branches: [v4-filings]
+    paths: ['.github/workflows/webcheck.yml','live/browser.js']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm view @wllama/wllama versions --json
+          npm install --ignore-scripts @wllama/wllama@2.3.7
+          cd node_modules/@wllama/wllama
+          find . -name '*.wasm'
+          head -c 500 esm/index.js
+          grep -nE 'createCompletion|loadModelFromUrl|grammar|n_threads|WllamaConfig' esm/wllama.d.ts
+          curl -sIL https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.7/esm/index.js | head
