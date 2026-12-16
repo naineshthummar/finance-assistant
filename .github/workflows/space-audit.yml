@@ -1,0 +1,20 @@
+name: Deployed Space audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [v4-filings]
+    paths: ['.github/workflows/space-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        split: [newco, holdout]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install chromium
+      - run: python -u -m live.audit_space ${{ matrix.split }}
