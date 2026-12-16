@@ -19,6 +19,7 @@ let tableData
     panel = panel[:panel.index(" const controller=")] + """
  try{
  tableData=await loadedRows
+ if(llama)box.textContent="Running Qwen locally. This may take up to two minutes."
  const d=await browserAsk(ticker,question),a=d.result
 """ + panel[panel.index(" box.replaceChildren()"):]
     panel = panel.replace('clearTimeout(timer);','').replace('Server time','Device time')

@@ -78,13 +78,13 @@ async function modelPlan(q,rows,years,pct){
   const picks=rows.slice(0,4)
   const grammar='root ::= "0" | '+picks.map((_,i)=>'"'+(i+1)+'"').join(' | ')+'\n'
   const prompt='<|im_start|>user\nChoose row number or 0 if missing. '+q+'\n'+picks.map((r,i)=>(i+1)+' '+r.item).join('\n')+'<|im_end|>\n<|im_start|>assistant\n'
-  const choice=Number(await timed(llama.createCompletion(prompt,{nPredict:1,sampling:{temp:0,grammar}}),30000))
+  const choice=Number(await timed(llama.createCompletion(prompt,{nPredict:1,sampling:{temp:0,grammar}}),120000))
   return choice?['GET',choice-1,years[0]]:null
  }
  const options=rows.map((r,i)=>(i+1)+' '+r.statement+' | '+r.item+' | '+Object.keys(r.values).join(',')).join('\n')
  const grammar='root ::= "NONE" | "GET " cell | ("RATIO " | "SUB ") cell " " cell\ncell ::= ('+rows.map((r,i)=>'"'+(i+1)+'"').join(' | ')+') " " ("2024" | "2023" | "2022")\n'
  const prompt='<|im_start|>system\nSelect rows and years. GET 1 2024 for one amount. SUB 1 2024 1 2023 for a change. RATIO 2 2024 1 2024 for a percentage. Use NONE for missing details. Default year 2024.<|im_end|>\n<|im_start|>user\n'+options+'\n'+q+'<|im_end|>\n<|im_start|>assistant\n'
- const raw=await timed(llama.createCompletion(prompt,{nPredict:25,sampling:{temp:0,grammar}}),30000)
+ const raw=await timed(llama.createCompletion(prompt,{nPredict:25,sampling:{temp:0,grammar}}),120000)
  const [op,i,y,j,z]=raw.trim().split(/\s+/)
  return ['GET','SUB','RATIO'].includes(op)?[op,Number(i)-1,y,Number(j)-1,z]:null
 }

@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         print(page.locator("#status5").inner_text(),flush=True)
         assert "enabled" in page.locator("#enable5").inner_text()
         page.locator('[data-company="AAPL"]').click()
-        page.wait_for_function("!document.getElementById('submit5').disabled",timeout=35000)
+        page.wait_for_function("!document.getElementById('submit5').disabled",timeout=125000)
         print(page.locator('#answer5').inner_text()[:250])
         assert "391,035" in page.locator('#answer5 strong').inner_text(timeout=2000)
     browser.close()

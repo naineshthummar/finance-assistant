@@ -6,7 +6,7 @@ The ten FY2024 reports include some comparative years. The live feature covers s
 
 ## Browser
 
-Run `python -m live.build` at the repository root. Publish the resulting `index-live.html` as the static Space's `index.html`. The page embeds compressed rows, retrieves candidates locally and calculates from scaled integer amounts. The default uses keyword rules. **Enable Qwen** downloads approximately 1.1 GB of Qwen2.5-1.5B-Instruct Q4_K_M via Hugging Face and uses Wllama from jsDelivr. Allow additional RAM and browser storage. A failed download leaves keyword mode available. Inference has a 30-second timeout. The browser logs ticker, status and elapsed time locally.
+Run `python -m live.build` at the repository root. Publish the resulting `index-live.html` as the static Space's `index.html`. The page embeds compressed rows, retrieves candidates locally and calculates from scaled integer amounts. The default uses keyword rules. **Enable Qwen** downloads approximately 1.1 GB of Qwen2.5-1.5B-Instruct Q4_K_M via Hugging Face and uses Wllama from jsDelivr. Allow additional RAM and browser storage. A failed download leaves keyword mode available. Inference has a 120-second timeout. The browser logs ticker, status and elapsed time locally.
 
 ## Local API
 
