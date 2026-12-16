@@ -1,7 +1,7 @@
 # Finance Assistant
 
-Finance Assistant retrieves 10-K evidence, calculates ratios and checks page citations with a fine-tuned Qwen adapter.  
-V4 scored **+26 percentage points** over few-shot Qwen on development content accuracy (58% vs 32%, paired p = 0.002). Retrieval reached **88% page hit@5** on 25 new questions.  
+Finance Assistant answers questions about SEC 10-K filings with page citations and a calculator.  
+On 50 answerable questions, **structured tables with a 7B selector and V4 fallback raised correct answers with a matching page from 16 to 34**. This was an exploratory follow-up. Fine-tuning showed no clear advantage over constrained decoding.  
 [Open the interactive demo](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the walkthrough](media/pilot.mp4)
 
 **This is not investment advice.**
@@ -13,15 +13,24 @@ V4 scored **+26 percentage points** over few-shot Qwen on development content ac
 | [GitHub Actions CPU, two threads](live/cpu.json) | 4.58 s | 5.45 s | 1,919 MiB |
 | [Kaggle Tesla T4, one GPU](live/gpu.json) | 0.335 s | 0.586 s | 1,432 MiB |
 
-These are local Python inference measurements, including refusals. A separate T4 run peaked at 1,427 MiB of GPU memory. Browser performance varies by device. These timings predate the ratio guard described in the method. [Method and limitations](live/README.md#measurement) · [CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49758333709)
+| [Live Space accuracy](live/audit/README.md) | Checked correct | Correct with a matching page |
+|---|---:|---:|
+| New companies · default | 11/60 | 1/50 |
+| New companies · Qwen 1.5B enabled | 10/60 | 0/50 |
+| Holdout · default | 0/25 | 0/25 |
+| Holdout · Qwen 1.5B enabled | 0/25 | 0/25 |
 
-**[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
+**The live explorer declined nearly every original question.** Ten correct refusals account for all of Qwen-enabled mode’s credit. The vocabulary filter runs before model selection. These results cover the public interface, including its filters and fallback. The research experiments below use a different pipeline.
+
+The latency figures are local Python inference measurements, including refusals. A separate T4 run peaked at 1,427 MiB of GPU memory. Browser performance varies by device. These timings predate the ratio guard described in the method. [Method and limitations](live/README.md#measurement) · [CPU run](https://github.com/naineshthummar/finance-assistant/actions/runs/49758333709)
+
+**[Structured tables](pilot/table-results/README.md)** · In a follow-up on the same five additional companies, a 7B row selector with Decimal arithmetic and V4 fallback raised correct answers with a matching page from 16/50 to 34/50. There were 21 gains and 3 losses on the paired citation outcome (two-sided exact McNemar p = 0.00028). Correct refusals fell from 9/10 to 7/10. [V5 training](train/v5/README.md) produced mixed results, so V4 remains the default adapter.
 
 [Five additional companies](pilot/newco-protocol.md) · V4 retrieved a labeled page for 44/50 answerable questions. It returned 33/60 correct checked responses, including nine refusals. Only 16/50 answers were correct with a labeled page.
 
 **[Four-model comparison](pilot/baselines/table.md)** · On 25 held-out questions, constrained 1.5B produced 12 correct checked answers versus 10 for V4 (paired p = 0.625). With matching pages, the counts were 9 versus 7 (p = 0.50). This small sample establishes neither superiority nor equivalence. [Methods and replay](pilot/baselines/README.md)
 
-[Design decisions](docs/design-decisions.md) · [Independent review protocol](review/README.md) · [Python checks](.github/workflows/quality.yml) · [Historical experiments](archive/README.md)
+[Design decisions](docs/design-decisions.md) · [Independent review pending](review/README.md) · [Python checks](.github/workflows/quality.yml) · [Historical experiments](archive/README.md)
 
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
 

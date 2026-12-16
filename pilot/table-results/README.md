@@ -37,3 +37,9 @@ An untuned 4-bit Qwen2.5-7B-Instruct saw the candidate values and clearer lookup
 On the additional companies, checked lookups rose from 14 to 19 out of 20, ratios from 2 to 6 out of 10 and differences from 2 to 7 out of 10. Text stayed at 6/10. Correct refusals fell from 9/10 to 7/10, so this remains an experiment. The live endpoint uses the smaller model.
 
 Replay with `python -S -m pilot.table_eval large`. Regenerate on a CUDA host with the training dependencies using `python -m pilot.table_large`. These follow-up results on previously examined companies need independent replication.
+
+## Paired citation outcome
+
+Run `python -S -m pilot.confirmation.report`. On the original 50 answerable cases the 7B table pipeline gained 21 correct cited answers and lost three relative to V4 (16/50 to 34/50, two-sided exact McNemar p = 0.000277). Without the page criterion it gained 17 and lost three (24/50 to 38/50, p = 0.00258). The ten unsupported cases are excluded from both tests. These exploratory p-values do not correct for repeated comparisons, reuse of questions or clustering within the five issuers. The comparison changes both the model and the evidence format.
+
+[Separate frozen numeric follow-up](../confirmation/README.md)
