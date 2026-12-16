@@ -1,7 +1,7 @@
 # Finance Assistant
 
-Finance Assistant answers questions about SEC 10-K filings with page citations and a calculator.  
-On 50 answerable questions, **structured tables with a 7B selector and V4 fallback raised correct answers with a matching page from 16 to 34**. This was an exploratory follow-up. Fine-tuning showed no clear advantage over constrained decoding.  
+Finance Assistant answers questions about SEC 10-K filings using structured financial tables, a calculator and page citations.  
+A 7B row selector with V4 fallback raised correct answers with a matching page from **16/50 to 34/50** in an exploratory analysis and from **3/25 to 22/25** on [fresh numeric questions](pilot/confirmation/README.md) selected from extractable rows in the same five filings. Fine-tuning showed no clear advantage over constrained decoding.  
 [Open the interactive demo](https://huggingface.co/spaces/Naineeshthummar/finance-assistant) · [Watch the walkthrough](media/pilot.mp4)
 
 **This is not investment advice.**
