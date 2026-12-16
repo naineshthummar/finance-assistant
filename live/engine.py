@@ -1,5 +1,6 @@
 """One GGUF worker selects IDs. Only the Decimal executor produces numbers."""
 import gzip
+from typing import Any
 import json
 import os
 import re
@@ -13,7 +14,7 @@ MODEL = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
 FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 
 
-def load_model():
+def load_model() -> Any:
     import llama_cpp
     from huggingface_hub import hf_hub_download
     path = hf_hub_download(MODEL, FILE, revision=os.getenv("MODEL_REVISION", "main"))
@@ -24,13 +25,13 @@ def load_model():
                            verbose=False, seed=407, chat_format="chatml")
 
 
-def retrieve(ticker, question):
+def retrieve(ticker: str, question: str) -> list[dict]:
     q = re.sub(r"\brevenues?\b", "revenue sales", question, flags=re.I)
     rows = candidates(q, TABLES[ticker])
     return rows[:10]
 
 
-def select(model, question, rows):
+def select(model: Any, question: str, rows: list[dict]) -> str:
     import llama_cpp
     options = []
     for i, row in enumerate(rows, 1):
@@ -50,7 +51,7 @@ def select(model, question, rows):
     return result["choices"][0]["message"]["content"].strip()
 
 
-def resolve(plan, rows, question):
+def resolve(plan: str, rows: list[dict], question: str) -> dict | None:
     answer = execute(plan, rows, question)
     if answer == "INSUFFICIENT":
         return None

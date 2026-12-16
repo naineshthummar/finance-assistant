@@ -4,6 +4,9 @@ import json
 import logging
 import multiprocessing as mp
 import time
+from typing import Any
+from multiprocessing.process import BaseProcess
+from multiprocessing.connection import Connection
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -14,7 +17,7 @@ from .engine import TABLES, URLS, load_model, retrieve, resolve, select
 LOG = logging.getLogger("uvicorn.error")
 
 
-def worker(channel):
+def worker(channel: Connection) -> None:
     model = load_model()
     channel.send("ready")
     while True:
@@ -23,13 +26,13 @@ def worker(channel):
 
 
 class Runner:
-    def __init__(self):
+    def __init__(self) -> None:
         self.busy = False
         self.ready = False
-        self.process = None
-        self.next_try = 0
+        self.process: BaseProcess | None = None
+        self.next_try = 0.0
 
-    def stop(self):
+    def stop(self) -> None:
         if self.process is not None:
             self.process.terminate()
             self.process.join(1)
@@ -40,7 +43,7 @@ class Runner:
             self.process = None
         self.ready = False
 
-    def check(self):
+    def check(self) -> bool:
         if self.busy:
             return self.ready
         if self.process is not None and not self.process.is_alive():
@@ -63,7 +66,9 @@ class Runner:
                     self.stop()
         return self.ready
 
-    async def predict(self, question, rows, timeout=15):
+    async def predict(
+        self, question: str, rows: list[dict], timeout: float = 15
+    ) -> tuple[dict | None, str]:
         if self.busy:
             return None, "busy"
         if not self.check():
@@ -125,13 +130,13 @@ def demo():
 
 
 @app.get("/health")
-async def health():
+async def health() -> dict[str, Any]:
     return dict(ready=all(TABLES.values()) and set(TABLES)==set(URLS),
                 model_ready=runner.check(), companies=len(TABLES), busy=runner.busy)
 
 
 @app.post("/ask")
-async def ask(query: Query):
+async def ask(query: Query) -> dict[str, Any]:
     start = time.monotonic()
     q = " ".join(query.question.split())
     if query.ticker not in TABLES or len(q)<3 or "<|" in q:
