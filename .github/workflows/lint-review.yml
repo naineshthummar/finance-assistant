@@ -14,5 +14,5 @@ jobs:
           persist-credentials: false
       - run: |
           pip install ruff==0.11.12
-          ruff check --select E4,E7,E9,F,B023,SIM115 --include '*.py' . --output-format=concise || true
-          ruff check --fix --select E4,E7,E9,F,B023,SIM115 --include '*.py' . --statistics || true
+          ruff check --select E4,E7,E9,F,B023,SIM115 --exclude '*.ipynb' . --output-format=concise || true
+          ruff check --fix --select E4,E7,E9,F,B023,SIM115 --exclude '*.ipynb' . --statistics || true
