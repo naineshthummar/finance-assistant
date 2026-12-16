@@ -21,6 +21,8 @@ These are local Python inference measurements, including refusals. A separate T4
 
 **[Four-model comparison](pilot/baselines/table.md)** · On 25 held-out questions, constrained 1.5B produced 12 correct checked answers versus 10 for V4 (paired p = 0.625). With matching pages, the counts were 9 versus 7 (p = 0.50). This small sample establishes neither superiority nor equivalence. [Methods and replay](pilot/baselines/README.md)
 
+[Design decisions](docs/design-decisions.md) · [Independent review protocol](review/README.md) · [Python checks](.github/workflows/quality.yml) · [Historical experiments](archive/README.md)
+
 [Architecture](pilot/architecture.md) · [Evaluation protocol](pilot/protocol.md) · [Run locally](pilot/README.md) · [Training](train/README.md)
 
 [Download the V4 adapter](https://huggingface.co/Naineeshthummar/finance-assistant-v4)
