@@ -77,7 +77,7 @@ async function modelPlan(q,rows,years,pct){
  if(!pct&&years.length===1&&!/change|difference|increase|decrease|growth/.test(q)){
   const picks=rows.slice(0,4)
   const grammar='root ::= "0" | '+picks.map((_,i)=>'"'+(i+1)+'"').join(' | ')+'\n'
-  const prompt='<|im_start|>user\nReturn only the matching row number. Use 0 if absent. Question: '+q+'\n'+picks.map((r,i)=>(i+1)+' '+r.item).join('\n')+'<|im_end|>\n<|im_start|>assistant\n'
+  const prompt='<|im_start|>user\nReturn only the matching row number. Use 0 if absent. Question: '+q+'\n'+picks.map((r,i)=>(i+1)+' '+r.item+' FY'+Object.keys(r.values).join(',')).join('\n')+'<|im_end|>\n<|im_start|>assistant\n'
   const choice=Number(await timed(llama.createCompletion(prompt,{nPredict:3,sampling:{temp:0,grammar}}),120000))
   console.info('Selected row',choice);return choice?['GET',choice-1,years[0]]:null
  }
