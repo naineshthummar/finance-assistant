@@ -2,7 +2,7 @@ name: Docker verification
 on:
   workflow_dispatch:
   push:
-    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'start_ai.py', 'requirements*.txt', 'app.py', 'server/report.html', 'financial.py', 'tests/smoke.py', 'tests/*.py', '.github/workflows/docker.yml']
+    paths: ['Dockerfile', '.dockerignore', 'compose.yaml', 'start_ai.py', 'requirements*.txt', 'app.py', 'archive/app.py', 'server/report.html', 'financial.py', 'tests/smoke.py', 'tests/*.py', '.github/workflows/docker.yml']
 permissions:
   contents: read
 jobs:

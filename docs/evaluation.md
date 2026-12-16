@@ -33,6 +33,6 @@ A stronger test needs independently labeled real PDF pages with distractors, mul
 
 ## Notebook roles
 
-- [v1 synthetic prototype](../notebooks/synthetic-v1.ipynb) trains the historical 320-example selector. It is optional.
-- [v2 PDF selector](../notebooks/selector-v2.ipynb) reproduces the 0.5B training progression and writes the hybrid fixture.
-- [v3 annual tables](../v3/experiment.ipynb) trains a separate 1.5B model. Its [evaluation](annual.md) uses different questions and scoring.
+- [v1 synthetic prototype](../archive/notebooks/synthetic-v1.ipynb) trains the historical 320-example selector. It is optional.
+- [v2 PDF selector](../archive/notebooks/selector-v2.ipynb) reproduces the 0.5B training progression and writes the hybrid fixture.
+- [v3 annual tables](../archive/v3/experiment.ipynb) trains a separate 1.5B model. Its [evaluation](annual.md) uses different questions and scoring.

@@ -59,7 +59,7 @@ The earlier calculator scored 429/500 (85.8%). Computing both margins from the s
 
 Run from the repository root with Python 3.12.
 
-    python v3/dataset.py
+    python archive/v3/dataset.py
     python -m benchmarks.annual test.jsonl
     python -m benchmarks.annual v3-final.json
 
@@ -67,8 +67,8 @@ The last command requires the Colab evaluation file. It reuses original model pr
 
 ## Training
 
-[Open the v3 notebook in Colab](https://colab.research.google.com/github/naineshthummar/finance-assistant/blob/main/v3/experiment.ipynb) with a GPU runtime and run the cells in order. Download `finance-v3.zip` before closing the runtime. This experimental adapter is separate from the existing 0.5B setup and the public dashboard.
+[Open the v3 notebook in Colab](https://colab.research.google.com/github/naineshthummar/finance-assistant/blob/main/archive/v3/experiment.ipynb) with a GPU runtime and run the cells in order. Download `finance-v3.zip` before closing the runtime. This experimental adapter is separate from the existing 0.5B setup and the public dashboard.
 
-The [dataset builder](../v3/dataset.py) generates 10,000 training examples and 500 each for validation and testing. Issuers are separate across splits. Tasks include lookups, ratios, short summaries, loss and revenue-decline flags, comparisons, tables, evidence selection and declining unsupported questions. These are template-generated exercises based on SEC figures. They do not measure performance on arbitrary PDF narratives.
+The [dataset builder](../archive/v3/dataset.py) generates 10,000 training examples and 500 each for validation and testing. Issuers are separate across splits. Tasks include lookups, ratios, short summaries, loss and revenue-decline flags, comparisons, tables, evidence selection and declining unsupported questions. These are template-generated exercises based on SEC figures. They do not measure performance on arbitrary PDF narratives.
 
 QLoRA freezes the quantized base model and trains 1,089,536 adapter parameters (about 0.071%). This saves GPU memory. Evaluate the adapter against the base model before using it as a replacement.

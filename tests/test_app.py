@@ -34,18 +34,18 @@ class Ranking(unittest.TestCase):
         self.assertEqual(retrieve('capex',['Capital expenditures increased'])[0]['page'],1)
     def test_boundary(self):
         self.assertIn('cash from operations',retrieve('operating cash flow',['x '*247+'cash from operations'])[0]['text'])
-    @patch('app.semantic_scores',return_value=[.05,.82])
+    @patch('archive.app.semantic_scores',return_value=[.05,.82])
     def test_vector_only(self, scores):
         self.assertEqual(retrieve('liquidity',['Warehouses','Cash balances'],True)[0]['page'],2)
-    @patch('app.semantic_scores',return_value=[.13,.97])
+    @patch('archive.app.semantic_scores',return_value=[.13,.97])
     def test_fusion(self, scores):
         self.assertEqual(retrieve('debt',['Debt','Long-term debt obligations'],True)[0]['page'],2)
     @patch.dict('os.environ',{'SEMANTIC':'1'})
-    @patch('app.semantic_scores',side_effect=OSError())
+    @patch('archive.app.semantic_scores',side_effect=OSError())
     def test_missing_encoder(self, scores):
         self.assertEqual(client.post('/ask',json=dict(q='debt',pages=['Debt'])).status_code,503)
     @patch.dict('os.environ',{'ADAPTER':'test'})
-    @patch('app.load',side_effect=ValueError())
+    @patch('archive.app.load',side_effect=ValueError())
     def test_missing_adapter(self, load):
         self.assertEqual(client.post('/ask',json=dict(q='debt',pages=['Debt'])).status_code,503)
 

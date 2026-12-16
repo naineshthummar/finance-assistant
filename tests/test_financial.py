@@ -29,7 +29,7 @@ class Financial(unittest.TestCase):
             self.assertEqual(client.post('/annual',json=dict(query,**changes)).status_code,422)
 
     def test_guard(self, _):
-        with patch.dict('os.environ', ANNUAL_ADAPTER='fixture'), patch('app.verify_annual', return_value='overridden'):
+        with patch.dict('os.environ', ANNUAL_ADAPTER='fixture'), patch('archive.app.verify_annual', return_value='overridden'):
             self.assertEqual(client.post('/annual',json=query).json()['answer'],'Net margin was -10.00% [1].')
 
     def test_tolerance(self, _):
