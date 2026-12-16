@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch_persistent_context("",executable_path=os.environ.get("CHROME"))
     page = browser.new_page()
     page.on("pageerror", lambda exc: print("ERROR", str(exc)[:120]))
-    page.on("console",lambda msg:print(msg.text[:240],flush=True) if msg.type in ("warning","error") else None)
+    page.on("console",lambda msg:print(msg.text[:240],flush=True) if msg.text.startswith("Selected row") or msg.type in ("warning","error") else None)
     page.goto(os.environ.get("TEST_URL",Path("index-live.html").resolve().as_uri()),wait_until="domcontentloaded")
     for ticker, expected in [("AAPL","391,035"),("NFLX","10,417,614"),("DAL","1.33%")]:
         page.locator(f'[data-company="{ticker}"]').click(timeout=4000)
