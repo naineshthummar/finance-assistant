@@ -73,7 +73,14 @@ ai.onclick=async()=>{
  }catch(error){console.warn(String(error));ai.disabled=false;state.textContent='Model unavailable. Local statement search is still ready.';instance?.exit().catch(()=>{})}
  finally{loading=false}
 }
-async function modelPlan(q,rows){
+async function modelPlan(q,rows,years,pct){
+ if(!pct&&years.length===1&&!/change|difference|increase|decrease|growth/.test(q)){
+  const picks=rows.slice(0,4)
+  const grammar='root ::= "0" | '+picks.map((_,i)=>'"'+(i+1)+'"').join(' | ')+'\n'
+  const prompt='<|im_start|>user\nChoose row number or 0 if missing. '+q+'\n'+picks.map((r,i)=>(i+1)+' '+r.item).join('\n')+'<|im_end|>\n<|im_start|>assistant\n'
+  const choice=Number(await timed(llama.createCompletion(prompt,{nPredict:1,sampling:{temp:0,grammar}}),30000))
+  return choice?['GET',choice-1,years[0]]:null
+ }
  const options=rows.map((r,i)=>(i+1)+' '+r.statement+' | '+r.item+' | '+Object.keys(r.values).join(',')).join('\n')
  const grammar='root ::= "NONE" | "GET " cell | ("RATIO " | "SUB ") cell " " cell\ncell ::= ('+rows.map((r,i)=>'"'+(i+1)+'"').join(' | ')+') " " ("2024" | "2023" | "2022")\n'
  const prompt='<|im_start|>system\nSelect rows and years. GET 1 2024 for one amount. SUB 1 2024 1 2023 for a change. RATIO 2 2024 1 2024 for a percentage. Use NONE for missing details. Default year 2024.<|im_end|>\n<|im_start|>user\n'+options+'\n'+q+'<|im_end|>\n<|im_start|>assistant\n'
@@ -86,11 +93,11 @@ async function browserAsk(ticker,question){
  const years=[...new Set(q.match(/\b(?:19|20)\d{2}\b/g)||['2024'])].sort().reverse()
  const pct=/margin|percent|ratio/.test(q)||question.includes('%')
  let result=null,status='insufficient'
- const allowed=new Set(clean('apple delta air lines exxonmobil jpmorgan chase netflix pfizer progressive prologis tesla walmart '+ticker+' show tell me give please report reported amount value company its consolidated fiscal during million millions billion billions thousand thousands change difference increase rise decrease grew growth fell minus percentage percent ratio margin came revenue revenues sales '+rows.map(r=>r.item).join(' ')))
+ const allowed=new Set(clean(issuer.selectedOptions[0].textContent+' '+ticker+' show tell me give please report reported amount value company its consolidated fiscal during million millions billion billions thousand thousands change difference increase rise decrease grew growth fell minus percentage percent ratio margin came revenue revenues sales '+rows.map(r=>r.item).join(' ')))
  const supported=clean(q).every(t=>years.includes(t)||allowed.has(t))
  if(supported&&rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
   try{
-   const plan=llama?await modelPlan(q,rows):direct(q,rows,years,pct)
+   const plan=llama?await modelPlan(q,rows,years,pct):direct(q,rows,years,pct)
    result=calculate(plan,rows,years,q,pct)
    if(result)status='answered'
   }catch(e){status=e.message==='timeout'?'timeout':'failed';const old=llama;llama=null;ai.disabled=false;ai.textContent='Enable Qwen · ~1.1 GB';old?.exit().catch(()=>{});state.textContent='Model unavailable. Local search is ready.'}
