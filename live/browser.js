@@ -1,0 +1,99 @@
+// The default mode runs locally on the annual statement snapshot.
+const ai = id('enable5')
+let llama = null, loading = false
+const cdn = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.7/esm/'
+const gguf = 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf'
+const scales={million:1000000,thousand:1000,billion:1000000000,share:1}
+const words=s=>s.toLowerCase().replace(/fy\s*(?=\d)/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const clean=s=>words(s).split(' ').filter(x=>!['the','of','in','on','was','for','to','as','a','from','and','at','did','by','what','how','much','were','total','net','usd','year'].includes(x))
+const includes=(q,t)=>(' '+q+' ').includes(' '+t+' ')
+const money=(r,y)=>Math.round(Number(r.values[y])*100)*scales[r.unit]
+function rank(q,rows){
+ const terms=clean(q)
+ return rows.map(r=>{
+   const name=words(r.item),keys=clean(name)
+   let points=keys.filter(k=>terms.includes(k)).length*3
+   if(includes(q,name))points+=25
+   if(/\b(revenue|sales|revenues|margin)\b/.test(q)&&/^(total (net |operating )?(sales|revenues?)|revenues?)$/.test(name))points+=12
+   if(q.includes('margin')&&name===(q.includes('operating')?'operating income':'net income'))points+=20
+   if(points>0)points+=1/(1+keys.length)+(r.statement==='income'?.1:0)
+   return {r,points}
+ }).filter(x=>x.points>0).sort((a,b)=>b.points-a.points).slice(0,10).map(x=>x.r)
+}
+function direct(q,rows,years,pct){
+ const names=rows.map(r=>words(r.item))
+ const revenue=names.findIndex(n=>/^(total (net |operating )?(sales|revenues?)|revenues?)$/.test(n))
+ const i=names.findIndex(n=>includes(q,n))
+ const diff=/\b(change|difference|increase|rise|decrease|grew|growth|fell|minus)\b/.test(q)
+ if(pct){
+   if(years.length>1||diff||revenue<0)return null
+   const j=q.includes('margin')?names.indexOf(q.includes('operating')?'operating income':'net income'):names.findIndex((n,k)=>k!==revenue&&includes(q,n)&&!names[revenue].includes(n))
+   if(j<0||(!q.includes('margin')&&!/revenue|sales/.test(q)))return null
+   return ['RATIO',j,years[0],revenue,years[0]]
+ }
+ const key=i>=0?i:/\b(revenues?|sales)\b/.test(q)?revenue:-1
+ if(key<0)return null
+ if(diff&&years.length===2)return ['SUB',key,years[0],key,years[1]]
+ return diff||years.length!==1?null:['GET',key,years[0]]
+}
+function calculate(plan,rows,years,q,pct){
+ if(!plan)return null
+ const [op,i,y,j,z]=plan
+ if(pct!==(op==='RATIO')||years[0]!==y||!rows[i]||!(y in rows[i].values))return null
+ if(op==='SUB'&&(i!==j||years.length!==2||z!==years[1]))return null
+ if(op==='RATIO'&&(i===j||y!==z))return null
+ if(op!=='SUB'&&years.length>1)return null
+ const list=op==='GET'?[[i,y]]:[[i,y],[j,z]]
+ if(list.some(([k,t])=>!rows[k]||!(t in rows[k].values)||!clean(rows[k].item).some(w=>clean(q+' '+(pct?'income sales revenue revenues':'')).includes(w))&&!/^(total )?(net )?sales$/.test(words(rows[k].item))))return null
+ const cells=list.map(([k,t])=>({...rows[k],year:t,value:rows[k].values[t]}))
+ const scale=q.match(/\b(million|billion|thousand)s?\b/)?.[1]
+ if(cells.some(c=>(c.unit==='share')!==(cells[0].unit==='share'))||(scale&&cells[0].unit==='share'))return null
+ const unit=scale||cells[0].unit
+ const a=money(rows[i],y),b=op==='GET'?0:money(rows[j],z)
+ if(![a,b,a-b].every(Number.isSafeInteger)||pct&&b<=0)return null
+ const value=pct?(100*a/b).toFixed(2):(a-b)/100/scales[unit]
+ return {answer:String(value),cells,unit:pct?'%':unit==='share'?'USD per share':'USD '+unit}
+}
+async function timed(work,ms){
+ let timer
+ try{return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms)})])}
+ finally{clearTimeout(timer)}
+}
+ai.onclick=async()=>{
+ if(loading||llama)return
+ loading=true;ai.disabled=true;state.textContent='Loading Qwen locally. Statement search remains available.'
+ let instance
+ try{
+  const {Wllama}=await import(cdn+'index.js')
+  instance=new Wllama({'single-thread/wllama.wasm':cdn+'single-thread/wllama.wasm'})
+  await timed(instance.loadModelFromUrl(gguf,{n_ctx:2048,n_threads:1,progressCallback:({loaded,total})=>{
+   if(loading&&total)state.textContent='Downloading Qwen · '+Math.floor(loaded*100/total)+'%'
+  }}),180000)
+  llama=instance;ai.textContent='Qwen enabled';state.textContent='Qwen 1.5B · Runs in this browser · Verify the cited rows.'
+ }catch(error){console.warn(String(error));ai.disabled=false;state.textContent='Model unavailable. Local statement search is still ready.';instance?.exit().catch(()=>{})}
+ finally{loading=false}
+}
+async function modelPlan(q,rows){
+ const options=rows.map((r,i)=>(i+1)+' '+r.statement+' | '+r.item+' | '+Object.keys(r.values).join(',')).join('\n')
+ const grammar='root ::= "NONE" | "GET " cell | ("RATIO " | "SUB ") cell " " cell\ncell ::= ('+rows.map((r,i)=>'"'+(i+1)+'"').join(' | ')+') " " ("2024" | "2023" | "2022")\n'
+ const prompt='<|im_start|>system\nSelect rows and years. GET 1 2024 for one amount. SUB 1 2024 1 2023 for a change. RATIO 2 2024 1 2024 for a percentage. Use NONE for missing details. Default year 2024.<|im_end|>\n<|im_start|>user\n'+options+'\n'+q+'<|im_end|>\n<|im_start|>assistant\n'
+ const raw=await timed(llama.createCompletion(prompt,{nPredict:25,sampling:{temp:0,grammar}}),30000)
+ const [op,i,y,j,z]=raw.trim().split(/\s+/)
+ return ['GET','SUB','RATIO'].includes(op)?[op,Number(i)-1,y,Number(j)-1,z]:null
+}
+async function browserAsk(ticker,question){
+ const t=performance.now(),q=words(question),rows=rank(q,tableData[ticker])
+ const years=[...new Set(q.match(/\b(?:19|20)\d{2}\b/g)||['2024'])].sort().reverse()
+ const pct=/margin|percent|ratio/.test(q)||question.includes('%')
+ let result=null,status='insufficient'
+ if(rows.length&&years.length<=2&&!/\b(segment|forecast|quarter|projected|route|region|alone|growth rate|per cent change|percent change|gross margin)\b/.test(q)){
+  try{
+   const plan=llama?await modelPlan(q,rows):direct(q,rows,years,pct)
+   result=calculate(plan,rows,years,q,pct)
+   if(result)status='answered'
+  }catch(e){status=e.message==='timeout'?'timeout':'failed';const old=llama;llama=null;ai.disabled=false;ai.textContent='Enable Qwen · ~1.1 GB';old?.exit().catch(()=>{});state.textContent='Model unavailable. Local search is ready.'}
+ }
+ const ms=Math.round(performance.now()-t)
+ console.info({event:'statement-query',ticker,status,ms})
+ return {result,status,ms,rows,url:sourceData[ticker]}
+}
